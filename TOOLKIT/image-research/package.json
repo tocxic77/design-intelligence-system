@@ -19,7 +19,8 @@
     "test": "node scripts/test-sources.js",
     "clean": "rm -rf cache",
     "lint": "eslint src bin --ext .js",
-    "format": "prettier --write src bin scripts"
+    "format": "prettier --write src bin scripts",
+    "format:check": "prettier --check src bin scripts"
   },
   "dependencies": {
     "chalk": "^5.3.0",

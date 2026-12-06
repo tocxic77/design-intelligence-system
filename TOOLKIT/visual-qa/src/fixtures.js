@@ -263,5 +263,7 @@ async function waitForFonts(page) {
   try {
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
-  } catch {}
+  } catch (_e) {
+    // Ignore font loading errors
+  }
 }

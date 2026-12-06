@@ -11,11 +11,12 @@
   "scripts": {
     "build": "echo 'No build step required (ESM)'",
     "build:tokens": "node bin/build-tokens.js",
-    "test": "node bin/build-tokens.js --all && node scripts/validate-output.js",
+    "test": "node bin/build-tokens.js build --project example-fintech --all && node scripts/validate-output.js --project example-fintech",
     "validate": "node scripts/validate-tokens.js",
     "clean": "rm -rf dist",
     "lint": "eslint src bin --ext .js",
-    "format": "prettier --write src bin scripts"
+    "format": "prettier --write src bin scripts",
+    "format:check": "prettier --check src bin scripts"
   },
   "dependencies": {
     "style-dictionary": "^4.0.0",

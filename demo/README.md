@@ -7,10 +7,13 @@ Capturas generadas desde un servidor HTTP local, con manifiesto de evidencia ver
 
 ## Cómo ejecutar
 
-```powershell
-cd "C:\drive\OneDrive - agroTerramica\03_Desarrollo\05_stack\desing sistem\design-intelligence-system"
+```bash
+# From repository root
+cd <repo-root>
 node scripts/serve-demo.js 7350
 ```
+
+> **Note:** Replace `<repo-root>` with the actual path to your cloned repository.
 
 Abrir en el navegador:
 

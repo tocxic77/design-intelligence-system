@@ -1,38 +1,30 @@
 {
   "name": "vision-bridge-mcp",
   "version": "1.0.0",
-  "description": "DSH Vision Bridge - Image analysis for web design development with multi-provider fallback (Gemini, NVIDIA NIM, Nous, Windows OCR)",
+  "description": "Vision Bridge - Portable image analysis for agents with multi-provider fallback (NVIDIA NIM, Google Gemini, Nous, Local OCR)",
   "main": "scripts/mcp_server.py",
   "scripts": {
     "start": "python scripts/mcp_server.py --mcp",
     "test": "python scripts/vision_bridge.py --self-test",
-    "analyze": "python scripts/vision_bridge.py"
+    "analyze": "python scripts/vision_bridge.py",
+    "install": "pip install -r requirements.txt"
   },
   "keywords": [
-    "dsh",
     "mcp",
     "vision",
     "image-analysis",
-    "web-design",
     "ocr",
-    "nemotron"
+    "nemotron",
+    "gemini"
   ],
-  "author": "DSH User",
+  "author": "Design Intelligence System",
   "license": "MIT",
-  "dsh": {
-    "type": "mcp-bundle",
-    "mcpServer": {
-      "command": "python",
-      "args": ["scripts/mcp_server.py", "--mcp"],
-      "transport": "stdio",
-      "timeout": 300
-    }
-  },
   "dependencies": {
     "google-genai": "^1.0.0",
     "pyyaml": "^6.0",
     "pillow": "^10.0",
-    "pytesseract": "^0.3.10"
+    "pytesseract": "^0.3.10",
+    "mcp": "^1.0.0"
   },
   "pythonVersion": ">=3.10"
 }

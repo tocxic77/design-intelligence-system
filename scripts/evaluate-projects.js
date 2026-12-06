@@ -375,7 +375,7 @@ const reportData = {
   phase: 'Etapa 4 - Evaluación Independiente',
   rubric: RUBRIC,
   evaluations,
-  comparison: comparison,
+  comparison,
   ranking: ranked.map((e, i) => ({ rank: i + 1, project: e.project, score: e.finalScore, decision: e.decision }))
 };
 

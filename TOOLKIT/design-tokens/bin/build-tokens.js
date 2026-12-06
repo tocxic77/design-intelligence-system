@@ -25,7 +25,9 @@ program
   .requiredOption('-p, --project <name>', 'Project name (e.g., example-fintech)')
   .option('--output <dir>', 'Output directory', 'dist')
   .option('--level <level>', 'Token level to build (primitive, semantic, component, all)', 'all')
+  .option('-a, --all', 'Build all levels (shortcut for --level all)')
   .action(async (options) => {
+    if (options.all) options.level = 'all';
     const spinner = ora('Building tokens...').start();
     try {
       const result = await buildAllTokens({

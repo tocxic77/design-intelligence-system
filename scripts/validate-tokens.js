@@ -169,14 +169,16 @@ function main() {
 
   // Validate core tokens (primitive, semantic, component)
   const levels = ['primitive', 'semantic', 'component'];
+  let missingLevels = 0;
   
   for (const level of levels) {
     const levelDir = path.join(TOKENS_DIR, level);
     console.log(chalk.cyan(`\n📁 ${level}/`));
     
     if (!fs.existsSync(levelDir)) {
-      console.log(chalk.yellow(`   ⚠ Directory not found (expected for migration)`));
-      totalWarnings++;
+      console.log(chalk.red(`   ❌ REQUIRED directory not found: ${levelDir}`));
+      totalErrors++;
+      missingLevels++;
       continue;
     }
     

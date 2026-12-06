@@ -1117,7 +1117,7 @@ function buildFormFieldTokens() {
     root: { display: 'flex', flexDirection: 'column', gap: '{spacing.semantic.component.xs}' },
     variants: {
       default: {},
-      required: { '& label::after': { content: '\" *\"', color: '{color.semantic.status.error.light}' } },
+      required: { '& label::after': { content: '" * "', color: '{color.semantic.status.error.light}' } },
       error: { '& input': { borderColor: '{color.semantic.status.error.light}' } },
       success: { '& input': { borderColor: '{color.semantic.status.success.light}' } }
     }

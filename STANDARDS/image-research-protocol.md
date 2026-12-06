@@ -1,5 +1,7 @@
 # Image Research Protocol — Free Sources Only
 
+**Version:** 1.0.0
+
 ## Overview
 
 This protocol defines the **research and assisted download workflow** for graphic assets from free sources. No paid APIs, no automated bulk download, no assumption of freedom based on search results alone.

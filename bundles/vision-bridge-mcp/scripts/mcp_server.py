@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""MCP Server entry point for DSH Vision Bridge.
+"""MCP Server entry point for Vision Bridge.
 
-This is the stdio server that DSH launches. It imports and runs
-the MCP server from vision_bridge.py.
+This is the stdio server that launches the MCP server from vision_bridge.py.
+No DSH/Hermes coupling - fully portable.
 """
 from __future__ import annotations
 
-import os
 import sys
 from pathlib import Path
 
@@ -14,10 +13,6 @@ from pathlib import Path
 BUNDLE_DIR = Path(__file__).parent.parent
 SCRIPTS_DIR = BUNDLE_DIR / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
-
-# Set DSH_PROFILE if not set (for cache/credentials)
-if "DSH_PROFILE" not in os.environ:
-    os.environ["DSH_PROFILE"] = str(Path.home() / ".dsh")
 
 from vision_bridge import run_mcp_server
 

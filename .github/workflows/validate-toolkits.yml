@@ -2,122 +2,55 @@ name: Validate Toolkits
 
 on:
   push:
-    branches: [main]
-    paths:
-      - 'TOOLKIT/**'
+    branches: [main, fix/public-release-hardening]
   pull_request:
     branches: [main]
-    paths:
-      - 'TOOLKIT/**'
+
+permissions:
+  contents: read
 
 jobs:
-  validate-visual-qa:
+  validate-toolkits:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      matrix:
+        toolkit:
+          - design-tokens
+          - image-research
+          - laravel-integration
+          - design-critique
+          - visual-qa
     steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-          
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-        
-      - name: Install Playwright
-        run: cd TOOLKIT/visual-qa && pnpm exec playwright install --with-deps chromium
-        
-      - name: Lint visual-qa
-        run: cd TOOLKIT/visual-qa && pnpm lint
-        
-      - name: Format check visual-qa
-        run: cd TOOLKIT/visual-qa && pnpm format --check
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-  validate-design-tokens:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d669da2 # v4.1.0
         with:
-          node-version: '20'
+          version: 9.12.0
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
           cache: 'pnpm'
-          
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-        
-      - name: Lint design-tokens
-        run: cd TOOLKIT/design-tokens && pnpm lint
-        
-      - name: Format check design-tokens
-        run: cd TOOLKIT/design-tokens && pnpm format --check
-        
-      - name: Build tokens for example projects
+
+      - name: Run tests for ${{ matrix.toolkit }}
         run: |
-          cd TOOLKIT/design-tokens
-          pnpm build-tokens build --project=example-fintech
-          pnpm build-tokens build --project=example-saas
-          pnpm build-tokens validate --project=example-fintech
-          pnpm build-tokens validate --project=example-saas
+          cd TOOLKIT/${{ matrix.toolkit }}
+          pnpm run test
 
-  validate-image-research:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-          
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-        
-      - name: Lint image-research
-        run: cd TOOLKIT/image-research && pnpm lint
-        
-      - name: Format check image-research
-        run: cd TOOLKIT/image-research && pnpm format --check
+      - name: Lint ${{ matrix.toolkit }}
+        run: |
+          cd TOOLKIT/${{ matrix.toolkit }}
+          pnpm run lint
 
-  validate-laravel-integration:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-          
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-        
-      - name: Lint laravel-integration
-        run: cd TOOLKIT/laravel-integration && pnpm lint
-        
-      - name: Format check laravel-integration
-        run: cd TOOLKIT/laravel-integration && pnpm format --check
-
-  validate-design-critique:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-          
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-        
-      - name: Lint design-critique
-        run: cd TOOLKIT/design-critique && pnpm lint
-        
-      - name: Format check design-critique
-        run: cd TOOLKIT/design-critique && pnpm format --check
+      - name: Format check ${{ matrix.toolkit }}
+        run: |
+          cd TOOLKIT/${{ matrix.toolkit }}
+          pnpm run format --check

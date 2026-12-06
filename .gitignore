@@ -148,4 +148,6 @@ logs/
 *.tgz
 .vercel
 .netlify
-pnpm-lock.yaml
+
+# Lockfile (committed for reproducible installs)
+!pnpm-lock.yaml

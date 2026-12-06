@@ -47,7 +47,7 @@ design-intelligence-system/
 │   ├── image-research-protocol.md
 │   ├── design-critique-rubric.md
 │   ├── laravel-design-contract.md
-│   └── portability-dsh-hermes.md
+│   └── portability.md
 ├── TEMPLATES/                 # D. Reusable starters
 │   ├── project-template/
 │   ├── component-template/
@@ -56,7 +56,7 @@ design-intelligence-system/
 ├── bundles/                   # E. MCP Bundles
 │   └── vision-bridge-mcp/       # Vision Bridge (multi-provider image analysis)
 ├── .github/workflows/         # CI/CD validation
-└── TOOLKIT/install/           # DSH/Hermes installers
+└── config/                    # Project identity configs
 ```
 
 ---
@@ -76,13 +76,13 @@ design-intelligence-system/
 - **Multi-browser**: Chromium, Firefox, WebKit × Desktop/Tablet/Mobile
 
 ### Vision Bridge (MCP Bundle)
-- **Multi-provider fallback**: NVIDIA NIM → Google Gemini → Nous Portal → Windows OCR
-- **Input modes**: File path, base64 data, data URI
+- **Multi-provider fallback**: NVIDIA NIM → Google Gemini → Nous Portal → Local OCR
+- **Input modes**: File path, base64 (`image_data`), data URI (`image_uri`)
 - **Defensive copy + SHA-256 deduplication** to controlled temp directory
 - **Cache with TTL + size limits**, auto-cleanup
 - **External instruction/context** for caller-defined focus
 - **USD 0 budget**: All providers have free tiers; local OCR as ultimate fallback
-- **Note**: Chat/clipboard image upload (base64/data URI via MCP) is pending implementation
+- **Platform notes**: Local OCR uses pytesseract (Linux/macOS: requires system `tesseract`; Windows: includes PowerShell OCR script)
 
 ### Image Research (Free Sources Only)
 - **6 sources**: Unsplash, Pexels, Pixabay, Openverse, unDraw, SVG Repo
@@ -121,35 +121,8 @@ pnpm install --frozen-lockfile
 # 3. Install Playwright browsers
 cd TOOLKIT/visual-qa && pnpm exec playwright install --with-deps chromium firefox webkit
 
-# 4. Verify
-./TOOLKIT/install/dsh-verify.sh
-./TOOLKIT/install/hermes-verify.sh
-```
-
-### DSH Installation
-```bash
-# Automatic (discovers environment first)
-./TOOLKIT/install/dsh-discover.sh
-./TOOLKIT/install/dsh-install.sh
-
-# Restart shell
-source ~/.bashrc  # or ~/.zshrc
-
-# Verify
-dsh skill list
-```
-
-### Hermes Installation
-```bash
-# Automatic
-./TOOLKIT/install/hermes-discover.sh
-./TOOLKIT/install/hermes-install.sh
-
-# Restart shell
-source ~/.bashrc
-
-# Verify
-hermes skill list
+# 4. Verify all validations pass
+pnpm run validate:all
 ```
 
 ---
@@ -187,19 +160,35 @@ python bundles/vision-bridge-mcp/scripts/vision_bridge.py \
   --provider auto \
   --json
 
+# Base64 input (image_data)
+python bundles/vision-bridge-mcp/scripts/vision_bridge.py \
+  --image-data "iVBORw0KGgoAAA..." \
+  --json
+
+# Data URI input (image_uri)
+python bundles/vision-bridge-mcp/scripts/vision_bridge.py \
+  --image-uri "data:image/png;base64,iVBORw0KGgoAAA..." \
+  --json
+
 # With custom instruction (e.g., rubric evaluation)
 python bundles/vision-bridge-mcp/scripts/vision_bridge.py \
   --image ./path/to/screenshot.png \
   --instruction "Evaluate against 5-dimension rubric: Identity, Hierarchy, Typography, Images, Experience" \
   --json
+
+# OCR only (local, no API key required)
+python bundles/vision-bridge-mcp/scripts/vision_bridge.py \
+  --image ./path/to/screenshot.png \
+  --ocr-local \
+  --text
 ```
 
-**Configuration**: Set API keys in `~/.dsh/.credentials.yaml` (see `.credentials.example.yaml`):
+**Configuration**: Set API keys via environment variables or credentials file (see `.credentials.example.yaml`):
 - `NVIDIA_API_KEY` — NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b)
-- `GOOGLE_API_KEY` — Google Gemini (gemini-3.5-flash)
+- `GOOGLE_API_KEY` / `GEMINI_API_KEY` — Google Gemini (gemini-3.5-flash)
 - `NOUS_API_KEY` — Nous Portal (stepfun/step-3.7-flash:free)
 
-Environment variable fallbacks: `NVIDIA_API_KEY`, `GOOGLE_API_KEY`, `GEMINI_API_KEY`, `NOUS_API_KEY`.
+Credentials file location: `$VISION_BRIDGE_BASE_DIR/.credentials.yaml` (default: `~/.cache/vision-bridge/.credentials.yaml`) or set `VISION_BRIDGE_CREDS_FILE` explicitly.
 
 ### Research Images
 ```bash
@@ -234,7 +223,7 @@ pnpm run generate:tailwind -- --project=example-fintech --version=4
 | [Image Research](STANDARDS/image-research-protocol.md) | Free sources, licensing, attribution |
 | [Design Critique](STANDARDS/design-critique-rubric.md) | 7 conceptual + technical dimensions |
 | [Laravel Contract](STANDARDS/laravel-design-contract.md) | Blade, CSS, Tailwind 3/4 integration |
-| [Portability](STANDARDS/portability-dsh-hermes.md) | DSH/Hermes installers, MCP config |
+| [Portability](STANDARDS/portability.md) | Portable adapters, MCP config, no vendor lock-in |
 
 ---
 
@@ -261,11 +250,12 @@ design-intelligence-system/
 ├── pnpm-workspace.yaml       # TOOLKIT/* packages
 ├── .tool-versions            # asdf/mise: node 20.18.0, pnpm 9.12.0
 ├── .gitignore
-├── .credentials.example.yaml # Template for ~/.dsh/.credentials.yaml
+├── .credentials.example.yaml # Template for credentials (see Vision Bridge)
+├── eslint.config.js          # ESLint 9 flat config
 ├── LICENSE                   # MIT
 ├── CHANGELOG.md              # Keep a Changelog format
 ├── SKILLS/                   # 7 skills
-├── TOOLKIT/                  # 4 packages + install/
+├── TOOLKIT/                  # 4 packages
 ├── STANDARDS/                # 7 technical docs
 ├── TEMPLATES/                # 4 template types
 ├── bundles/                  # MCP bundles (vision-bridge-mcp)
@@ -319,11 +309,14 @@ pnpm run test:tokens          # Style Dictionary build all projects
 ### CI Pipeline (GitHub Actions)
 - ✅ Dependency install (frozen lockfile)
 - ✅ Skill structure validation
-- ✅ Standards markdown lint
+- ✅ Standards markdown lint + required sections
 - ✅ Token build (all projects, all platforms)
-- ✅ Visual QA test suite (48 tests × 8 browsers)
-- ✅ DSH install + verify
-- ✅ Hermes install + verify
+- ✅ Token validation (strict: fails on missing dirs)
+- ✅ Visual QA lint + format check
+- ✅ Design tokens lint + format check + build
+- ✅ Image research lint + format check
+- ✅ Laravel integration lint + format check
+- ✅ Design critique lint + format check
 
 ---
 
@@ -355,9 +348,7 @@ pnpm run test:tokens          # Style Dictionary build all projects
 ## 🔒 Security
 
 - **Zero credentials in repo** — `.env*` in `.gitignore`
-- **MCP/OAuth per agent** — DSH and Hermes configure independently
-- **Idempotent installers** — Safe to re-run
-- **Rollback on uninstall** — Backups restored
+- **MCP/OAuth per agent** — Each agent configures independently
 - **Dependency locking** — `pnpm-lock.yaml` committed
 - **Supply chain** — Renovate for patch/minor only; majors manual
 
@@ -404,7 +395,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 - [ ] Standards: MCP configuration guide
 - [ ] Templates: Component library starter
 - [ ] CI: Visual regression baseline management
-- [ ] Vision Bridge: MCP tool for chat/clipboard image upload (base64/data URI)
+- [ ] Vision Bridge: MCP server optimizations (connection pooling, streaming)
 
 ---
 

@@ -19,7 +19,7 @@ All three hardening batches complete. Repository is **clean, portable, secure, a
 - Rewrote `portability.md` as honest portable guide
 - Removed all non-existent installer references from `package.json`, `README.md`, `pnpm-workspace.yaml`
 
-## Batch 3 — Final Validation (This Report)
+## Batch 3 — Final Validation (Complete)
 - Privacy sweep: **zero private paths, zero secrets, zero DSH/Hermes hard refs**
 - Full validation suite: **all pass** (lint, skills, standards, tokens)
 - Toolkit tests: **53/53 tests pass** across 4 toolkits
