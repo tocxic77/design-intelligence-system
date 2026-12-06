@@ -9,7 +9,7 @@ All critical blockers from Manus/Claude audits resolved. Repository is **clean, 
 |---------|--------|-----|
 | **1. CI/CD broken** (invalid `pnpm/action-setup` SHA) | ✅ FIXED | Updated all 3 workflows to valid SHA `7088e561eb65bb68695d245aa206f005ef30921d` (v4.1.0) |
 | **2. Private path leak** (`.pyc` with OneDrive path) | ✅ FIXED | Removed `.pyc` from index, added `__pycache__/` and `*.pyc` to `.gitignore` |
-| **3. `validate:tokens` fails in clean checkout** | ✅ FIXED | Updated to check built tokens in `dist/`, gracefully skip if not built |
+| **3. `validate:tokens` fails in clean checkout** | ✅ FIXED | Updated to check built tokens in `dist/`; **skips core token validation with warning if no build exists** (design-tokens test still builds + validates) |
 | **4. `design-tokens` test fails** (schema errors) | ✅ FIXED | Added `easing` to DTCG schema enum for motion tokens |
 | **5. `design-critique` not in workspace** | ✅ FIXED | Added to `pnpm-workspace.yaml`, regenerated lockfile |
 | **6. `format --check` gives false green** | ✅ FIXED | Changed workflows to use `format:check` script |
@@ -49,7 +49,8 @@ pnpm install --frozen-lockfile → ✅ Clean
 ## Security & Privacy ✅
 
 - No hardcoded secrets (only `.credentials.example.yaml` with placeholders)
-- No private Windows/OneDrive paths in tracked files (`.pyc` removed, gitignore updated)
+- No private Windows/OneDrive paths in **current tracked files** (`.pyc` removed from index, gitignore updated)
+- **Note**: `.pyc` with OneDrive path exists in git history at commit `e4b1f04`; full purge requires history rewrite + force-push
 - No internal project names in repo (`agroTerramica` absent from source)
 - No DSH/Hermes runtime coupling (Vision Bridge uses `VISION_BRIDGE_BASE_DIR`)
 - `.gitignore` excludes secrets/cache (`__pycache__/`, `*.pyc`, `.credentials.yaml`)

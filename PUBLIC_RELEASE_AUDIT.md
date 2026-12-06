@@ -1,16 +1,17 @@
-# Public Release Audit — `main` @ `c6d2f11`
+# Public Release Audit — `main` @ `80ac253`
 
 ## Audit Scope
-Complete review of `design-intelligence-system` for public GitHub release (branch: `main`, commit: `c6d2f11`).
+Complete review of `design-intelligence-system` for public GitHub release (branch: `main`, commit: `80ac253`).
 
 ## Security & Privacy ✅
 | Item | Status | Notes |
 |------|--------|-------|
 | No hardcoded secrets | PASS | Only `.credentials.example.yaml` with placeholders |
-| No private Windows/OneDrive paths | PASS | Verified by grep sweep; `.pyc` removed from index |
+| No private Windows/OneDrive paths in **current tracked files** | PASS | `.pyc` removed from index, gitignore updated |
+| **History note** | — | `.pyc` with OneDrive path exists in git history at `e4b1f04`; full purge requires history rewrite + force-push |
 | No internal project names | PASS | `agroTerramica` absent from tracked source files |
 | No DSH/Hermes runtime coupling | PASS | All references removed or moved to optional docs |
-| `.gitignore` excludes secrets/cache | PASS | `__pycache__/`, `*.pyc`, `.credentials.yaml`, `__pycache__/` ignored |
+| `.gitignore` excludes secrets/cache | PASS | `__pycache__/`, `*.pyc`, `.credentials.yaml` ignored |
 
 ## Functionality ✅
 | Component | Test Status | Coverage |
