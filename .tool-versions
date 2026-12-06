@@ -1,0 +1,6 @@
+# Tool versions for asdf / mise
+# Install with: asdf install (or mise install)
+# See: https://asdf-vm.com/ or https://mise.jdx.dev/
+
+nodejs 20.18.0
+pnpm 9.12.0

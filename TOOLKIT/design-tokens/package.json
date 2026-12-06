@@ -1,0 +1,44 @@
+{
+  "name": "@design-intelligence/design-tokens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Design Tokens Toolkit — Style Dictionary v4 + DTCG, multi-platform output",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "build-tokens": "bin/build-tokens.js"
+  },
+  "scripts": {
+    "build": "echo 'No build step required (ESM)'",
+    "build:tokens": "node bin/build-tokens.js",
+    "test": "node bin/build-tokens.js --all && node scripts/validate-output.js",
+    "validate": "node scripts/validate-tokens.js",
+    "clean": "rm -rf dist",
+    "lint": "eslint src bin --ext .js",
+    "format": "prettier --write src bin scripts"
+  },
+  "dependencies": {
+    "style-dictionary": "^4.0.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "ora": "^8.0.0",
+    "glob": "^11.0.0",
+    "yaml": "^2.5.0",
+    "fs-extra": "^11.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/fs-extra": "^11.0.0",
+    "typescript": "^5.5.0",
+    "tsx": "^4.16.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

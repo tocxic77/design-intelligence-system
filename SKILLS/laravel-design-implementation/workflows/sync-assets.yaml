@@ -1,0 +1,154 @@
+name: "Sync Assets to Laravel Public"
+version: "1.0.0"
+description: "Copy optimized fonts, icons, images, and design tokens to Laravel public directory"
+category: "laravel-design-implementation"
+phase: "deliver"
+estimatedTime: "5 minutes"
+prerequisites:
+  - "Image optimization complete (image-research/optimize-assets)"
+  - "Font files prepared in resources/fonts/"
+  - "Icon sources in resources/icons/"
+  - "Design tokens CSS generated"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+
+steps:
+  - id: "1"
+    name: "Sync Fonts"
+    description: "Process and copy fonts to public/fonts/"
+    type: "sync"
+    instructions:
+      - "For each font family in design tokens:"
+      - "  Locate source in resources/fonts/{family}/"
+      - "  Verify variable font (WOFF2 variations) or static weights"
+      - "  Convert to WOFF2 if needed (woff2_compress)"
+      - "  Subset for used unicode-range (latin, latin-ext)"
+      - "  Generate @font-face declarations in fonts.css"
+      - "  Copy to public/fonts/{family}-{weight}-{style}.woff2"
+      - "  Generate public/css/fonts.css with all @font-face rules"
+      - "  Include font-display: swap"
+      - "  Include unicode-range for subsetting"
+    output:
+      fonts:
+        type: "array"
+        items:
+          type: "object"
+          properties:
+            family: { type: "string" }
+            files: { type: "array" }
+            cssPath: { type: "string" }
+
+  - id: "2"
+    name: "Sync Icons"
+    description: "Build SVG sprite and copy to public/icons/"
+    type: "sync"
+    instructions:
+      - "Read all SVGs from resources/icons/system/"
+      - "Optimize each with svgo (remove fill/stroke, cleanup)"
+      - "Extract viewBox and path data"
+      - "Build sprite.svg with <symbol> elements"
+      - "Copy to public/icons/sprite.svg"
+      - "Generate icon component (resources/views/components/ui/icon.blade.php)"
+      - "Verify all icons have unique IDs"
+    output:
+      icons:
+        type: "object"
+        properties:
+          spritePath: { type: "string" }
+          count: { type: "number" }
+          componentPath: { type: "string" }
+
+  - id: "3"
+    name: "Sync Images"
+    description: "Copy optimized images to public/assets/optimized/"
+    type: "sync"
+    instructions:
+      - "Copy assets/optimized/ → public/assets/optimized/"
+      - "Copy assets/manifest.json → public/assets/manifest.json"
+      - "Verify all files in manifest exist on disk"
+      - "Verify manifest.json valid JSON"
+      - "Generate optimized-image Blade component if not exists"
+    output:
+      images:
+        type: "object"
+        properties:
+          count: { type: "number" }
+          manifestPath: { type: "string" }
+          componentPath: { type: "string" }
+
+  - id: "4"
+    name: "Sync Design Tokens CSS"
+    description: "Copy variables.css to public/css/design-tokens.css"
+    type: "sync"
+    instructions:
+      - "Copy dist/{project}/css/variables.css → public/css/design-tokens.css"
+      - "Verify :root and .dark selectors present"
+      - "Verify all semantic tokens present"
+      - "Generate Blade directive @assetVersion for cache busting"
+    output:
+      css:
+        type: "object"
+        properties:
+          path: { type: "string" }
+          verified: { type: "boolean" }
+
+  - id: "5"
+    name: "Generate Vite Manifest"
+    description: "Build Vite manifest for cache-busted asset references"
+    type: "generation"
+    instructions:
+      - "Run Vite build: pnpm build"
+      - "Verify public/build/manifest.json generated"
+      - "Manifest maps source → hashed output files"
+      - "Include: CSS, JS, fonts, icons"
+    output:
+      manifest:
+        type: "object"
+        properties:
+          path: { type: "string" }
+          entries: { type: "number" }
+
+  - id: "6"
+    name: "Validate Asset Pipeline"
+    description: "Verify complete asset pipeline"
+    type: "validation"
+    instructions:
+      - "Check fonts: WOFF2, font-display: swap, unicode-range"
+      - "Check icons: sprite.svg exists, symbols have IDs"
+      - "Check images: manifest valid, all formats present, sizes correct"
+      - "Check CSS: design-tokens.css loads, variables resolve"
+      - "Check Vite: manifest.json exists, entries > 0"
+      - "Run visual-qa on asset test page"
+    output:
+      validation:
+        type: "object"
+        properties:
+          passed: { type: "boolean" }
+          issues: { type: "array" }
+
+outputs:
+  - name: "syncedAssets"
+    type: "object"
+    properties:
+      fonts: { type: "object" }
+      icons: { type: "object" }
+      images: { type: "object" }
+      css: { type: "object" }
+      manifest: { type: "object" }
+      validation: { type: "object" }
+
+acceptanceCriteria:
+  - "All fonts in WOFF2 with font-display: swap"
+  - "Icon sprite built with all system icons"
+  - "Optimized images copied with manifest"
+  - "Design tokens CSS in public/css/"
+  - "Vite manifest generated for cache busting"
+  - "All validation checks pass"
+
+references:
+  - "SKILLS/laravel-design-implementation/references/asset-pipeline.md"
+  - "SKILLS/image-research/references/optimization-pipeline.md"
+  - "SKILLS/design-system-architect/references/platform-adapters.md"

@@ -1,0 +1,102 @@
+name: "Validate Differentiation"
+version: "1.0.0"
+description: "Ensure the direction is meaningfully distinct from competitors"
+category: "art-direction"
+phase: "validate"
+estimatedTime: "30 minutes"
+prerequisites:
+  - "Complete direction.md exists"
+  - "Competitor visual analysis available"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+  - name: "direction"
+    type: "object"
+    required: true
+  - name: "competitors"
+    type: "array"
+    items: { type: "object" }
+
+steps:
+  - id: "1"
+    name: "Blur Test"
+    description: "Check recognizability at low fidelity"
+    type: "test"
+    instructions:
+      - "Take hero/key screen screenshot"
+      - "Apply 20px Gaussian blur"
+      - "Show to 3 people unfamiliar with project"
+      - "Ask: 'What product is this? What's the personality?'"
+      - "Pass: Correct category + at least 1 trait identified"
+      - "Fail: Generic 'dashboard', 'app', 'website'"
+
+  - id: "2"
+    name: "Grayscale Test"
+    description: "Verify hierarchy and character without color"
+    type: "test"
+    instructions:
+      - "Convert hero screen to grayscale"
+      - "Check: Primary CTA still visually dominant?"
+      - "Check: Character readable? (structure, density, typography)"
+      - "Check: Brand moments still distinctive?"
+      - "Pass: Hierarchy clear, character perceptible"
+      - "Fail: Flat, generic, CTA lost"
+
+  - id: "3"
+    name: "Competitor Matrix"
+    description: "Map visual attributes against competitors"
+    type: "analysis"
+    instructions:
+      - "Attributes: Character, Accent Hue, Neutral Temp, Typography Style, Motion Feel, Density, Illustration Style, Corner Style, Shadow Style, Focus Style"
+      - "Rate each: 1=Generic, 2=Common, 3=Distinct, 4=Unique"
+      - "Our product must score 3+ on ≥3 attributes"
+      - "No attribute where we match competitor exactly"
+      - "Document: Matrix with scores and differentiators"
+
+  - id: "4"
+    name: "Attribute Mapping"
+    description: "Deep dive on differentiating attributes"
+    type: "analysis"
+    instructions:
+      - "List 10-15 visual attributes from direction"
+      - "For each: Our choice, Competitor A, B, C choices"
+      - "Identify: Where we uniquely own an attribute"
+      - "Identify: Where we follow convention (acceptable)"
+      - "Identify: Where we accidentally match competitor (fix)"
+
+  - id: "5"
+    name: "Differentiation Decision"
+    description: "Pass/fail with specific feedback"
+    type: "decision"
+    instructions:
+      - "Pass: Blur test passes, Grayscale passes, Matrix ≥3 distinct attributes"
+      - "Conditional: 1 test marginal, clear fix identified"
+      - "Fail: Multiple tests fail, fundamental repositioning needed"
+      - "Document: Decision, evidence, required changes if any"
+
+outputs:
+  - name: "differentiationResult"
+    type: "object"
+    properties:
+      blurTest: { type: "object" }
+      grayscaleTest: { type: "object" }
+      competitorMatrix: { type: "object" }
+      attributeMapping: { type: "object" }
+      decision: { type: "string", enum: ["pass", "conditional", "fail"] }
+      requiredChanges: { type: "array" }
+
+acceptanceCriteria:
+  - "Blur test: Recognizable category + trait"
+  - "Grayscale test: Hierarchy + character visible"
+  - "Competitor matrix: ≥3 attributes at distinct/unique"
+  - "No exact visual matches with competitors"
+  - "Decision documented with evidence"
+  - "If conditional/fail: specific changes identified"
+
+references:
+  - "references/corporate-examples.md"
+  - "references/technology-examples.md"
+  - "references/editorial-examples.md"
+  - "references/saas-examples.md"

@@ -1,0 +1,177 @@
+name: "Run Full Design Intelligence Process"
+version: "1.0.0"
+description: "End-to-end orchestration of all 5 phases with gates"
+category: "design-intelligence"
+phase: "orchestrate"
+estimatedTime: "16-34 hours (2-5 days)"
+prerequisites:
+  - "Project brief and stakeholder access"
+  - "All skills installed and configured"
+  - "DSH profile with 21st-mcp bundle active"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+  - name: "parallelize"
+    type: "boolean"
+    default: true
+    description: "Enable parallelization where possible"
+
+steps:
+  - id: "1"
+    name: "Phase 1: Direction"
+    description: "Run complete art direction workflow"
+    type: "orchestration"
+    skill: "art-direction"
+    workflow: "complete-art-direction"
+    instructions:
+      - "Execute art-direction run --project={project}"
+      - "Wait for completion"
+      - "Verify gate: direction.md + tokens/project.dtcg.json + differentiation validated + sign-off"
+      - "If gate fails: iterate art-direction workflows until pass"
+    outputs:
+      directionArtifacts:
+        type: "object"
+        properties:
+          directionMd: { type: "boolean" }
+          projectTokens: { type: "boolean" }
+          differentiationValidated: { type: "boolean" }
+          signOff: { type: "boolean" }
+
+  - id: "2"
+    name: "Phase 2: Tokens"
+    description: "Build all token levels and platform adapters"
+    type: "orchestration"
+    skill: "design-system-architect"
+    workflow: "build-all-tokens"
+    condition: "Phase 1 gate passed"
+    instructions:
+      - "Execute design-system-architect build --project={project}"
+      - "Wait for completion"
+      - "Verify gate: all validations pass (primitive, semantic, component, adapters)"
+      - "If gate fails: fix validation errors, re-run"
+    outputs:
+      tokenArtifacts:
+        type: "object"
+        properties:
+          primitiveValid: { type: "boolean" }
+          semanticValid: { type: "boolean" }
+          componentValid: { type: "boolean" }
+          adaptersValid: { type: "boolean" }
+          crossLevelRefs: { type: "boolean" }
+
+  - id: "3"
+    name: "Phase 3: Components (Parallel Start)"
+    description: "Design IA, flows, responsive, interactions"
+    type: "orchestration"
+    skill: "ui-ux-design"
+    workflow: "design-ia-and-flows"
+    condition: "Phase 2 semantic tokens stable (can start before Phase 2 complete if parallelize=true)"
+    instructions:
+      - "Execute ui-ux-design ia --project={project}"
+      - "Execute ui-ux-design interactions --project={project}"
+      - "Execute ui-ux-design responsive --project={project}"
+      - "Wait for completion"
+      - "Verify gate: IA map, flows, responsive spec, interaction specs complete"
+    outputs:
+      componentArtifacts:
+        type: "object"
+        properties:
+          iaMap: { type: "boolean" }
+          userFlows: { type: "boolean" }
+          responsiveSpec: { type: "boolean" }
+          interactionSpecs: { type: "boolean" }
+
+  - id: "4"
+    name: "Phase 4: Implementation"
+    description: "Generate Blade components, Tailwind configs, sync assets, source images"
+    type: "orchestration"
+    skills: ["laravel-design-implementation", "image-research"]
+    workflows: ["generate-all-components", "generate-tailwind-configs", "sync-assets", "source-assets", "optimize-assets"]
+    condition: "Phase 2 gate passed (tokens ready)"
+    instructions:
+      - "Execute laravel-design components --project={project}"
+      - "Execute laravel-design tailwind --project={project} --version=both"
+      - "Execute laravel-design assets --project={project}"
+      - "Execute image-research search --project={project}"
+      - "Execute image-research optimize --project={project}"
+      - "Wait for completion"
+      - "Verify 4 validation gates: Blade, Tailwind, Assets, Token Compliance"
+      - "If any fail: fix and re-validate"
+    outputs:
+      implementationArtifacts:
+        type: "object"
+        properties:
+          bladeValid: { type: "boolean" }
+          tailwindValid: { type: "boolean" }
+          assetsValid: { type: "boolean" }
+          tokenCompliance: { type: "boolean" }
+
+  - id: "5"
+    name: "Phase 5: Critique"
+    description: "Visual QA inspection + Design critique session"
+    type: "orchestration"
+    skills: ["visual-qa", "design-critique-engine"]
+    workflows: ["full-inspection", "run-critique"]
+    condition: "Phase 4 all 4 validations passed"
+    instructions:
+      - "Deploy implementation to test URL"
+      - "Execute visual-qa inspect --project={project} --url={testUrl}"
+      - "Wait for Visual QA report"
+      - "Execute design-critique run --project={project} --url={testUrl} --qa-report=visual-qa-report.json"
+      - "Wait for critique report"
+      - "Verify gate: weighted avg ≥ 7.0, no critical defects"
+      - "If conditional: fix action items, re-run critique"
+      - "If block: major revision, return to appropriate phase"
+    outputs:
+      critiqueArtifacts:
+        type: "object"
+        properties:
+          visualQaPassed: { type: "boolean" }
+          critiquePassed: { type: "boolean" }
+          weightedAverage: { type: "number" }
+          criticalDefects: { type: "number" }
+          actionItems: { type: "array" }
+
+  - id: "6"
+    name: "Final Validation & Release"
+    description: "Confirm all gates passed, prepare release"
+    type: "validation"
+    condition: "All 5 phases gates passed"
+    instructions:
+      - "Run final visual-qa regression test against baseline"
+      - "Run design-critique technical-audit"
+      - "Verify all action items from critiques resolved or tracked"
+      - "Tag release: design-system-architect v{x.y.z}, project v{x.y.z}"
+      - "Update CHANGELOG.md"
+      - "Document release notes"
+    outputs:
+      releaseReady: { type: "boolean" }
+
+outputs:
+  - name: "processResult"
+    type: "object"
+    properties:
+      allPhasesPassed: { type: "boolean" }
+      phaseResults: { type: "object" }
+      releaseReady: { type: "boolean" }
+      totalDuration: { type: "string" }
+
+acceptanceCriteria:
+  - "All 5 phases complete in order"
+  - "All phase gates passed"
+  - "Visual QA: 0 critical, high ≤ 2, 100% token compliance, 0 a11y critical"
+  - "Critique: weighted avg ≥ 7.0, no critical defects"
+  - "All action items resolved or tracked with owners/dates"
+  - "Release tagged and documented"
+
+references:
+  - "references/process-overview.md"
+  - "SKILLS/art-direction/workflows/complete-art-direction.yaml"
+  - "SKILLS/design-system-architect/workflows/build-all-tokens.yaml"
+  - "SKILLS/ui-ux-design/workflows/design-ia-and-flows.yaml"
+  - "SKILLS/laravel-design-implementation/workflows/generate-all-components.yaml"
+  - "SKILLS/image-research/workflows/source-assets.yaml"
+  - "SKILLS/visual-qa/workflows/full-inspection.yaml"
+  - "SKILLS/design-critique-engine/workflows/run-critique.yaml"

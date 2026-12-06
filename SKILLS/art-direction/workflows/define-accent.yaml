@@ -1,0 +1,103 @@
+name: "Define Accent"
+version: "1.0.0"
+description: "Select primary brand color and build harmonic relationships with accessibility validation"
+category: "art-direction"
+phase: "define"
+estimatedTime: "45 minutes"
+prerequisites:
+  - "Character defined"
+  - "Neutral ramp selected"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+  - name: "character"
+    type: "object"
+    required: true
+  - name: "neutralRamp"
+    type: "string"
+    required: true
+
+steps:
+  - id: "1"
+    name: "Select Accent Hue"
+    description: "Choose primary hue aligned with character"
+    type: "decision"
+    instructions:
+      - "Steward (trust, stability): Blue, Indigo, Teal"
+      - "Expert (precision, authority): Blue, Indigo, Violet"
+      - "Partner (warmth, collaboration): Emerald, Teal, Amber"
+      - "Craftsperson (precision, quality): Cyan, Blue, Violet"
+      - "Builder (empowering, pragmatic): Indigo, Blue, Emerald"
+      - "Explorer (creativity, boundary): Violet, Purple, Fuchsia, Orange"
+      - "Avoid: Red (error association), Yellow (warning/low contrast)"
+
+  - id: "2"
+    name: "Determine Saturation & Luminance"
+    description: "Fine-tune for accessibility on both backgrounds"
+    type: "analysis"
+    instructions:
+      - "Test hue at 500 (mid) on white (light) and 950 (dark)"
+      - "Adjust: Light mode needs darker (600-700), Dark mode needs lighter (400-500)"
+      - "Target: 4.5:1 minimum on both, 7:1 preferred for body text"
+      - "Use tool: Stark, Colorable, or manual calculation"
+
+  - id: "3"
+    name: "Build Harmonic Relationships"
+    description: "Generate accent scale and semantic mappings"
+    type: "generation"
+    instructions:
+      - "Primary: Selected hue at accessible luminance"
+      - "On-primary: White or 950 (contrast ≥ 4.5:1)"
+      - "Hover: Primary ± 50 step (darker light, lighter dark)"
+      - "Active: Primary ± 100 step"
+      - "Secondary: Desaturated variant (20% saturation)"
+      - "Semantic mappings: accent.primary, accent.onPrimary, accent.hover, accent.active, accent.secondary"
+
+  - id: "4"
+    name: "Validate Full Accessibility"
+    description: "Comprehensive contrast verification"
+    type: "validation"
+    instructions:
+      - "Primary on white (light bg): ≥ 4.5:1"
+      - "Primary on 950 (dark bg): ≥ 4.5:1"
+      - "On-primary on primary: ≥ 4.5:1"
+      - "Hover/Active states: ≥ 3:1 from primary"
+      - "Focus ring (3px primary): ≥ 3:1 from adjacent"
+      - "Test with color blindness simulators (protanopia, deuteranopia, tritanopia)"
+
+  - id: "5"
+    name: "Document Accent"
+    description: "Record accent specification"
+    type: "documentation"
+    instructions:
+      - "Hue, saturation, luminance values"
+      - "All contrast ratios documented"
+      - "Semantic token mappings"
+      - "Add to tokens/project.dtcg.json: project.accent"
+      - "Include color blindness safety notes"
+
+outputs:
+  - name: "accentResult"
+    type: "object"
+    properties:
+      hue: { type: "number" }
+      saturation: { type: "number" }
+      luminance: { type: "number" }
+      contrasts: { type: "object" }
+      semanticMappings: { type: "object" }
+      tokenOverride: { type: "object" }
+
+acceptanceCriteria:
+  - "Hue selected with character rationale"
+  - "Light mode (600-700) and dark mode (400-500) accessible"
+  - "All contrast ratios ≥ 4.5:1 (7:1 preferred)"
+  - "Harmonic scale generated"
+  - "Color blindness safe"
+  - "Token override recorded"
+
+references:
+  - "references/corporate-examples.md"
+  - "references/technology-examples.md"
+  - "STANDARDS/token-levels-and-structure.md"

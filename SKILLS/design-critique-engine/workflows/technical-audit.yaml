@@ -1,0 +1,105 @@
+name: "Technical Design Audit"
+version: "1.0.0"
+description: "Automated technical audit of implementation against design system standards"
+category: "design-critique-engine"
+phase: "validate"
+estimatedTime: "15 minutes"
+prerequisites:
+  - "Implementation deployed"
+  - "Visual QA report available"
+  - "Component tokens available"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+  - name: "url"
+    type: "string"
+    required: true
+  - name: "visualQaReport"
+    type: "string"
+    required: true
+
+steps:
+  - id: "1"
+    name: "Token Compliance Audit"
+    description: "Verify zero hardcoded design values"
+    type: "audit"
+    instructions:
+      - "Run Visual QA token compliance capability"
+      - "Check all computed styles against semantic tokens"
+      - "Report every mismatch with token gap"
+      - "Classify: Critical (layout-breaking), High (visible), Medium (near-boundary)"
+
+  - id: "2"
+    name: "Accessibility Audit"
+    description: "Full WCAG 2.1 AA compliance check"
+    type: "audit"
+    instructions:
+      - "Run axe-core on all pages/components"
+      - "Check contrast ratios for all text"
+      - "Verify keyboard navigation flow"
+      - "Check focus indicators (3px ring, offset)"
+      - "Verify reduced-motion compliance"
+      - "Check ARIA landmarks and labels"
+      - "Report: violations by impact (critical, serious, moderate, minor)"
+
+  - id: "3"
+    name: "Responsive Audit"
+    description: "Verify all breakpoints functional"
+    type: "audit"
+    instructions:
+      - "Test mobile (375), tablet (768), desktop (1280), wide (1536)"
+      - "Check no horizontal overflow at any breakpoint"
+      - "Verify touch targets ≥ 44×44px on mobile"
+      - "Check layout adapts (not just scales)"
+      - "Verify container queries where used"
+      - "Report: issues per breakpoint"
+
+  - id: "4"
+    name: "Component API Audit"
+    description: "Verify component usage matches token API"
+    type: "audit"
+    instructions:
+      - "Check each component instance uses valid variants/sizes"
+      - "Verify no invalid variant combinations"
+      - "Check slot composition follows patterns"
+      - "Verify state handling (loading, disabled, error)"
+      - "Report: deviations from component token API"
+
+  - id: "5"
+    name: "Performance Audit"
+    description: "Check Core Web Vitals and asset optimization"
+    type: "audit"
+    instructions:
+      - "LCP: Hero image optimized (WebP/AVIF, correct size)"
+      - "CLS: No layout shifts (explicit dimensions, font-display: swap)"
+      - "INP: No blocking JS, optimized interactions"
+      - "Images: WebP/AVIF + JPEG, responsive srcset"
+      - "Fonts: WOFF2, subsetted, font-display: swap"
+      - "Report: CWV metrics + optimization status"
+
+outputs:
+  - name: "auditReport"
+    type: "object"
+    properties:
+      tokenCompliance: { type: "object" }
+      accessibility: { type: "object" }
+      responsive: { type: "object" }
+      componentApi: { type: "object" }
+      performance: { type: "object" }
+      overallScore: { type: "number" }
+      blockers: { type: "array" }
+
+acceptanceCriteria:
+  - "Token compliance: 0 critical/high mismatches"
+  - "Accessibility: 0 critical/serious axe violations"
+  - "Responsive: 0 horizontal overflow, all touch targets ≥ 44px"
+  - "Component API: 0 invalid variant/size combinations"
+  - "Performance: LCP < 2.5s, CLS < 0.1, INP < 200ms"
+  - "Overall score ≥ 7/10"
+
+references:
+  - "STANDARDS/design-critique-rubric.md"
+  - "STANDARDS/visual-qa-protocol.md"
+  - "SKILLS/visual-qa/references/inspection-capabilities.md"

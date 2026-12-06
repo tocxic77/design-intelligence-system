@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Image Semantic Review Thresholds",
+  "description": "Configurable thresholds for image evaluation by project and role",
+  "type": "object",
+  "properties": {
+    "defaults": {
+      "type": "object",
+      "description": "Default thresholds applied when no project/role-specific config exists",
+      "properties": {
+        "resolution": {
+          "type": "object",
+          "properties": {
+            "minWidth": { "type": "integer", "default": 1200, "description": "Minimum width in pixels" },
+            "minHeight": { "type": "integer", "default": 800, "description": "Minimum height in pixels" }
+          }
+        },
+        "fileSize": {
+          "type": "object",
+          "description": "Maximum recommended file size in KB by role",
+          "properties": {
+            "hero-photo": { "type": "integer", "default": 500 },
+            "hero-illustration": { "type": "integer", "default": 300 },
+            "card-photo": { "type": "integer", "default": 300 },
+            "card-illustration": { "type": "integer", "default": 150 },
+            "portrait": { "type": "integer", "default": 400 },
+            "icon": { "type": "integer", "default": 50 },
+            "background": { "type": "integer", "default": 500 },
+            "content": { "type": "integer", "default": 300 }
+          }
+        },
+        "aspectRatio": {
+          "type": "object",
+          "properties": {
+            "tolerancePass": { "type": "number", "default": 0.08 },
+            "toleranceWarn": { "type": "number", "default": 0.20 },
+            "expectedByRole": {
+              "type": "object",
+              "properties": {
+                "hero-photo": [1.78, 2.33],
+                "hero-illustration": [1.78, 1.33],
+                "card-photo": [1.33, 1.5, 1.0],
+                "card-illustration": [1.33, 1.5, 1.0],
+                "portrait": [0.75, 0.67, 0.8],
+                "icon": [1.0],
+                "background": [1.78, 2.33],
+                "content": [1.78, 1.33, 1.5, 1.0]
+              }
+            }
+          }
+        },
+        "format": {
+          "type": "object",
+          "properties": {
+            "preferred": ["webp", "avif"],
+            "accepted": ["jpeg", "png", "webp", "avif"],
+            "legacy": ["gif", "bmp", "tiff"]
+          }
+        },
+        "colorSpace": {
+          "type": "object",
+          "properties": {
+            "accepted": ["srgb", "rgb", "p3"],
+            "requireProfile": false
+          }
+        },
+        "altText": {
+          "type": "object",
+          "properties": {
+            "minLength": { "type": "integer", "default": 10 },
+            "maxLength": { "type": "integer", "default": 150 },
+            "complexMinLength": { "type": "integer", "default": 80 }
+          }
+        },
+        "lazyLoading": {
+          "type": "object",
+          "properties": {
+            "requiredForNonHero": true
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "object",
+      "description": "Project-specific overrides",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "roles": {
+            "type": "object",
+            "description": "Role-specific thresholds for this project",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "fileSize": { "type": "object", "additionalProperties": { "type": "integer" } },
+                "resolution": { "type": "object", "properties": { "minWidth": { "type": "integer" }, "minHeight": { "type": "integer" } } },
+                "aspectRatio": { "type": "object", "properties": { "expected": { "type": "array", "items": { "type": "number" } } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

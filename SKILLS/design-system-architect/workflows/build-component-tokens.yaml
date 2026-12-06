@@ -1,0 +1,226 @@
+name: "Build Component Tokens"
+version: "1.0.0"
+description: "Generate component token APIs from semantic tokens + signature elements"
+category: "design-system-architect"
+phase: "build"
+estimatedTime: "3 minutes"
+prerequisites:
+  - "Semantic tokens built"
+  - "Art direction signature elements (corners, shadows, motion, focus)"
+  - "Character defined (affects variant styling)"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+
+steps:
+  - id: "1"
+    name: "Load Semantic Tokens & Art Direction"
+    description: "Load semantic tokens and direction.md for signature elements"
+    type: "setup"
+    instructions:
+      - "Load all 10 semantic token files"
+      - "Read direction.md for: corners, shadows, motion, focus, character"
+      - "Extract signature element values"
+
+  - id: "2"
+    name: "Generate Button Tokens"
+    description: "Root, 7 variants, 5 sizes, 6 states, 2 slots"
+    type: "generation"
+    instructions:
+      - "Root: display, align, gap, fontFamily, fontWeight, borderRadius, borderWidth, transition, cursor"
+      - "Variants: primary, secondary, ghost, danger, success, outline, link"
+      - "Sizes: xs, sm, md, lg, xl (padding, fontSize, gap)"
+      - "States: hover, active, focus, disabled, loading"
+      - "Slots: icon, spinner"
+      - "References: semantic tokens only"
+
+  - id: "3"
+    name: "Generate Input Tokens"
+    description: "Root, label, input, 4 states, 2 slots"
+    type: "generation"
+    instructions:
+      - "Root: display, flexDirection, gap"
+      - "Label: fontSize, fontWeight, color"
+      - "Input: width, padding, fontSize, fontFamily, lineHeight, backgroundColor, borderWidth, borderRadius, color, placeholderColor, transition, outline"
+      - "States: default, error, success, disabled (each with borderColor, focus ring)"
+      - "Slots: errorMessage, hint"
+
+  - id: "4"
+    name: "Generate Badge Tokens"
+    description: "Root, 6 variants"
+    type: "generation"
+    instructions:
+      - "Root: display, align, fontSize, fontWeight, lineHeight, borderRadius, padding"
+      - "Variants: default, primary, success, warning, error, info"
+      - "References: semantic tokens only"
+
+  - id: "5"
+    name: "Generate Avatar Tokens"
+    description: "Root, 5 sizes, 2 slots"
+    type: "generation"
+    instructions:
+      - "Root: display, align, justify, borderRadius, backgroundColor, color, fontWeight, overflow, flexShrink"
+      - "Sizes: xs(24), sm(32), md(40), lg(48), xl(64) with fontSize"
+      - "Slots: image, fallback"
+
+  - id: "6"
+    name: "Generate Card Tokens"
+    description: "Root, 5 variants, 6 paddings"
+    type: "generation"
+    instructions:
+      - "Root: borderRadius, transition"
+      - "Variants: default, elevated, outlined, filled, interactive"
+      - "Paddings: none, xs, sm, md, lg, xl"
+      - "Interactive variant includes hover/active states"
+
+  - id: "7"
+    name: "Generate Container Tokens"
+    description: "Root, 5 sizes"
+    type: "generation"
+    instructions:
+      - "Root: marginInline, paddingInline"
+      - "Sizes: narrow, read, standard, wide, full → references maxWidth.semantic"
+
+  - id: "8"
+    name: "Generate Grid Tokens"
+    description: "Root, 2 variants, 6 gap sizes"
+    type: "generation"
+    instructions:
+      - "Root: display, gap"
+      - "Variants: responsive (media queries), fixed (cols prop)"
+      - "Gap sizes: xs, sm, md, lg, xl, layout"
+
+  - id: "9"
+    name: "Generate Stack Tokens"
+    description: "Root, 2 directions, 5 aligns, 5 gap sizes"
+    type: "generation"
+    instructions:
+      - "Root: display"
+      - "Direction: vertical, horizontal"
+      - "Align: start, center, end, stretch, baseline"
+      - "Gap sizes: xs, sm, md, lg, xl"
+
+  - id: "10"
+    name: "Generate Modal Tokens"
+    description: "Root, overlay, content, sizes, states"
+    type: "generation"
+    instructions:
+      - "Overlay: backgroundColor, backdropFilter, zIndex"
+      - "Content: backgroundColor, borderRadius, boxShadow, maxWidth, padding"
+      - "Sizes: sm, md, lg, xl, full"
+      - "States: open, closing (transition)"
+
+  - id: "11"
+    name: "Generate Toast Tokens"
+    description: "Root, 4 variants, 2 positions, states"
+    type: "generation"
+    instructions:
+      - "Root: display, alignItems, gap, padding, borderRadius, boxShadow, zIndex"
+      - "Variants: default, success, warning, error"
+      - "Positions: top-right, bottom-right, top-center, bottom-center"
+      - "States: enter, exit, persistent"
+
+  - id: "12"
+    name: "Generate Navigation Tokens"
+    description: "Root, items, states, responsive"
+    type: "generation"
+    instructions:
+      - "Root: display, gap, padding"
+      - "Item: padding, borderRadius, color, fontWeight, transition"
+      - "States: active, hover, focus, disabled"
+      - "Responsive: mobile drawer, tablet, desktop"
+
+  - id: "13"
+    name: "Generate Data Table Tokens"
+    description: "Root, header, row, cell, states"
+    type: "generation"
+    instructions:
+      - "Root: borderCollapse, width"
+      - "Header: backgroundColor, color, fontWeight, padding, borderBottom"
+      - "Row: hover, striped, selected states"
+      - "Cell: padding, borderBottom, align"
+      - "States: sorting, loading, empty"
+
+  - id: "14"
+    name: "Generate Form Field Tokens"
+    description: "Root, label, input, error, hint, states"
+    type: "generation"
+    instructions:
+      - "Root: display, flexDirection, gap"
+      - "Label: fontSize, fontWeight, color, marginBottom"
+      - "Input: (extends input tokens)"
+      - "Error: color, fontSize, marginTop"
+      - "Hint: color, fontSize, marginTop"
+
+  - id: "15"
+    name: "Generate Select Tokens"
+    description: "Root, trigger, options, states"
+    type: "generation"
+    instructions:
+      - "Trigger: (extends input tokens) + chevron icon"
+      - "Options: padding, hover, focus, selected states"
+      - "States: open, disabled, error"
+
+  - id: "16"
+    name: "Generate Checkbox/Radio Tokens"
+    description: "Root, indicator, label, states"
+    type: "generation"
+    instructions:
+      - "Root: display, alignItems, gap, cursor"
+      - "Indicator: width, height, borderRadius, borderWidth, backgroundColor, color"
+      - "Label: fontSize, color"
+      - "States: unchecked, checked, indeterminate, disabled, focus"
+
+  - id: "17"
+    name: "Generate Textarea Tokens"
+    description: "Extends input tokens + resize"
+    type: "generation"
+    instructions:
+      - "Extends input tokens"
+      - "Add: resize, minHeight, lineHeight"
+      - "States: same as input"
+
+  - id: "18"
+    name: "Write Component Token Files"
+    description: "Output 16 DTCG files to tokens/component/"
+    type: "output"
+    instructions:
+      - "button.dtcg.json"
+      - "input.dtcg.json"
+      - "badge.dtcg.json"
+      - "avatar.dtcg.json"
+      - "card.dtcg.json"
+      - "container.dtcg.json"
+      - "grid.dtcg.json"
+      - "stack.dtcg.json"
+      - "modal.dtcg.json"
+      - "toast.dtcg.json"
+      - "navigation.dtcg.json"
+      - "data-table.dtcg.json"
+      - "form-field.dtcg.json"
+      - "select.dtcg.json"
+      - "checkbox.dtcg.json"
+      - "radio.dtcg.json"
+      - "textarea.dtcg.json"
+
+outputs:
+  - name: "componentTokens"
+    type: "array"
+    items: { type: "string" }
+
+acceptanceCriteria:
+  - "All 16 component token files generated"
+  - "Each component: root, variants, sizes, states, slots (as applicable)"
+  - "All references: semantic tokens only"
+  - "No primitive or component references"
+  - "Variant coverage complete per component"
+  - "Size coverage: xs, sm, md, lg, xl (where applicable)"
+  - "State coverage: default, hover, active, focus, disabled, loading (where applicable)"
+  - "Signature elements (corners, shadows, motion, focus) applied"
+  - "Character influences variant styling"
+
+references:
+  - "references/component-tokens.md"
+  - "STANDARDS/token-levels-and-structure.md"

@@ -1,0 +1,126 @@
+name: "Visual Regression Test"
+version: "1.0.0"
+description: "Pixel-perfect regression testing against committed baselines with approval workflow"
+category: "visual-qa"
+phase: "validate"
+estimatedTime: "5-10 minutes"
+prerequisites:
+  - "Baseline screenshots committed for target branch/tag"
+  - "Current implementation deployed"
+  - "pixelmatch, PNG.js installed"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+  - name: "baseline"
+    type: "string"
+    required: true
+    description: "Baseline reference (branch name, tag, or commit)"
+  - name: "current"
+    type: "string"
+    default: "HEAD"
+    description: "Current commit to test"
+  - name: "threshold"
+    type: "number"
+    default: 0.1
+    description: "Max diff percent (0.05% component, 0.1% page, 0.2% cross-browser)"
+  - name: "updateBaseline"
+    type: "boolean"
+    default: false
+  - name: "approve"
+    type: "array"
+    items: { type: "string" }
+    description: "Finding IDs to approve for baseline update"
+
+steps:
+  - id: "1"
+    name: "Load Baselines"
+    description: "Load baseline screenshots from git reference"
+    type: "setup"
+    instructions:
+      - "Checkout baseline reference (branch/tag/commit)"
+      - "Load baseline screenshots from visual-qa/baseline/{reference}/"
+      - "Organize by browser/breakpoint/component"
+
+  - id: "2"
+    name: "Capture Current Screenshots"
+    description: "Take screenshots of current implementation"
+    type: "capture"
+    instructions:
+      - "For each baseline screenshot:"
+      - "  Navigate to same URL with same viewport"
+      - "  Wait for network idle, fonts loaded, animations settled"
+      - "  Capture screenshot"
+      - "  Save to visual-qa/current/{browser}/{breakpoint}/"
+
+  - id: "3"
+    name: "Compare with pixelmatch"
+    description: "Run pixel-perfect comparison"
+    type: "comparison"
+    instructions:
+      - "For each screenshot pair:"
+      - "  Run pixelmatch with threshold (default 0.1)"
+      - "  Options: includeAA=false, alpha=0.1, diffColor=red"
+      - "  Calculate diff percentage"
+      - "  Generate annotated diff image"
+      - "  Classify diff: identical, noise, minor, moderate, major, complete"
+
+  - id: "4"
+    name: "Classify Results"
+    description: "Classify each regression result"
+    type: "classification"
+    instructions:
+      - "For each diff:"
+      - "  If diff% ≤ threshold: PASS"
+      - "  If diff% > threshold: FAIL"
+      - "  Review diff image:"
+      - "    Intentional: Approved design change → approve for baseline update"
+      - "    Defect: Unintentional regression → must fix"
+      - "    Noise: Anti-aliasing, timing → adjust threshold or ignore region"
+
+  - id: "5"
+    name: "Update Baseline (if approved)"
+    description: "Update baseline with approved changes"
+    type: "update"
+    condition: "updateBaseline == true && approve.length > 0"
+    instructions:
+      - "For each approved finding:"
+      - "  Copy current screenshot to baseline"
+      - "  Update baseline manifest"
+      - "  Commit baseline changes"
+      - "  Tag if release baseline"
+
+  - id: "6"
+    name: "Generate Regression Report"
+    description: "Create regression report with diffs"
+    type: "reporting"
+    instructions:
+      - "regression-report.json: All comparisons, diff%, classification, diff images"
+      - "Include: passed/failed counts, diff images, annotations"
+      - "GitHub PR comment with failed diffs (if in CI)"
+
+outputs:
+  - name: "regressionResult"
+    type: "object"
+    properties:
+      passed: { type: "boolean" }
+      totalComparisons: { type: "number" }
+      passedCount: { type: "number" }
+      failedCount: { type: "number" }
+      approvedCount: { type: "number" }
+      diffImages: { type: "array" }
+      reportPath: { type: "string" }
+
+acceptanceCriteria:
+  - "All baseline screenshots loaded"
+  - "Current screenshots captured at same viewports"
+  - "pixelmatch comparison with correct thresholds"
+  - "Diff images generated for failures"
+  - "Results classified (intentional/defect/noise)"
+  - "Baseline updated only for approved changes"
+  - "Report generated with all diffs"
+
+references:
+  - "references/regression-protocol.md"
+  - "STANDARDS/visual-qa-protocol.md"

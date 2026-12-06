@@ -1,0 +1,98 @@
+name: "Define Signature Elements"
+version: "1.0.0"
+description: "Establish the 4 distinctive visual markers: corners, shadows, motion, focus"
+category: "art-direction"
+phase: "define"
+estimatedTime: "30 minutes"
+prerequisites:
+  - "Character, neutral, accent, typography defined"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+  - name: "character"
+    type: "object"
+    required: true
+
+steps:
+  - id: "1"
+    name: "Define Corner Radius"
+    description: "Set base radius and scale expressing character"
+    type: "decision"
+    instructions:
+      - "Sharp (0-2px): Precision, technical, brutalist (Craftsperson, Expert)"
+      - "Moderate (4-8px): Balanced, approachable, professional (Steward, Builder, Partner)"
+      - "Rounded (8-12px): Friendly, organic, playful (Explorer, Partner)"
+      - "Pill (full): Modern, soft, mobile-first (Explorer, consumer)"
+      - "Scale: none, xs(2), sm(4), md(6), lg(8), xl(10), 2xl(12), full(9999)"
+      - "Base radius (md or lg) becomes component default"
+
+  - id: "2"
+    name: "Define Shadow System"
+    description: "Create elevation and focus shadows with personality"
+    type: "decision"
+    instructions:
+      - "Elevation 1: Subtle, card-level — 0 1px 2px rgba(0,0,0,0.05)"
+      - "Elevation 2: Dropdown, popover — 0 4px 6px rgba(0,0,0,0.07)"
+      - "Elevation 3: Modal, floating — 0 10px 15px rgba(0,0,0,0.1)"
+      - "Elevation 4: Toast, overlay — 0 20px 25px rgba(0,0,0,0.15)"
+      - "Character: Warm (brown tint), Cool (blue tint), Neutral (gray)"
+      - "Focus ring: 3px, accent color, 2px offset (accessible, distinctive)"
+
+  - id: "3"
+    name: "Define Motion Personality"
+    description: "Set duration and easing curves"
+    type: "decision"
+    instructions:
+      - "Fast/Sharp (100-150ms, standard): Efficient, technical (Craftsperson, Expert)"
+      - "Balanced (200ms, decelerate): Professional, trustworthy (Steward, Builder)"
+      - "Gentle (300ms, spring): Approachable, delightful (Partner, Explorer)"
+      - "Durations: instant(0), fast(100), normal(200), slow(300), slower(500)"
+      - "Easings: standard, decelerate, accelerate, spring"
+      - "Reduced motion: All durations → instant, no spring"
+
+  - id: "4"
+    name: "Define Focus Style"
+    description: "Create distinctive, accessible focus indicator"
+    type: "decision"
+    instructions:
+      - "Ring: 3px solid accent color"
+      - "Offset: 2px (visible on all backgrounds)"
+      - "Style: Solid (default), Inset (inputs), Glow (dark mode accent)"
+      - "Never: outline: none, box-shadow: none"
+      - "Must pass: 3:1 contrast against adjacent colors"
+
+  - id: "5"
+    name: "Document Signature Elements"
+    description: "Record all 4 signatures"
+    type: "documentation"
+    instructions:
+      - "Corners: base radius, scale, character rationale"
+      - "Shadows: 4 elevations + focus ring, tint rationale"
+      - "Motion: duration scale, easings, reduced-motion map"
+      - "Focus: ring width, color, offset, variants"
+      - "Add to direction.md and tokens/project.dtcg.json"
+
+outputs:
+  - name: "signatureResult"
+    type: "object"
+    properties:
+      corners: { type: "object" }
+      shadows: { type: "object" }
+      motion: { type: "object" }
+      focus: { type: "object" }
+      tokenOverride: { type: "object" }
+
+acceptanceCriteria:
+  - "Base corner radius selected with character rationale"
+  - "4 elevation shadows + focus ring defined"
+  - "Motion durations and easings mapped"
+  - "Focus style accessible (3px, offset, contrast)"
+  - "Reduced motion equivalents defined"
+  - "Token overrides recorded"
+
+references:
+  - "references/corporate-examples.md"
+  - "references/technology-examples.md"
+  - "STANDARDS/token-levels-and-structure.md"

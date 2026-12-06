@@ -1,0 +1,1443 @@
+{
+  "meta": {
+    "generated": "2026-12-05T15:27:47.670Z",
+    "runInfo": {
+      "url": "https://example.com",
+      "project": "phase3-test",
+      "timestamp": "2026-12-05T15-27-32-740Z"
+    },
+    "summary": {
+      "total": 36,
+      "bySeverity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 36,
+        "low": 0
+      },
+      "byClassification": {
+        "defect": 36,
+        "intentional": 0,
+        "warning": 0
+      },
+      "byType": {
+        "accessibility": 36
+      },
+      "byBrowser": {
+        "chromium": 36
+      },
+      "byBreakpoint": {
+        "mobile": 9,
+        "tablet": 9,
+        "desktop": 9,
+        "wide": 9
+      },
+      "confidence": {
+        "high": 36,
+        "medium": 0,
+        "low": 0
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "A11Y-1796484454607-bfeduw6zo",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "mobile",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "html",
+        "html": "<html lang=\"en\">"
+      },
+      "evidence": {
+        "rule": "landmark-one-main",
+        "description": "Ensure the document has a main landmark",
+        "help": "Document should have one main landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure the document has a main landmark",
+        "rootCause": "Missing landmark-one-main implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix landmark-one-main: Document should have one main landmark",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:34.608Z"
+    },
+    {
+      "id": "A11Y-1796484454608-3z2c94lom",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "mobile",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "html",
+        "html": "<html lang=\"en\">"
+      },
+      "evidence": {
+        "rule": "page-has-heading-one",
+        "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+        "help": "Page should contain a level-one heading",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure that the page, or at least one of its frames contains a level-one heading",
+        "rootCause": "Missing page-has-heading-one implementation",
+        "tokenGap": "typography.semantic"
+      },
+      "recommendation": {
+        "action": "Fix page-has-heading-one: Page should contain a level-one heading",
+        "tokens": [
+          "typography.semantic.fontSizes",
+          "typography.semantic.fontWeights"
+        ],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:34.608Z"
+    },
+    {
+      "id": "A11Y-1796484454608-fxkujcdlu",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "mobile",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"en\"]",
+        "html": "<p lang=\"en\">This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:34.608Z"
+    },
+    {
+      "id": "A11Y-1796484454608-1cn1csx44",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "mobile",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"ar\"]",
+        "html": "<p lang=\"ar\" dir=\"rtl\">هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:34.608Z"
+    },
+    {
+      "id": "A11Y-1796484454608-19iya969q",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "mobile",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"zh\"]",
+        "html": "<p lang=\"zh\">该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:34.608Z"
+    },
+    {
+      "id": "A11Y-1796484454608-vf2ljmmwt",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "mobile",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"fr\"]",
+        "html": "<p lang=\"fr\">L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable.  Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:34.608Z"
+    },
+    {
+      "id": "A11Y-1796484454608-gcamgcxdk",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "mobile",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"ru\"]",
+        "html": "<p lang=\"ru\">Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:34.608Z"
+    },
+    {
+      "id": "A11Y-1796484454608-un23j3bcw",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "mobile",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"es\"]",
+        "html": "<p lang=\"es\">Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:34.608Z"
+    },
+    {
+      "id": "A11Y-1796484454608-44s0fgmim",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "mobile",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "a",
+        "html": "<a href=\"https://iana.org/help/example-domains\">Learn more</a>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:34.608Z"
+    },
+    {
+      "id": "A11Y-1796484458270-f8a99f9x8",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "tablet",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "html",
+        "html": "<html lang=\"en\">"
+      },
+      "evidence": {
+        "rule": "landmark-one-main",
+        "description": "Ensure the document has a main landmark",
+        "help": "Document should have one main landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure the document has a main landmark",
+        "rootCause": "Missing landmark-one-main implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix landmark-one-main: Document should have one main landmark",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:38.270Z"
+    },
+    {
+      "id": "A11Y-1796484458270-7wru0s1rs",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "tablet",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "html",
+        "html": "<html lang=\"en\">"
+      },
+      "evidence": {
+        "rule": "page-has-heading-one",
+        "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+        "help": "Page should contain a level-one heading",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure that the page, or at least one of its frames contains a level-one heading",
+        "rootCause": "Missing page-has-heading-one implementation",
+        "tokenGap": "typography.semantic"
+      },
+      "recommendation": {
+        "action": "Fix page-has-heading-one: Page should contain a level-one heading",
+        "tokens": [
+          "typography.semantic.fontSizes",
+          "typography.semantic.fontWeights"
+        ],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:38.270Z"
+    },
+    {
+      "id": "A11Y-1796484458270-c0i0i3492",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "tablet",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"en\"]",
+        "html": "<p lang=\"en\">This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:38.270Z"
+    },
+    {
+      "id": "A11Y-1796484458270-owk216an3",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "tablet",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"ar\"]",
+        "html": "<p lang=\"ar\" dir=\"rtl\">هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:38.270Z"
+    },
+    {
+      "id": "A11Y-1796484458270-k5pces6ns",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "tablet",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"zh\"]",
+        "html": "<p lang=\"zh\">该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:38.270Z"
+    },
+    {
+      "id": "A11Y-1796484458270-54hben7u2",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "tablet",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"fr\"]",
+        "html": "<p lang=\"fr\">L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable.  Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:38.270Z"
+    },
+    {
+      "id": "A11Y-1796484458270-x53y2mjhy",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "tablet",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"ru\"]",
+        "html": "<p lang=\"ru\">Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:38.270Z"
+    },
+    {
+      "id": "A11Y-1796484458270-uqfjwlsw5",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "tablet",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"es\"]",
+        "html": "<p lang=\"es\">Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:38.270Z"
+    },
+    {
+      "id": "A11Y-1796484458270-v29p7tfrd",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "tablet",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "a",
+        "html": "<a href=\"https://iana.org/help/example-domains\">Learn more</a>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:38.270Z"
+    },
+    {
+      "id": "A11Y-1796484461895-lyw0w49q0",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "desktop",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "html",
+        "html": "<html lang=\"en\">"
+      },
+      "evidence": {
+        "rule": "landmark-one-main",
+        "description": "Ensure the document has a main landmark",
+        "help": "Document should have one main landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure the document has a main landmark",
+        "rootCause": "Missing landmark-one-main implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix landmark-one-main: Document should have one main landmark",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:41.895Z"
+    },
+    {
+      "id": "A11Y-1796484461895-ail42wfth",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "desktop",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "html",
+        "html": "<html lang=\"en\">"
+      },
+      "evidence": {
+        "rule": "page-has-heading-one",
+        "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+        "help": "Page should contain a level-one heading",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure that the page, or at least one of its frames contains a level-one heading",
+        "rootCause": "Missing page-has-heading-one implementation",
+        "tokenGap": "typography.semantic"
+      },
+      "recommendation": {
+        "action": "Fix page-has-heading-one: Page should contain a level-one heading",
+        "tokens": [
+          "typography.semantic.fontSizes",
+          "typography.semantic.fontWeights"
+        ],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:41.895Z"
+    },
+    {
+      "id": "A11Y-1796484461895-rec2fpkg6",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "desktop",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"en\"]",
+        "html": "<p lang=\"en\">This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:41.895Z"
+    },
+    {
+      "id": "A11Y-1796484461895-nva3q60wz",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "desktop",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"ar\"]",
+        "html": "<p lang=\"ar\" dir=\"rtl\">هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:41.895Z"
+    },
+    {
+      "id": "A11Y-1796484461895-3uhfoftde",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "desktop",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"zh\"]",
+        "html": "<p lang=\"zh\">该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:41.895Z"
+    },
+    {
+      "id": "A11Y-1796484461895-rej0ifu51",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "desktop",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"fr\"]",
+        "html": "<p lang=\"fr\">L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable.  Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:41.895Z"
+    },
+    {
+      "id": "A11Y-1796484461895-r2u8kjwsj",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "desktop",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"ru\"]",
+        "html": "<p lang=\"ru\">Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:41.895Z"
+    },
+    {
+      "id": "A11Y-1796484461895-ppypgrhhz",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "desktop",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"es\"]",
+        "html": "<p lang=\"es\">Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:41.895Z"
+    },
+    {
+      "id": "A11Y-1796484461895-yrec06kd9",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "desktop",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "a",
+        "html": "<a href=\"https://iana.org/help/example-domains\">Learn more</a>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:41.895Z"
+    },
+    {
+      "id": "A11Y-1796484465555-7sp3p2ggi",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "wide",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "html",
+        "html": "<html lang=\"en\">"
+      },
+      "evidence": {
+        "rule": "landmark-one-main",
+        "description": "Ensure the document has a main landmark",
+        "help": "Document should have one main landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure the document has a main landmark",
+        "rootCause": "Missing landmark-one-main implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix landmark-one-main: Document should have one main landmark",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:45.555Z"
+    },
+    {
+      "id": "A11Y-1796484465555-uv9ppio8s",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "wide",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "html",
+        "html": "<html lang=\"en\">"
+      },
+      "evidence": {
+        "rule": "page-has-heading-one",
+        "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+        "help": "Page should contain a level-one heading",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure that the page, or at least one of its frames contains a level-one heading",
+        "rootCause": "Missing page-has-heading-one implementation",
+        "tokenGap": "typography.semantic"
+      },
+      "recommendation": {
+        "action": "Fix page-has-heading-one: Page should contain a level-one heading",
+        "tokens": [
+          "typography.semantic.fontSizes",
+          "typography.semantic.fontWeights"
+        ],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:45.555Z"
+    },
+    {
+      "id": "A11Y-1796484465555-zuk5ozunq",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "wide",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"en\"]",
+        "html": "<p lang=\"en\">This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:45.555Z"
+    },
+    {
+      "id": "A11Y-1796484465555-6m2zep5dl",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "wide",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"ar\"]",
+        "html": "<p lang=\"ar\" dir=\"rtl\">هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:45.555Z"
+    },
+    {
+      "id": "A11Y-1796484465555-yz451w0tf",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "wide",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"zh\"]",
+        "html": "<p lang=\"zh\">该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:45.555Z"
+    },
+    {
+      "id": "A11Y-1796484465555-r4rbrvyde",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "wide",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"fr\"]",
+        "html": "<p lang=\"fr\">L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable.  Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:45.555Z"
+    },
+    {
+      "id": "A11Y-1796484465555-3qz54xr6w",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "wide",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"ru\"]",
+        "html": "<p lang=\"ru\">Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:45.555Z"
+    },
+    {
+      "id": "A11Y-1796484465555-3gd38jhja",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "wide",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "p[lang=\"es\"]",
+        "html": "<p lang=\"es\">Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos.</p>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:45.555Z"
+    },
+    {
+      "id": "A11Y-1796484465555-6vjlmlt1d",
+      "project": "phase3-test",
+      "browser": "chromium",
+      "breakpoint": "wide",
+      "type": "accessibility",
+      "severity": "medium",
+      "classification": "defect",
+      "confidence": 0.95,
+      "element": {
+        "selector": "a",
+        "html": "<a href=\"https://iana.org/help/example-domains\">Learn more</a>"
+      },
+      "evidence": {
+        "rule": "region",
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+        "impact": "moderate",
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "wcag": []
+      },
+      "diagnosis": {
+        "probableCause": "Ensure all page content is contained by landmarks",
+        "rootCause": "Missing region implementation",
+        "tokenGap": "N/A"
+      },
+      "recommendation": {
+        "action": "Fix region: All page content should be contained by landmarks",
+        "tokens": [],
+        "effort": "low"
+      },
+      "timestamp": "2026-12-05T15:27:45.555Z"
+    }
+  ]
+}

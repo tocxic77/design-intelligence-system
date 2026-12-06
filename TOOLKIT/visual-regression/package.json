@@ -1,0 +1,25 @@
+{
+  "name": "visual-regression",
+  "version": "1.0.0",
+  "description": "Visual Regression Baseline Toolkit for DIS",
+  "type": "module",
+  "main": "src/baseline.js",
+  "bin": {
+    "visual-regression": "bin/visual-regression.js"
+  },
+  "scripts": {
+    "capture": "node bin/visual-regression.js capture",
+    "compare": "node bin/visual-regression.js compare",
+    "report": "node bin/visual-regression.js report"
+  },
+  "dependencies": {
+    "commander": "^15.1.0",
+    "fs-extra": "^11.2.0",
+    "pixelmatch": "^5.3.0",
+    "playwright": "^1.40.0",
+    "pngjs": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

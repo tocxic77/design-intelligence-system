@@ -1,0 +1,57 @@
+{
+  "name": "@design-intelligence/image-research",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Image Research Toolkit — Free source search, license verification, assisted download",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "image-research": "bin/image-research.js"
+  },
+  "scripts": {
+    "build": "echo 'No build step required (ESM)'",
+    "search": "node bin/image-research.js search",
+    "review": "node bin/image-research.js review",
+    "download": "node bin/image-research.js download",
+    "attributions": "node bin/image-research.js attributions",
+    "verify-licenses": "node bin/image-research.js verify-licenses",
+    "update-metadata": "node bin/image-research.js update-metadata",
+    "test": "node scripts/test-sources.js",
+    "clean": "rm -rf cache",
+    "lint": "eslint src bin --ext .js",
+    "format": "prettier --write src bin scripts"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "crypto": "^1.0.1",
+    "form-data": "^4.0.0",
+    "fs-extra": "^11.2.0",
+    "glob": "^11.0.0",
+    "inquirer": "^9.2.0",
+    "node-fetch": "^3.3.0",
+    "ora": "^8.0.0",
+    "sharp": "^0.33.5",
+    "yaml": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "pnpm": {
+    "optionalDependencies": {
+      "sharp": true
+    }
+  }
+}

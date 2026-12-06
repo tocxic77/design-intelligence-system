@@ -1,0 +1,117 @@
+name: "Design IA and Flows"
+version: "1.0.0"
+description: "Create information architecture, user flows, wireflows, and state matrix"
+category: "ui-ux-design"
+phase: "design"
+estimatedTime: "3-4 hours"
+prerequisites:
+  - "Art direction complete (direction.md)"
+  - "Project requirements and user research"
+  - "Content inventory (existing or new)"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+  - name: "direction"
+    type: "object"
+    required: true
+  - name: "requirements"
+    type: "object"
+    required: true
+
+steps:
+  - id: "1"
+    name: "Content Inventory & Audit"
+    description: "Catalog all content types and structures"
+    type: "analysis"
+    instructions:
+      - "List all content entities (pages, objects, data types)"
+      - "For each: name, description, attributes, relationships, priority"
+      - "Identify: Duplicate, outdated, missing, orphan content"
+      - "Map: Content to user tasks and business goals"
+      - "Output: content-inventory.csv"
+
+  - id: "2"
+    name: "Create Sitemap"
+    description: "Define hierarchy and navigation structure"
+    type: "design"
+    instructions:
+      - "Top-level: Primary navigation groups (5-7 max)"
+      - "Second-level: Sections within groups"
+      - "Third-level: Detail pages, settings, actions"
+      - "Special: Auth, onboarding, error, search, help"
+      - "Navigation patterns: Sidebar, tabs, breadcrumbs, mega-menu"
+      - "Responsive: Mobile drawer, tablet collapsed, desktop expanded"
+      - "Output: sitemap.md (visual + text)"
+
+  - id: "3"
+    name: "Design User Flows"
+    description: "Map primary and edge case task flows"
+    type: "design"
+    instructions:
+      - "Identify: 5-8 primary user tasks (core value)"
+      - "For each primary: Happy path + 2 edge cases"
+      - "Edge cases: Empty state, error, permission, offline, partial"
+      - "Flow notation: Circles (screens), diamonds (decisions), arrows (transitions)"
+      - "Annotate: Entry points, exit points, system actions, user decisions"
+      - "Output: user-flows.md with all flows"
+
+  - id: "4"
+    name: "Create Wireflows"
+    description: "Wireframes + flow arrows for complex flows"
+    type: "design"
+    instructions:
+      - "Select: 3-5 most complex flows"
+      - "Sketch: Key screens in flow (low-fidelity)"
+      - "Connect: Flow arrows between screens"
+      - "Annotate: Interactions, data, states, transitions"
+      - "Include: Mobile + desktop variants for responsive flows"
+      - "Output: wireflows/ directory with images"
+
+  - id: "5"
+    name: "Build State Matrix"
+    description: "Document all component states per screen"
+    type: "analysis"
+    instructions:
+      - "For each screen in flows: List all components"
+      - "Per component: Default, Loading, Empty, Partial, Error, Success, Disabled"
+      - "Cross-reference: Component tokens (variants, sizes, states)"
+      - "Identify: Missing states, inconsistent states, new states needed"
+      - "Output: state-matrix.md"
+
+  - id: "6"
+    name: "Validate IA & Flows"
+    description: "Check completeness and consistency"
+    type: "validation"
+    instructions:
+      - "All primary tasks have flows"
+      - "All flows have happy path + 2 edge cases"
+      - "All screens in flows have state matrix entries"
+      - "Navigation supports all flows"
+      - "Content inventory maps to screens"
+      - "No dead ends or orphan screens"
+
+outputs:
+  - name: "iaResult"
+    type: "object"
+    properties:
+      contentInventory: { type: "string" }
+      sitemap: { type: "string" }
+      userFlows: { type: "string" }
+      wireflows: { type: "array" }
+      stateMatrix: { type: "string" }
+
+acceptanceCriteria:
+  - "Content inventory complete with all entities"
+  - "Sitemap: Clear hierarchy, navigation, responsive patterns"
+  - "5-8 primary flows with happy path + 2 edge cases each"
+  - "3-5 wireflows for complex flows"
+  - "State matrix covers all screens × components × states"
+  - "Validation passes"
+
+references:
+  - "references/flow-design.md"
+  - "references/responsive-behavior.md"
+  - "SKILLS/art-direction/references/corporate-examples.md"
+  - "SKILLS/art-direction/references/technology-examples.md"

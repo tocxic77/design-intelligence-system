@@ -1,0 +1,25 @@
+{
+  "project": "test-fail",
+  "color": {
+    "semantic": {
+      "text": {
+        "primary": {
+          "$value": "#71717a",
+          "$type": "color"
+        }
+      },
+      "background": {
+        "primary": {
+          "$value": "#18181b",
+          "$type": "color"
+        }
+      },
+      "accent": {
+        "primary": {
+          "$value": "#06b6d4",
+          "$type": "color"
+        }
+      }
+    }
+  }
+}

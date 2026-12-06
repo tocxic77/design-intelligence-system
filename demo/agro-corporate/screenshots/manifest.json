@@ -1,0 +1,150 @@
+{
+  "project": "agro-corporate",
+  "url": "http://127.0.0.1:7350/demo/agro-corporate/",
+  "capturedAt": "2026-12-05T16:58:46.526Z",
+  "playwrightVersion": "1.56+",
+  "browser": "chromium",
+  "browserVersion": "159.0.8154.6",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "screenshots": [
+    {
+      "file": "homepage-1440w.png",
+      "kind": "full-page",
+      "viewport": "1440x900",
+      "documentTitle": "AgroCorp — Ciencia que rinde, tierra que perdura",
+      "documentBytes": 40025,
+      "imageBytes": 2434588,
+      "sha256": "00f937d9835c6cdf304b81b0bc126a266a410ec23fe534397136ca1060de66d3"
+    },
+    {
+      "file": "homepage-390w.png",
+      "kind": "full-page",
+      "viewport": "390x844",
+      "documentTitle": "AgroCorp — Ciencia que rinde, tierra que perdura",
+      "documentBytes": 40026,
+      "imageBytes": 897083,
+      "sha256": "2859bf1373a2545bbbcbb2b9bba25c47191e52a9e00fb59bddba4b17891024b0"
+    },
+    {
+      "file": "hero-1440w.png",
+      "kind": "section",
+      "selector": "#inicio",
+      "viewport": "1440x900",
+      "elementBox": {
+        "width": 1440,
+        "height": 900
+      },
+      "imageBytes": 1624630,
+      "sha256": "a0837a86024860fffff674cc39fe80a6189b8541218997fbe7338641ad8530aa"
+    },
+    {
+      "file": "features-1440w.png",
+      "kind": "section",
+      "selector": "#tecnologia",
+      "viewport": "1440x900",
+      "elementBox": {
+        "width": 1440,
+        "height": 1041
+      },
+      "imageBytes": 437795,
+      "sha256": "c6d7147db1da6a11f088836b298198a53585a155af717959233a32f072ea63e8"
+    },
+    {
+      "file": "case-study-1440w.png",
+      "kind": "section",
+      "selector": "#casos",
+      "viewport": "1440x900",
+      "elementBox": {
+        "width": 1440,
+        "height": 650
+      },
+      "imageBytes": 327699,
+      "sha256": "8e1478975f54cf7f58b4394350d5526ef8d18684e7762bc63be996e0a476d5bf"
+    },
+    {
+      "file": "cta-1440w.png",
+      "kind": "section",
+      "selector": "#contacto",
+      "viewport": "1440x900",
+      "elementBox": {
+        "width": 1440,
+        "height": 325
+      },
+      "imageBytes": 24546,
+      "sha256": "b348aaabe2abb2074465aebb86274d5d724aea95a604b53de64ffa52b7cec282"
+    },
+    {
+      "file": "footer-1440w.png",
+      "kind": "section",
+      "selector": "footer.footer",
+      "viewport": "1440x900",
+      "elementBox": {
+        "width": 1440,
+        "height": 362
+      },
+      "imageBytes": 46369,
+      "sha256": "53aeea00bcd0f9ad126b3e9a33a0ec0e9874c5350c969b6eba2745b5bba739e8"
+    },
+    {
+      "file": "hero-390w.png",
+      "kind": "section",
+      "selector": "#inicio",
+      "viewport": "390x844",
+      "elementBox": {
+        "width": 390,
+        "height": 844
+      },
+      "imageBytes": 438425,
+      "sha256": "c9f29b7a4b0fa4014d6acae07865d4555cba7f50624bdc031468d4a9a609fe52"
+    },
+    {
+      "file": "features-390w.png",
+      "kind": "section",
+      "selector": "#tecnologia",
+      "viewport": "390x844",
+      "elementBox": {
+        "width": 390,
+        "height": 2666
+      },
+      "imageBytes": 353304,
+      "sha256": "383ce66515513e2dab6bfb7877e1db4c0a20dece9edba57ff4230388a97c1780"
+    },
+    {
+      "file": "case-study-390w.png",
+      "kind": "section",
+      "selector": "#casos",
+      "viewport": "390x844",
+      "elementBox": {
+        "width": 390,
+        "height": 1081
+      },
+      "imageBytes": 167822,
+      "sha256": "7f9c09182e5378eac96143dcbcfebc6582af592566da1b7c64e9700004905667"
+    },
+    {
+      "file": "cta-390w.png",
+      "kind": "section",
+      "selector": "#contacto",
+      "viewport": "390x844",
+      "elementBox": {
+        "width": 390,
+        "height": 349
+      },
+      "imageBytes": 20501,
+      "sha256": "e80545d8b6db1b25fb350a44ee7d7831a0e5aab11ed2815f6c3dd69657d8e504"
+    },
+    {
+      "file": "footer-390w.png",
+      "kind": "section",
+      "selector": "footer.footer",
+      "viewport": "390x844",
+      "elementBox": {
+        "width": 390,
+        "height": 1028
+      },
+      "imageBytes": 55234,
+      "sha256": "44daee315044d2674b056d534454f460cf3bd2bfff800e7f17d53be9e4a108b7"
+    }
+  ]
+}

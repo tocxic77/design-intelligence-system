@@ -1,0 +1,49 @@
+{
+  "name": "@design-intelligence/laravel-integration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laravel Integration Toolkit — Blade generators, Tailwind config, asset helpers",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "laravel-design": "bin/laravel-design.js"
+  },
+  "scripts": {
+    "build": "echo 'No build step required (ESM)'",
+    "generate:component": "node bin/laravel-design.js generate:component",
+    "generate:tailwind": "node bin/laravel-design.js generate:tailwind",
+    "generate:css": "node bin/laravel-design.js generate:css",
+    "generate:icons": "node bin/laravel-design.js generate:icons",
+    "sync": "node bin/laravel-design.js sync",
+    "test": "node scripts/test-generators.js",
+    "clean": "rm -rf output",
+    "lint": "eslint src bin --ext .js",
+    "format": "prettier --write src bin scripts"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "ora": "^8.0.0",
+    "glob": "^11.0.0",
+    "yaml": "^2.5.0",
+    "fs-extra": "^11.2.0",
+    "handlebars": "^4.7.8",
+    "prettier": "^3.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/fs-extra": "^11.0.0",
+    "@types/handlebars": "^4.1.0",
+    "typescript": "^5.5.0",
+    "tsx": "^4.16.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

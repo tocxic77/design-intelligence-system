@@ -1,0 +1,118 @@
+name: "Visual QA Fixture Test"
+version: "1.0.0"
+description: "Tests component fixtures in isolation with full variant/size/state coverage"
+category: "visual-qa"
+phase: "validate"
+estimatedTime: "10-15 minutes"
+prerequisites:
+  - "Fixtures built in TEMPLATES/visual-qa-fixture/"
+  - "Fixture server running (or static files served)"
+  - "Baseline screenshots for fixtures"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+  - name: "fixtures"
+    type: "array"
+    items: { type: "string" }
+    default: ["button", "input", "badge", "avatar", "card", "container", "grid", "stack", "navigation", "modal", "toast", "data-table", "form-field"]
+  - name: "fixtureUrl"
+    type: "string"
+    default: "http://localhost:3000"
+  - name: "testBroken"
+    type: "boolean"
+    default: false
+    description: "Test broken fixture to validate QA detection"
+
+steps:
+  - id: "1"
+    name: "Start Fixture Server"
+    description: "Serve fixture HTML files"
+    type: "setup"
+    instructions:
+      - "Start Vite/static server at fixtureUrl"
+      - "Serve TEMPLATES/visual-qa-fixture/"
+      - "Verify all fixture HTML accessible"
+
+  - id: "2"
+    name: "Test Component Fixtures"
+    description: "Run full inspection on each component fixture"
+    type: "inspection"
+    condition: "testBroken == false"
+    instructions:
+      - "For each fixture in fixtures list:"
+      - "  Navigate to {fixtureUrl}/{fixture}/"
+      - "  Run all 13 capabilities"
+      - "  Validate against variants.json expected tokens"
+      - "  Check all variants × sizes × states × breakpoints × browsers"
+      - "  Compare screenshots to fixture baselines"
+      - "  Report token compliance, accessibility, responsive, regression"
+
+  - id: "3"
+    name: "Test Broken Fixture (QA Validation)"
+    description: "Run inspection on deliberately broken fixture"
+    type: "validation"
+    condition: "testBroken == true"
+    instructions:
+      - "Navigate to {fixtureUrl}/broken/"
+      - "Run all 13 capabilities"
+      - "Verify detection of all 8 deliberate defects:"
+      - "  1. Horizontal overflow (420px > 375px) - Overflow capability"
+      - "  2. Text clipped without ellipsis - Overflow capability"
+      - "  3. Overlapping elements (z-index) - Overlaps capability"
+      - "  4. Fixed 4-col grid breaks on tablet - Responsive capability"
+      - "  5. Contrast 4.2:1 (fails AA) - Accessibility capability"
+      - "  6. Missing focus ring (outline: none) - Accessibility capability"
+      - "  7. Sticky header at top: -10px - Off-Viewport capability"
+      - "  8. Hardcoded padding 12px vs token 16px - Box Model capability"
+      - "All 8 must be detected with confidence ≥ 0.9"
+
+  - id: "4"
+    name: "Validate Fixture Coverage"
+    description: "Verify fixture test coverage completeness"
+    type: "validation"
+    instructions:
+      - "Check each fixture has baseline for all browser/breakpoint combos"
+      - "Check variants.json matches actual fixture HTML"
+      - "Check token compliance for each variant"
+      - "Report missing coverage"
+
+  - id: "5"
+    name: "Generate Fixture Report"
+    description: "Create fixture test report"
+    type: "reporting"
+    instructions:
+      - "fixture-report.json: Per-fixture results, coverage, token compliance"
+      - "fixture-diagnosis.md: Human-readable with screenshots"
+      - "Broken fixture validation: all 8 defects detected?"
+
+outputs:
+  - name: "fixtureResult"
+    type: "object"
+    properties:
+      passed: { type: "boolean" }
+      fixturesTested: { type: "number" }
+      totalScreenshots: { type: "number" }
+      tokenCompliance: { type: "object" }
+      accessibility: { type: "object" }
+      responsive: { type: "object" }
+      regression: { type: "object" }
+      brokenFixtureDetected: { type: "number" }
+      reportPath: { type: "string" }
+
+acceptanceCriteria:
+  - "All component fixtures tested"
+  - "All variants × sizes × states covered"
+  - "All 12 browser/breakpoint combos per fixture"
+  - "Token compliance: 100% per variant"
+  - "Accessibility: 0 violations per fixture"
+  - "Responsive: No overflow at any breakpoint"
+  - "Regression: 0 pixel diff vs baseline"
+  - "Broken fixture: All 8 defects detected with confidence ≥ 0.9"
+
+references:
+  - "references/fixtures.md"
+  - "references/inspection-capabilities.md"
+  - "references/regression-protocol.md"
+  - "STANDARDS/visual-qa-protocol.md"

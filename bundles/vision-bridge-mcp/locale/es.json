@@ -1,0 +1,19 @@
+{
+  "name": "Vision Bridge",
+  "description": "Puente de análisis de imágenes para agentes. Acepta image_path, image_data (base64) o image_uri (data URI). Normaliza a temp, deduplica por hash, caché con TTL/límites. Fallback multi-proveedor gratuito: NVIDIA NIM (Nemotron 120B) → Gemini → Nous → OCR local Windows. Sin reglas de arte hardcodeadas; el llamador pasa instruction/contexto.",
+  "tools": {
+    "analyze_image": {
+      "name": "Analizar imagen",
+      "description": "Analiza una imagen y devuelve datos estructurados. Entradas: image_path, image_data (base64), image_uri (data:image/...;base64,...). Modos: general (descripción, texto, elementos, colores, layout), ocr (solo texto). Proveedor: auto (fallback NIM→Gemini→Nous→Local), nim, gemini, nous, local. Instruction: instrucción/contexto externo para guiar el foco.",
+      "parameters": {
+        "image_path": "Ruta absoluta de la imagen (PNG, JPG, WEBP...)",
+        "image_data": "Imagen en base64 (sin prefijo data:)",
+        "image_uri": "Data URI completa (data:image/png;base64,...)",
+        "provider": "Proveedor: auto (fallback NIM→Gemini→Nous→Local), gemini, nim, nous, local",
+        "model": "Modelo específico (defecto auto: nvidia/nemotron-3.5-super-vl-120b-a12b)",
+        "mode": "Modo de análisis: general, ocr",
+        "instruction": "Instrucción/contexto externo para guiar el análisis (opcional)"
+      }
+    }
+  }
+}

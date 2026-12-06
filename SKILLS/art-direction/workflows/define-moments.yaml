@@ -1,0 +1,119 @@
+name: "Define Moments"
+version: "1.0.0"
+description: "Identify 3-5 signature visual moments that express the character"
+category: "art-direction"
+phase: "define"
+estimatedTime: "45 minutes"
+prerequisites:
+  - "Character, neutral, accent, typography, signatures defined"
+  - "User flows identified (from UI/UX or product spec)"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+  - name: "character"
+    type: "object"
+    required: true
+  - name: "userFlows"
+    type: "array"
+    items: { type: "object" }
+
+steps:
+  - id: "1"
+    name: "Identify Key Moments"
+    description: "Select 3-5 moments from user journey"
+    type: "analysis"
+    instructions:
+      - "Required: Hero/Landing (first impression)"
+      - "Required: Empty State (onboarding, no data)"
+      - "Required: Error/Problem (trust moment)"
+      - "Optional: Success/Celebration (delight)"
+      - "Optional: Data Visualization (expertise)"
+      - "Optional: Onboarding Step (guidance)"
+      - "Optional: Settings/Configuration (control)"
+      - "Each moment: Name, trigger, user goal, emotional target"
+
+  - id: "2"
+    name: "Design Hero Moment"
+    description: "First impression screen"
+    type: "design"
+    instructions:
+      - "Layout: Character-appropriate (centered, asymmetric, grid)"
+      - "Headline: Voice-aligned, benefit-focused"
+      - "Visual: Image query for photography/illustration"
+      - "CTA: Primary action, accent color, signature focus"
+      - "Motion: Enter animation per motion personality"
+      - "Trust signals: Logo bar, metrics, testimonials"
+
+  - id: "3"
+    name: "Design Empty State Moment"
+    description: "Zero-data encouraging screen"
+    type: "design"
+    instructions:
+      - "Illustration: Style matches visual world (not generic)"
+      - "Copy: Voice-aligned, actionable, not apologetic"
+      - "Primary CTA: Clear next step, prominent"
+      - "Secondary: Learn more, template, import"
+      - "Tone: Encouraging, not empty/broken"
+
+  - id: "4"
+    name: "Design Error Moment"
+    description: "Problem state that builds trust"
+    type: "design"
+    instructions:
+      - "Non-alarming: No red screens, no blaming language"
+      - "Specific: What happened, why, what to do"
+      - "Actionable: Primary recovery action, secondary alternatives"
+      - "Context: Request ID, timestamp, support link"
+      - "Visual: Subtle warning color, not error red"
+
+  - id: "5"
+    name: "Design Optional Moments"
+    description: "Success, Data Viz, Onboarding, Settings"
+    type: "design"
+    instructions:
+      - "Success: Celebration matched to character (subtle vs confetti)"
+      - "Data Viz: Accessible palette, direct labels, interactive"
+      - "Onboarding: Progressive disclosure, skip option, progress"
+      - "Settings: Organized, searchable, dangerous actions separated"
+
+  - id: "6"
+    name: "Create Image Queries"
+    description: "Generate search queries for image research"
+    type: "generation"
+    instructions:
+      - "For each moment: 3-5 descriptive keywords"
+      - "Include: Visual world terms (materials, lighting, atmosphere)"
+      - "Include: Composition terms (angle, framing, depth)"
+      - "Include: Character terms (mood, energy, style)"
+      - "Exclude: Generic terms (business, team, office)"
+
+  - id: "7"
+    name: "Document Moments"
+    description: "Record all moments specification"
+    type: "documentation"
+    instructions:
+      - "Per moment: Name, trigger, layout, visual treatment, image query, component composition, motion choreography"
+      - "Add to direction.md"
+      - "Pass image queries to image-research skill"
+
+outputs:
+  - name: "momentsResult"
+    type: "object"
+    properties:
+      moments: { type: "array" }
+      imageQueries: { type: "array" }
+
+acceptanceCriteria:
+  - "3-5 moments defined (Hero, Empty, Error required)"
+  - "Each moment: layout, visual, image query, components, motion"
+  - "Image queries include visual world + character terms"
+  - "Error moment non-alarming and actionable"
+  - "Empty state encouraging with clear CTA"
+  - "Documented in direction.md"
+
+references:
+  - "references/corporate-examples.md"
+  - "references/technology-examples.md"
+  - "SKILLS/image-research/references/source-evaluation.md"

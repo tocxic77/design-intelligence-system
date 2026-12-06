@@ -1,0 +1,78 @@
+{
+  "name": "design-intelligence-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable Design Intelligence Architecture — Free, portable, versionable design system for DSH, Hermes, and compatible agents",
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "visual-qa",
+    "playwright",
+    "axe-core",
+    "style-dictionary",
+    "tailwindcss",
+    "laravel",
+    "blade",
+    "dtcg"
+  ],
+  "author": "Design Intelligence System",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/design-intelligence-system.git"
+  },
+  "homepage": "https://github.com/your-org/design-intelligence-system#readme",
+  "bugs": {
+    "url": "https://github.com/your-org/design-intelligence-system/issues"
+  },
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "install:all": "pnpm install --frozen-lockfile",
+    "validate:all": "pnpm run validate:skills && pnpm run validate:standards && pnpm run validate:tokens",
+    "validate:skills": "node scripts/validate-skills.js",
+    "validate:standards": "node scripts/validate-standards.js",
+    "validate:tokens": "node scripts/validate-tokens.js",
+    "build:tokens": "pnpm --filter design-tokens run build:tokens",
+    "build:tokens:all": "pnpm --filter design-tokens run build:tokens -- --all",
+    "test:visual-qa": "pnpm --filter visual-qa run test",
+    "test:tokens": "pnpm --filter design-tokens run test",
+    "install:dsh": "./TOOLKIT/install/dsh-discover.sh && ./TOOLKIT/install/dsh-install.sh",
+    "verify:dsh": "./TOOLKIT/install/dsh-verify.sh",
+    "install:hermes": "./TOOLKIT/install/hermes-discover.sh && ./TOOLKIT/install/hermes-install.sh",
+    "verify:hermes": "./TOOLKIT/install/hermes-verify.sh",
+    "update": "git pull --ff-only && pnpm install --frozen-lockfile && pnpm run validate:all",
+    "clean": "pnpm --filter visual-qa run clean && pnpm --filter design-tokens run clean",
+    "prepare": "husky install 2>/dev/null || true"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.0.0",
+    "@commitlint/config-conventional": "^19.0.0",
+    "husky": "^9.0.0",
+    "markdownlint-cli": "^0.41.0",
+    "markdownlint": "^0.35.0",
+    "ajv": "^8.12.0",
+    "ajv-formats": "^3.0.0",
+    "yaml": "^2.5.0",
+    "chalk": "^5.3.0",
+    "glob": "^11.0.0"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "ignoreMissing": [
+        "sharp"
+      ]
+    }
+  },
+  "main": "index.js",
+  "dependencies": {
+    "eslint": "^9.39.5",
+    "eslint-scope": "^8.4.0",
+    "eslint-visitor-keys": "^4.2.1",
+    "prettier": "^3.10.2"
+  }
+}

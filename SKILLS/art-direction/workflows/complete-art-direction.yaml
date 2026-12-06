@@ -1,0 +1,142 @@
+name: "Complete Art Direction"
+version: "1.0.0"
+description: "End-to-end orchestration running all 8 art direction workflows in sequence"
+category: "art-direction"
+phase: "define"
+estimatedTime: "4-8 hours"
+prerequisites:
+  - "Project brief"
+  - "Stakeholder access"
+  - "Competitor analysis"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+
+steps:
+  - id: "1"
+    name: "Define Character"
+    description: "Archetype, traits, voice, emotional targets"
+    type: "orchestration"
+    workflow: "define-character"
+    instructions:
+      - "Execute define-character workflow"
+      - "Output: character.md section"
+
+  - id: "2"
+    name: "Select Neutral Ramp"
+    description: "Foundational grayscale"
+    type: "orchestration"
+    workflow: "select-neutral-ramp"
+    instructions:
+      - "Execute select-neutral-ramp workflow"
+      - "Output: neutral ramp selection + token override"
+
+  - id: "3"
+    name: "Define Accent"
+    description: "Primary brand color + harmonics"
+    type: "orchestration"
+    workflow: "define-accent"
+    instructions:
+      - "Execute define-accent workflow"
+      - "Output: accent specification + token override"
+
+  - id: "4"
+    name: "Define Typography"
+    description: "Font pairing, scale, readability"
+    type: "orchestration"
+    workflow: "define-typography"
+    instructions:
+      - "Execute define-typography workflow"
+      - "Output: typography specification + token override"
+
+  - id: "5"
+    name: "Define Signature Elements"
+    description: "Corners, shadows, motion, focus"
+    type: "orchestration"
+    workflow: "define-signature-elements"
+    instructions:
+      - "Execute define-signature-elements workflow"
+      - "Output: 4 signatures + token overrides"
+
+  - id: "6"
+    name: "Define Moments"
+    description: "3-5 signature visual moments"
+    type: "orchestration"
+    workflow: "define-moments"
+    instructions:
+      - "Execute define-moments workflow"
+      - "Output: moments specification + image queries"
+
+  - id: "7"
+    name: "Define World"
+    description: "Materials, lighting, atmosphere, composition"
+    type: "orchestration"
+    workflow: "define-world"
+    instructions:
+      - "Execute define-world workflow"
+      - "Output: visual world specification"
+
+  - id: "8"
+    name: "Validate Differentiation"
+    description: "Blur, grayscale, competitor matrix"
+    type: "orchestration"
+    workflow: "validate-differentiation"
+    instructions:
+      - "Execute validate-differentiation workflow"
+      - "If fail: Return to step 1-7 as needed"
+      - "If conditional: Document fixes, proceed"
+
+  - id: "9"
+    name: "Compile Direction.md"
+    description: "Assemble complete art direction document"
+    type: "documentation"
+    instructions:
+      - "Combine all workflow outputs into direction.md"
+      - "Structure: Character, Neutral, Accent, Typography, Signatures, Moments, World, Differentiation"
+      - "Include: All rationales, token overrides, image queries"
+      - "Stakeholder review and sign-off"
+
+  - id: "10"
+    name: "Generate Project Token Overrides"
+    description: "Create tokens/project.dtcg.json"
+    type: "generation"
+    instructions:
+      - "Extract all token overrides from workflows"
+      - "Structure: project.neutralRamp, project.accent, project.typography, project.signatures"
+      - "Validate: All overrides reference valid primitive tokens"
+      - "Output: tokens/project.dtcg.json"
+
+outputs:
+  - name: "completeResult"
+    type: "object"
+    properties:
+      directionMd: { type: "string" }
+      projectTokens: { type: "object" }
+      differentiationValidated: { type: "boolean" }
+      stakeholderSignOff: { type: "boolean" }
+      imageQueries: { type: "array" }
+
+acceptanceCriteria:
+  - "All 8 workflows completed"
+  - "direction.md created with all 8 sections"
+  - "tokens/project.dtcg.json with all overrides"
+  - "Differentiation validated (pass)"
+  - "Stakeholder sign-off documented"
+  - "Image queries passed to image-research"
+
+references:
+  - "workflows/define-character.yaml"
+  - "workflows/select-neutral-ramp.yaml"
+  - "workflows/define-accent.yaml"
+  - "workflows/define-typography.yaml"
+  - "workflows/define-signature-elements.yaml"
+  - "workflows/define-moments.yaml"
+  - "workflows/define-world.yaml"
+  - "workflows/validate-differentiation.yaml"
+  - "references/corporate-examples.md"
+  - "references/technology-examples.md"
+  - "references/editorial-examples.md"
+  - "references/saas-examples.md"
+  - "STANDARDS/token-levels-and-structure.md"

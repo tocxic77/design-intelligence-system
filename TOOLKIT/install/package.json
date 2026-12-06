@@ -1,0 +1,22 @@
+{
+  "name": "@design-intelligence/install",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Installation scripts for DSH and Hermes",
+  "type": "module",
+  "scripts": {
+    "dsh:discover": "bash dsh-discover.sh",
+    "dsh:install": "bash dsh-install.sh",
+    "dsh:verify": "bash dsh-verify.sh",
+    "dsh:uninstall": "bash dsh-uninstall.sh",
+    "hermes:discover": "bash hermes-discover.sh",
+    "hermes:install": "bash hermes-install.sh",
+    "hermes:verify": "bash hermes-verify.sh",
+    "update": "bash update.sh"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=20.0.0",
+    "bash": ">=4.0"
+  }
+}

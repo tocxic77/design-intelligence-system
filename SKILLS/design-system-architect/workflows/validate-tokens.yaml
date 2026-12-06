@@ -1,0 +1,110 @@
+name: "Validate Tokens"
+version: "1.0.0"
+description: "Validates all token levels and cross-level references"
+category: "design-system-architect"
+phase: "validate"
+estimatedTime: "2 minutes"
+prerequisites:
+  - "Tokens built (primitive, semantic, component)"
+
+inputs:
+  - name: "project"
+    type: "string"
+    required: true
+  - name: "level"
+    type: "string"
+    enum: ["primitive", "semantic", "component", "all"]
+    default: "all"
+
+steps:
+  - id: "1"
+    name: "Validate Primitive Tokens"
+    description: "Check primitive token rules"
+    type: "validation"
+    condition: "level == 'primitive' || level == 'all'"
+    instructions:
+      - "No $value contains '{' (no references)"
+      - "All color ramps have 10 steps (50-950)"
+      - "Spacing scale consistent (4px base)"
+      - "All 8 categories present: color, typography, spacing, border, shadow, motion, breakpoints, zIndex"
+      - "All $type values valid (color, dimension, fontFamily, fontWeight, number, duration, cubicBezier, shadow)"
+      - "All tokens have $description"
+
+  - id: "2"
+    name: "Validate Semantic Tokens"
+    description: "Check semantic token rules"
+    type: "validation"
+    condition: "level == 'semantic' || level == 'all'"
+    instructions:
+      - "Every $value references primitive: {category.primitive.name}"
+      - "All colors have dark AND light"
+      - "No references to semantic or component tokens"
+      - "All 10 categories present: color, spacing, border, shadow, typography, motion, breakpoints, zIndex, maxWidth"
+      - "All $type values valid"
+
+  - id: "3"
+    name: "Validate Component Tokens"
+    description: "Check component token rules"
+    type: "validation"
+    condition: "level == 'component' || level == 'all'"
+    instructions:
+      - "Every $value references semantic: {category.semantic.name}"
+      - "No references to primitive or component tokens"
+      - "All 16 components present"
+      - "Each component has: root, variants, sizes, states, slots"
+      - "Variants: primary, secondary, ghost, danger, success, outline (as applicable)"
+      - "Sizes: xs, sm, md, lg, xl (as applicable)"
+      - "States: default, hover, active, focus, disabled, loading (as applicable)"
+      - "Slots defined for complex components"
+
+  - id: "4"
+    name: "Cross-Level Reference Validation"
+    description: "Verify all references resolve across levels"
+    type: "validation"
+    condition: "level == 'all'"
+    instructions:
+      - "All semantic primitive references resolve to existing primitive tokens"
+      - "All component semantic references resolve to existing semantic tokens"
+      - "No circular references"
+      - "No orphan primitive tokens (unused by semantic)"
+      - "No orphan semantic tokens (unused by component)"
+
+  - id: "5"
+    name: "Platform Adapter Validation"
+    description: "Validate generated platform outputs"
+    type: "validation"
+    instructions:
+      - "CSS: variables.css has :root and .dark, all tokens present"
+      - "Tailwind v3: config exports valid, all tokens mapped, CSS var refs, darkMode: class"
+      - "Tailwind v4: theme.css has @theme, all tokens as --vars, @custom-variant dark, @utility defs"
+      - "JS: ESM + CJS valid, TypeScript types compile"
+      - "JSON: valid JSON, flat keys, all tokens"
+      - "SCSS: _tokens.scss valid syntax, map + helpers work"
+
+outputs:
+  - name: "validationResult"
+    type: "object"
+    properties:
+      primitive: { type: "object" }
+      semantic: { type: "object" }
+      component: { type: "object" }
+      crossLevel: { type: "object" }
+      adapters: { type: "object" }
+      passed: { type: "boolean" }
+      errors: { type: "array" }
+      warnings: { type: "array" }
+
+acceptanceCriteria:
+  - "All primitive validations pass"
+  - "All semantic validations pass"
+  - "All component validations pass"
+  - "All cross-level references resolve"
+  - "All platform adapters valid"
+  - "Zero errors (warnings acceptable)"
+
+references:
+  - "STANDARDS/token-levels-and-structure.md"
+  - "references/primitive-tokens.md"
+  - "references/semantic-tokens.md"
+  - "references/component-tokens.md"
+  - "references/platform-adapters.md"

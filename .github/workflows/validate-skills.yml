@@ -1,0 +1,35 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'SKILLS/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'SKILLS/**'
+
+jobs:
+  validate-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+          
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        
+      - name: Validate skills
+        run: node scripts/validate-skills.js
+        
+      - name: Validate standards
+        run: node scripts/validate-standards.js
+        
+      - name: Validate tokens
+        run: node scripts/validate-tokens.js

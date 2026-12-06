@@ -1,0 +1,38 @@
+# DSH Vision Bridge MCP Bundle Configuration
+# This file configures the MCP client to connect to the local vision-bridge stdio server.
+# No API keys here - they are stored in DSH credentials vault.
+
+id: vision-bridge-mcp
+name: "@deepseek-ai/dsh-mcp-client"
+version: "1.0.0"
+description: "Local vision analysis MCP server for web design (Gemini, NVIDIA NIM, Nous, Windows OCR)"
+
+config:
+  # Server identification
+  serverName: "vision-bridge"
+  transport: "stdio"
+
+  # Stdio server command (runs local Python script)
+  command: "python"
+  args:
+    - "scripts/mcp_server.py"
+    - "--mcp"
+
+  # Working directory (bundle root)
+  cwd: "${bundleDir}"
+
+  # Timeout for image analysis (can be slow for large images)
+  timeout: 300000
+
+  # Fail fast if server doesn't start
+  failOnStartupError: true
+
+  # Environment variables (API keys from DSH credentials vault)
+  env:
+    GOOGLE_API_KEY: "${credential:GOOGLE_API_KEY}"
+    GEMINI_API_KEY: "${credential:GEMINI_API_KEY}"
+    NVIDIA_API_KEY: "${credential:NVIDIA_API_KEY}"
+    NOUS_API_KEY: "${credential:NOUS_API_KEY}"
+
+  # Expand credential templates
+  expandTemplates: true

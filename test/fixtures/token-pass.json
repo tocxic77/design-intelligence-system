@@ -1,0 +1,25 @@
+{
+  "project": "test-pass",
+  "color": {
+    "semantic": {
+      "text": {
+        "primary": {
+          "$value": "#e4e4e7",
+          "$type": "color"
+        }
+      },
+      "background": {
+        "primary": {
+          "$value": "#18181b",
+          "$type": "color"
+        }
+      },
+      "accent": {
+        "primary": {
+          "$value": "#06b6d4",
+          "$type": "color"
+        }
+      }
+    }
+  }
+}

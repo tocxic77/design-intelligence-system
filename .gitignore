@@ -1,0 +1,151 @@
+# Design Intelligence System — Git Ignore Rules
+# Public release: https://github.com/tocxic77/design-intelligence-system
+
+# ============================================================
+# Dependencies & Build Artifacts
+# ============================================================
+node_modules/
+.pnpm-store/
+dist/
+build/
+*.tsbuildinfo
+
+# ============================================================
+# Environment & Credentials (NEVER COMMIT)
+# ============================================================
+.env
+.env.*
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials/
+*.env
+.credentials.yaml
+.credentials.yaml.*
+
+# ============================================================
+# IDE & Editor
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ============================================================
+# OS & System
+# ============================================================
+*.tmp
+*.temp
+.tmp/
+.temp/
+*.bak
+*.backup
+
+# ============================================================
+# Testing & Coverage
+# ============================================================
+coverage/
+.nyc_output/
+*.lcov
+
+# ============================================================
+# Cache
+# ============================================================
+.cache/
+.eslintcache
+.prettiercache
+.stylelintcache
+~/.dsh/cache/
+
+# ============================================================
+# Visual QA & Test Artifacts (Generated, Not Committed)
+# ============================================================
+captures/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+!docs/**/*
+!README.md
+!*.md
+
+# ============================================================
+# Audit Reports & Intermediate Artifacts (Not for Public Release)
+# ============================================================
+audit-artifacts/
+audit-findings.json
+audit-findings.mjs
+visual-regression-report.json
+visual-regression-report.md
+FASE_C_*.json
+FASE_C_*.md
+PRE_D1_6_*.md
+PRE_D1_6_*.json
+D1_6_*.md
+D1_6_*.json
+*_CIERRE*.md
+DSH_OPERATIONAL_RULES.md
+
+# ============================================================
+# Debug & Investigation Scripts (Ephemeral)
+# ============================================================
+*-revalidation.mjs
+*debug*.mjs
+*investigate*.mjs
+*capture*.mjs
+*run-vision-bridge*.mjs
+*evaluate-rubric.mjs
+generate-missing-captures.mjs
+d1_6-*.mjs
+devflow-tablet-v-inspection.mjs
+optimize-images.js
+test-nav.mjs
+
+# ============================================================
+# Toolkit Specific Outputs
+# ============================================================
+TOOLKIT/visual-qa/test-results/
+TOOLKIT/visual-qa/playwright-report/
+TOOLKIT/visual-qa/screenshots/
+TOOLKIT/visual-qa/diffs/
+TOOLKIT/visual-qa/visual-qa-report.html
+TOOLKIT/visual-qa/visual-qa-report.json
+TOOLKIT/design-tokens/dist/
+TOOLKIT/design-tokens/tokens/**/*.json
+!TOOLKIT/design-tokens/tokens/**/*.dtcg.json
+TOOLKIT/image-research/cache/
+TOOLKIT/image-research/assets/
+TOOLKIT/laravel-integration/output/
+
+# ============================================================
+# Project Systems (Generated Assets - Not for Public Release)
+# ============================================================
+PROJECT_SYSTEMS/
+
+# ============================================================
+# Logs
+# ============================================================
+logs/
+*.log
+
+# ============================================================
+# Misc
+# ============================================================
+*.tgz
+.vercel
+.netlify
+pnpm-lock.yaml

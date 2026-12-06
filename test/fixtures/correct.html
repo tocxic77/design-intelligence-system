@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Correct Responsive</title>
+<style>
+  .container { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card { background: white; padding: 1rem; border: 1px solid #ddd; }
+  button { padding: 0.75rem 1.5rem; min-height: 44px; min-width: 44px; }
+</style></head>
+<body>
+  <div class="container">
+    <h1>Correct Responsive</h1>
+    <div class="grid">
+      <div class="card">Card 1</div>
+      <div class="card">Card 2</div>
+      <div class="card">Card 3</div>
+    </div>
+    <button>Proper Button</button>
+  </div>
+</body></html>
