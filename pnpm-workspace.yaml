@@ -7,6 +7,7 @@ packages:
   - "TOOLKIT/design-tokens"
   - "TOOLKIT/image-research"
   - "TOOLKIT/laravel-integration"
+  - "TOOLKIT/design-critique"
 
 # Catalog for shared dependency versions (pnpm 9+)
 catalog:

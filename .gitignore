@@ -68,6 +68,8 @@ coverage/
 .eslintcache
 .prettiercache
 .stylelintcache
+__pycache__/
+*.pyc
 ~/.dsh/cache/
 
 # ============================================================

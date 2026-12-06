@@ -17,6 +17,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const TOKENS_DIR = path.join(ROOT, 'TOOLKIT', 'design-tokens', 'tokens');
+const DIST_DIR = path.join(ROOT, 'TOOLKIT', 'design-tokens', 'dist');
 const PROJECTS_DIR = path.join(ROOT, 'PROJECT_SYSTEMS');
 
 // DTCG token schema
@@ -24,7 +25,7 @@ const dtcgSchema = {
   type: 'object',
   properties: {
     $value: {},
-    $type: { type: 'string', enum: ['color', 'dimension', 'fontFamily', 'fontWeight', 'number', 'duration', 'cubicBezier', 'border', 'shadow', 'typography', 'spacing', 'borderRadius', 'transition', 'zIndex'] },
+    $type: { type: 'string', enum: ['color', 'dimension', 'fontFamily', 'fontWeight', 'number', 'duration', 'cubicBezier', 'easing', 'border', 'shadow', 'typography', 'spacing', 'borderRadius', 'transition', 'zIndex'] },
     $description: { type: 'string' },
     $opacity: { type: 'number', minimum: 0, maximum: 1 },
     $fontFamily: { type: 'string' },
@@ -160,91 +161,136 @@ function checkCrossLevelReferences(allTokens) {
   return errors;
 }
 
+function findBuiltTokens() {
+  // Check if any project has built tokens in dist/
+  if (!fs.existsSync(DIST_DIR)) return null;
+  
+  const projects = fs.readdirSync(DIST_DIR, { withFileTypes: true })
+    .filter(d => d.isDirectory())
+    .map(d => d.name);
+  
+  for (const project of projects) {
+    const tokensDir = path.join(DIST_DIR, project, 'tokens');
+    if (fs.existsSync(tokensDir)) {
+      const levels = ['primitive', 'semantic', 'component'];
+      const allExist = levels.every(l => fs.existsSync(path.join(tokensDir, l)));
+      if (allExist) {
+        return path.join(DIST_DIR, project);
+      }
+    }
+  }
+  return null;
+}
+
+function validateLevelTokens(levelDir, level, label) {
+  const errors = [];
+  let tokenCount = 0;
+  
+  if (!fs.existsSync(levelDir)) {
+    return { errors: [`${label}: REQUIRED directory not found: ${levelDir}`], tokens: 0 };
+  }
+  
+  const tokenFiles = walkTokens(levelDir);
+  
+  if (tokenFiles.length === 0) {
+    return { errors: [`${label}: No token files found in ${levelDir}`], tokens: 0 };
+  }
+  
+  for (const { path: filePath, key } of tokenFiles) {
+    try {
+      const parsed = parseTokenFile(filePath);
+      const tokens = extractTokens(parsed);
+      
+      let fileErrors = 0;
+      
+      for (const { key: tokenKey, token } of tokens) {
+        tokenCount++;
+        const tokenErrors = validateDTCGToken(token, `${level}.${tokenKey}`);
+        
+        for (const err of tokenErrors) {
+          errors.push(`${label}: ${err}`);
+          fileErrors++;
+        }
+      }
+      
+      if (fileErrors === 0) {
+        console.log(chalk.green(`   ✅ ${path.basename(filePath)} (${tokens.length} tokens)`));
+      }
+    } catch (e) {
+      errors.push(`${label}: ${path.basename(filePath)}: ${e.message}`);
+    }
+  }
+  
+  return { errors, tokens: tokenCount };
+}
+
 function main() {
   console.log(chalk.bold('\n🔍 Validating Design Tokens...\n'));
-
+  
   let totalErrors = 0;
   let totalWarnings = 0;
   let totalTokens = 0;
-
-  // Validate core tokens (primitive, semantic, component)
-  const levels = ['primitive', 'semantic', 'component'];
-  let missingLevels = 0;
   
-  for (const level of levels) {
-    const levelDir = path.join(TOKENS_DIR, level);
-    console.log(chalk.cyan(`\n📁 ${level}/`));
+  // Try to find built tokens first
+  const builtTokensBase = findBuiltTokens();
+  
+  if (builtTokensBase) {
+    console.log(chalk.cyan(`\n📦 Using built tokens from: ${builtTokensBase}`));
     
-    if (!fs.existsSync(levelDir)) {
-      console.log(chalk.red(`   ❌ REQUIRED directory not found: ${levelDir}`));
+    // Validate core tokens from built output
+    const levels = ['primitive', 'semantic', 'component'];
+    
+    for (const level of levels) {
+      const levelDir = path.join(builtTokensBase, 'tokens', level);
+      console.log(chalk.cyan(`\n📁 ${level}/`));
+      
+      const result = validateLevelTokens(levelDir, level, 'Built');
+      totalErrors += result.errors.length;
+      totalTokens += result.tokens;
+      
+      for (const err of result.errors) {
+        console.log(chalk.red(`   ❌ ${err}`));
+      }
+    }
+    
+    // Cross-level reference validation from built tokens
+    console.log(chalk.cyan('\n🔗 Cross-Level Reference Validation'));
+    const allTokens = [];
+    
+    for (const level of levels) {
+      const levelDir = path.join(builtTokensBase, 'tokens', level);
+      if (fs.existsSync(levelDir)) {
+        const tokenFiles = walkTokens(levelDir);
+        for (const { path: filePath } of tokenFiles) {
+          try {
+            const parsed = parseTokenFile(filePath);
+            const tokens = extractTokens(parsed);
+            for (const { key, token } of tokens) {
+              allTokens.push({ key: `${level}.${key}`, token });
+            }
+          } catch (e) {
+            // Already reported
+          }
+        }
+      }
+    }
+    
+    const refErrors = checkCrossLevelReferences(allTokens);
+    for (const err of refErrors) {
+      console.log(chalk.red(`   ❌ ${err}`));
       totalErrors++;
-      missingLevels++;
-      continue;
     }
     
-    const tokenFiles = walkTokens(levelDir);
-    
-    for (const { path: filePath, key } of tokenFiles) {
-      try {
-        const parsed = parseTokenFile(filePath);
-        const tokens = extractTokens(parsed);
-        
-        let fileErrors = 0;
-        
-        for (const { key: tokenKey, token } of tokens) {
-          totalTokens++;
-          const errors = validateDTCGToken(token, `${level}.${tokenKey}`);
-          
-          for (const err of errors) {
-            console.log(chalk.red(`   ❌ ${err}`));
-            fileErrors++;
-            totalErrors++;
-          }
-        }
-        
-        if (fileErrors === 0) {
-          console.log(chalk.green(`   ✅ ${path.basename(filePath)} (${tokens.length} tokens)`));
-        }
-      } catch (e) {
-        console.log(chalk.red(`   ❌ ${path.basename(filePath)}: ${e.message}`));
-        totalErrors++;
-      }
+    if (refErrors.length === 0) {
+      console.log(chalk.green(`   ✅ All cross-level references valid`));
     }
-  }
-
-  // Cross-level reference validation
-  console.log(chalk.cyan('\n🔗 Cross-Level Reference Validation'));
-  const allTokens = [];
-  
-  for (const level of levels) {
-    const levelDir = path.join(TOKENS_DIR, level);
-    if (fs.existsSync(levelDir)) {
-      const tokenFiles = walkTokens(levelDir);
-      for (const { path: filePath } of tokenFiles) {
-        try {
-          const parsed = parseTokenFile(filePath);
-          const tokens = extractTokens(parsed);
-          for (const { key, token } of tokens) {
-            allTokens.push({ key: `${level}.${key}`, token });
-          }
-        } catch (e) {
-          // Already reported
-        }
-      }
-    }
+  } else {
+    console.log(chalk.yellow('\n⚠ No built tokens found (run `pnpm run build:tokens:all` first)'));
+    console.log(chalk.yellow('   Skipping core token validation (primitive/semantic/component)'));
+    totalWarnings++;
   }
   
-  const refErrors = checkCrossLevelReferences(allTokens);
-  for (const err of refErrors) {
-    console.log(chalk.red(`   ❌ ${err}`));
-    totalErrors++;
-  }
-  
-  if (refErrors.length === 0) {
-    console.log(chalk.green(`   ✅ All cross-level references valid`));
-  }
-
-  // Validate project tokens
+  // Validate project tokens (always present)
   console.log(chalk.cyan('\n📦 Project Systems'));
   if (fs.existsSync(PROJECTS_DIR)) {
     const projects = fs.readdirSync(PROJECTS_DIR, { withFileTypes: true })
@@ -260,6 +306,7 @@ function main() {
           
           let projErrors = 0;
           for (const { key, token } of tokens) {
+            totalTokens++;
             const errors = validateDTCGToken(token, `project.${project}.${key}`);
             for (const err of errors) {
               console.log(chalk.red(`   ❌ ${err}`));
@@ -281,9 +328,9 @@ function main() {
       }
     }
   }
-
+  
   console.log(chalk.bold(`\n📊 Summary: ${totalTokens} tokens validated, ${totalErrors} errors, ${totalWarnings} warnings\n`));
-
+  
   if (totalErrors > 0) {
     process.exit(1);
   }

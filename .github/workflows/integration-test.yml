@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d669da2 # v4.1.0
+        uses: pnpm/action-setup@7088e561eb65bb68695d245aa206f005ef30921d # v4.1.0
         with:
           version: 9.12.0
           run_install: false
@@ -26,7 +26,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 24
+          node-version: 20
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -73,7 +73,7 @@ jobs:
       - name: Vision Bridge MCP server startup test
         run: |
           cd bundles/vision-bridge-mcp
-          timeout 10 python scripts/mcp_server.py --mcp || true
+          timeout 10 python scripts/mcp_server.py --mcp
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
