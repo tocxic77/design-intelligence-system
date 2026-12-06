@@ -149,7 +149,8 @@ function readMarkdown(filePath) {
 
 function extractHeadings(content) {
   const headings = [];
-  const lines = content.split('\n');
+  // Handle both LF and CRLF line endings
+  const lines = content.replace(/\r\n/g, '\n').split('\n');
   for (const line of lines) {
     const match = line.match(/^(#{1,3})\s+(.+)$/);
     if (match) {
