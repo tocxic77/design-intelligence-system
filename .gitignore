@@ -9,6 +9,7 @@ node_modules/
 dist/
 build/
 *.tsbuildinfo
+**/package-lock.json
 
 # ============================================================
 # Environment & Credentials (NEVER COMMIT)
@@ -85,6 +86,10 @@ captures/
 !README.md
 !*.md
 
+# Demo generated artifacts
+demo/**/tokens.resolved.*
+demo/**/screenshots/manifest.json
+
 # ============================================================
 # Audit Reports & Intermediate Artifacts (Not for Public Release)
 # ============================================================
@@ -107,6 +112,7 @@ DSH_OPERATIONAL_RULES.md
 # ============================================================
 *-revalidation.mjs
 *debug*.mjs
+*debug*.js
 *investigate*.mjs
 *capture*.mjs
 *run-vision-bridge*.mjs
@@ -153,3 +159,18 @@ logs/
 
 # Lockfile (committed for reproducible installs)
 !pnpm-lock.yaml
+
+# ============================================================
+# Artefactos de trabajo local (no para release)
+# ============================================================
+*.md
+!README.md
+!CHANGELOG.md
+!CONTRIBUTING.md
+!LICENSE.md
+!SKILLS/**/*.md
+prototypes/
+scripts/*.js
+!scripts/package.js
+!scripts/build.js
+TOOLKIT/visual-regression/node_modules/

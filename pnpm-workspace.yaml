@@ -8,6 +8,9 @@ packages:
   - "TOOLKIT/image-research"
   - "TOOLKIT/laravel-integration"
   - "TOOLKIT/design-critique"
+  - "TOOLKIT/visual-regression"
+  # Skills
+  - "SKILLS/art-direction"
 
 # Catalog for shared dependency versions (pnpm 9+)
 catalog:

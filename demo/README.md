@@ -29,16 +29,14 @@ Detener con `Ctrl+C`.
 
 ```powershell
 # Requiere el servidor corriendo en el puerto 7350
-node scripts/capture-with-evidence.js agro-corporate
-node scripts/capture-with-evidence.js saas-platform
-node scripts/capture-with-evidence.js editorial-consulting
+node demo/scripts/capture-with-evidence.js agro-corporate
+node demo/scripts/capture-with-evidence.js saas-platform
+node demo/scripts/capture-with-evidence.js editorial-consulting
 ```
 
 ### Verificaciones
 
 ```powershell
-node scripts/verify-differentiation.js   # 20/22 propiedades distintas entre los 3 sitios
-node scripts/verify-delivery.js          # HTTP, consola, overflow, imágenes, integridad PNG
 node scripts/find-overflow.js            # detección de overflow horizontal
 ```
 
@@ -51,10 +49,8 @@ Cada proyecto vive en `demo/<proyecto>/` y es autocontenido:
 ```
 demo/<proyecto>/
 ├── index.html               # Interfaz completa (1 archivo, CSS embebido)
-├── tokens.resolved.css      # Design tokens resueltos del proyecto
-├── tokens.resolved.json     # Mismos tokens en JSON
 ├── images/                  # Imágenes reales con licencia
-└── screenshots/             # Capturas PNG + manifest.json
+└── screenshots/             # Capturas PNG (generadas, no versionadas)
 ```
 
 ### Tokens
@@ -67,6 +63,8 @@ node scripts/resolve-tokens.js agro-corporate
 node scripts/resolve-tokens.js saas-platform
 node scripts/resolve-tokens.js editorial-consulting
 ```
+
+> **Nota:** Los archivos `tokens.resolved.css`, `tokens.resolved.json` y `screenshots/manifest.json` son artefactos generados y no se versionan. Se crean al ejecutar los scripts de generación y captura.
 
 ---
 
@@ -112,59 +110,6 @@ Ancho verificado por cabecera PNG (IHDR) en todos los archivos.
 | `firm-1440w.png` / `firm-390w.png` | 1440 × 918 / 390 × 1086 |
 | `newsletter-1440w.png` / `newsletter-390w.png` | 1440 × 244 / 390 × 322 |
 | `colophon-1440w.png` / `colophon-390w.png` | 1440 × 319 / 390 × 539 |
-
----
-
-## Evidencia de ejecución real
-
-Cada carpeta `screenshots/` incluye un `manifest.json` con, por captura:
-
-- `url` de origen (servidor HTTP, no `file://`)
-- `browser` y `browserVersion` (Chromium real)
-- `node` y `platform`
-- `capturedAt` (ISO 8601 UTC)
-- `viewport` y `elementBox` (selección por elemento)
-- `documentTitle` y `documentBytes`
-- `imageBytes` y `sha256` del PNG
-
-Ejemplo (`demo/agro-corporate/screenshots/manifest.json`):
-
-```json
-{
-  "url": "http://127.0.0.1:7350/demo/agro-corporate/",
-  "browser": "chromium",
-  "browserVersion": "159.0.8154.6",
-  "node": "v26.13.0",
-  "platform": "win32",
-  "screenshots": [
-    {
-      "file": "homepage-1440w.png",
-      "viewport": "1440x900",
-      "documentTitle": "AgroCorp — Ciencia que rinde, tierra que perdure",
-      "imageBytes": 2434572,
-      "sha256": "0a5427cf78b4f319728110474e822dc5a93d4b57490ce3a32aad219d2eb12601"
-    }
-  ]
-}
-```
-
----
-
-## Diferenciación comprobada
-
-`node scripts/verify-differentiation.js` compara estilos computados en el navegador.
-Resultado: **20 de 22 propiedades distintas**.
-
-| Propiedad | AgroCorp | DevFlow | Meridian |
-|---|---|---|---|
-| Fuente body | Inter | Geist Mono | Source Serif 4 |
-| Fuente heading | Fraunces | Geist | Editorial New → Playfair |
-| Tamaño H1 | 80px | 56px | 86.4px |
-| Peso H1 | 400 | 700 | 600 |
-| Acento | `#8b5e3c` | `#06b6d4` | `#7c3aed` |
-| Radio botón | 6px | 2px | 0px |
-| Fondo body | `#fafaf9` | `#09090b` | `#fafafa` |
-| Elementos propios | drop-cap, hero foto | terminal, architecture map | reading toggle, drop-cap |
 
 ---
 
