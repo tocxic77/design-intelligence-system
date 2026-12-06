@@ -116,7 +116,7 @@ function validateBladeComponent(content, fileName) {
   
   // Check for $attributes merge
   if (!content.includes('$attributes->merge')) {
-    warnings.push(`${fileName}: Not using \$attributes->merge()`);
+    warnings.push(`${fileName}: Not using $attributes->merge()`);
   }
   
   return errors;

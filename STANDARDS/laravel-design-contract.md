@@ -1,5 +1,7 @@
 # Laravel Design Output Contract
 
+**Version:** 1.0.0
+
 ## Overview
 
 This contract defines the **exact output format** and **integration requirements** for consuming design tokens in Laravel projects using Blade, CSS, Tailwind CSS 3.x, and Tailwind CSS 4.x. The tokens are the **single source of truth** — all implementations derive from them.

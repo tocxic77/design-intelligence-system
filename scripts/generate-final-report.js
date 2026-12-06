@@ -63,7 +63,7 @@ function getFileList(dir) {
 function generateReport() {
   const timestamp = new Date().toISOString();
   
-  let report = `# FASE C - VALIDACIÓN DEL DESIGN INTELLIGENCE SYSTEM
+  const report = `# FASE C - VALIDACIÓN DEL DESIGN INTELLIGENCE SYSTEM
 ## Reporte Final Consolidado
 
 **Fecha:** ${new Date(timestamp).toLocaleString('es-CL', { timeZone: 'America/Santiago' })}

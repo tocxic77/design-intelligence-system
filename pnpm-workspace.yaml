@@ -7,19 +7,6 @@ packages:
   - "TOOLKIT/design-tokens"
   - "TOOLKIT/image-research"
   - "TOOLKIT/laravel-integration"
-  - "TOOLKIT/install"
-
-# Workspace settings
-workspace:
-  # Hoist dependencies to root when possible
-  hoist: true
-  # Use workspace protocol for internal deps
-  workspaceProtocol: "rolling"
-
-# Never install these as dependencies (optional peer deps)
-ignoredOptionalDependencies:
-  - "sharp"
-  - "@img/sharp-libvips-*"
 
 # Catalog for shared dependency versions (pnpm 9+)
 catalog:

@@ -1,5 +1,7 @@
 # Visual QA Protocol — Standard
 
+**Version:** 1.0.0
+
 ## Overview
 
 This standard defines the **mandatory Visual QA process** for all design system implementations. No component or page ships without passing Visual QA.

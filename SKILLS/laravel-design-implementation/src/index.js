@@ -40,7 +40,7 @@ export function generateBladeComponent(componentName, componentToken, semanticTo
     name: componentName,
     props: generateProps(variants, sizes, states),
     classes: generateClasses(root, variants, sizes, states, semanticTokens),
-    slots: slots
+    slots
   };
 }
 

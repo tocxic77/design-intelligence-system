@@ -20,11 +20,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/your-org/design-intelligence-system.git"
+    "url": "git+https://github.com/tocxic77/design-intelligence-system.git"
   },
-  "homepage": "https://github.com/your-org/design-intelligence-system#readme",
+  "homepage": "https://github.com/tocxic77/design-intelligence-system#readme",
   "bugs": {
-    "url": "https://github.com/your-org/design-intelligence-system/issues"
+    "url": "https://github.com/tocxic77/design-intelligence-system/issues"
   },
   "packageManager": "pnpm@9.12.0",
   "engines": {
@@ -41,32 +41,36 @@
     "build:tokens:all": "pnpm --filter design-tokens run build:tokens -- --all",
     "test:visual-qa": "pnpm --filter visual-qa run test",
     "test:tokens": "pnpm --filter design-tokens run test",
-    "install:dsh": "./TOOLKIT/install/dsh-discover.sh && ./TOOLKIT/install/dsh-install.sh",
-    "verify:dsh": "./TOOLKIT/install/dsh-verify.sh",
-    "install:hermes": "./TOOLKIT/install/hermes-discover.sh && ./TOOLKIT/install/hermes-install.sh",
-    "verify:hermes": "./TOOLKIT/install/hermes-verify.sh",
+    "test:all": "pnpm --filter design-tokens run test && pnpm --filter image-research run test && pnpm --filter laravel-integration run test && pnpm --filter design-critique run test && pnpm --filter visual-qa run test",
     "update": "git pull --ff-only && pnpm install --frozen-lockfile && pnpm run validate:all",
     "clean": "pnpm --filter visual-qa run clean && pnpm --filter design-tokens run clean",
-    "prepare": "husky install 2>/dev/null || true"
+    "prepare": "husky install 2>/dev/null || true",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --ext .js,.ts,.json,.md --ignore-pattern 'node_modules/**' --ignore-pattern 'dist/**' --ignore-pattern 'pnpm-lock.yaml'"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.0.0",
     "@commitlint/config-conventional": "^19.0.0",
-    "husky": "^9.0.0",
-    "markdownlint-cli": "^0.41.0",
-    "markdownlint": "^0.35.0",
     "ajv": "^8.12.0",
     "ajv-formats": "^3.0.0",
-    "yaml": "^2.5.0",
     "chalk": "^5.3.0",
-    "glob": "^11.0.0"
+    "eslint-plugin-json": "^5.0.0",
+    "glob": "^11.0.0",
+    "husky": "^9.0.0",
+    "markdownlint": "^0.35.0",
+    "markdownlint-cli": "^0.41.0",
+    "yaml": "^2.5.0"
   },
   "pnpm": {
     "peerDependencyRules": {
       "ignoreMissing": [
         "sharp"
       ]
-    }
+    },
+    "workspaceConcurrency": 4,
+    "hoist": true,
+    "workspaceProtocol": "rolling"
   },
   "main": "index.js",
   "dependencies": {

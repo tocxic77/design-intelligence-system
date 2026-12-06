@@ -1,5 +1,7 @@
 # Token Levels and Structure — Standard
 
+**Version:** 1.0.0
+
 ## Overview
 
 Three-level token architecture: **Primitive → Semantic → Component**. Strict reference rules enforce separation of concerns.

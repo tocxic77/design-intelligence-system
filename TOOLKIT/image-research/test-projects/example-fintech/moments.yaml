@@ -1,0 +1,59 @@
+# Image Research Moments - Example Fintech Project
+# Defines the visual moments that need imagery
+
+moments:
+  - id: hero-dashboard
+    name: "Hero Dashboard"
+    description: "Main dashboard showing financial overview with charts and metrics"
+    keywords: ["dashboard", "finance", "charts", "analytics", "clean", "professional"]
+    style: "minimal, data-dense, trustworthy"
+    aspectRatio: "16:9"
+    priority: high
+    
+  - id: onboarding-welcome
+    name: "Onboarding Welcome"
+    description: "First screen for new users - welcoming, trust-building"
+    keywords: ["onboarding", "welcome", "trust", "security", "friendly"]
+    style: "warm, approachable, secure"
+    aspectRatio: "16:9"
+    priority: high
+    
+  - id: transaction-history
+    name: "Transaction History"
+    description: "List/table view of transactions with filters"
+    keywords: ["transactions", "list", "table", "filter", "organized"]
+    style: "clean, scannable, functional"
+    aspectRatio: "4:3"
+    priority: medium
+    
+  - id: investment-portfolio
+    name: "Investment Portfolio"
+    description: "Visual representation of investment allocations"
+    keywords: ["investment", "portfolio", "allocation", "pie-chart", "growth"]
+    style: "visual, colorful, informative"
+    aspectRatio: "1:1"
+    priority: medium
+    
+  - id: security-features
+    name: "Security Features"
+    description: "Showcase of security measures (2FA, encryption, etc.)"
+    keywords: ["security", "2fa", "encryption", "shield", "protection"]
+    style: "trustworthy, technical, reassuring"
+    aspectRatio: "3:2"
+    priority: high
+    
+  - id: mobile-app-preview
+    name: "Mobile App Preview"
+    description: "Phone mockup showing mobile app interface"
+    keywords: ["mobile", "app", "phone", "interface", "responsive"]
+    style: "modern, sleek, mobile-first"
+    aspectRatio: "9:16"
+    priority: medium
+
+# Global style preferences
+stylePreferences:
+  colorPalette: "blue-teal accent, neutral grays, white backgrounds"
+  mood: "professional, trustworthy, modern"
+  avoid: ["cluttered", "overly colorful", "generic stock photos", "outdated UI"]
+  imageTypes: ["illustrations", "UI mockups", "abstract data visualizations"]
+  orientation: ["landscape", "square"]

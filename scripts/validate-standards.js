@@ -24,43 +24,47 @@ const REQUIRED_STANDARDS = [
   'image-research-protocol.md',
   'design-critique-rubric.md',
   'laravel-design-contract.md',
-  'portability-dsh-hermes.md',
+  'portability.md',
   'versioning-policy.md'
 ];
 
-// Required sections per standard (by filename)
+// Required sections per standard (by filename) - based on actual content
 const REQUIRED_SECTIONS = {
   'token-levels-and-structure.md': [
     'Overview',
-    'Three Token Levels',
-    'Primitive Tokens',
-    'Semantic Tokens',
-    'Component Tokens',
-    'File Organization',
-    'Reference Resolution Rules',
+    'Level 1: Primitive Tokens',
+    'Level 2: Semantic Tokens',
+    'Level 3: Component Tokens',
+    'Reference Flow',
     'Validation Rules',
-    'Migration from Current Structure'
+    'DTCG Format Requirements',
+    'Project Token Override',
+    'Anti-Patterns',
+    'Tooling'
   ],
   'tailwind-adapters.md': [
     'Overview',
-    'Architecture',
-    'Shared Token Consumption',
-    'Tailwind 3.x Adapter',
-    'Tailwind 4.x Adapter',
-    'Build Commands',
-    'Output Structure',
-    'Usage in Laravel Projects',
-    'Validation',
-    'Version Detection'
+    'Version Detection',
+    'Tailwind v3 Adapter',
+    'Tailwind v4 Adapter',
+    'Shared Requirements',
+    'Validation Rules',
+    'Usage in Projects',
+    'Anti-Patterns',
+    'Migration v3 → v4',
+    'Testing'
   ],
   'visual-qa-protocol.md': [
     'Overview',
-    '13 Required Inspection Capabilities',
-    'Diagnosis Report Format',
-    'Classification Definitions',
+    'Inspection Requirements',
+    'Finding Classification',
     'Confidence Scoring',
-    'Toolkit Implementation Requirements',
-    'Integration with Design Critique Engine'
+    'Diagnosis Requirements',
+    'Acceptance Gates',
+    'Reporting',
+    'CI Integration',
+    'Anti-Patterns',
+    'Tooling Requirements'
   ],
   'image-research-protocol.md': [
     'Overview',
@@ -77,11 +81,17 @@ const REQUIRED_SECTIONS = {
   ],
   'design-critique-rubric.md': [
     'Overview',
-    'Part A: Conceptual Evaluation Rubric',
-    'Part B: Technical Verification Rubric',
-    'Critique Session Format',
-    'Separation of Concerns',
-    'Integration with Visual QA Protocol'
+    'Dimensions & Weights',
+    'Scoring Scale (1-10 per dimension)',
+    'Critical Defects (Automatic Block)',
+    'Evaluation Process',
+    'Weighted Average Calculation',
+    'Decision Thresholds',
+    'Evidence Requirements',
+    'Action Item Format',
+    'Critique Report Template',
+    'Anti-Patterns',
+    'Facilitator Guidelines'
   ],
   'laravel-design-contract.md': [
     'Overview',
@@ -100,14 +110,18 @@ const REQUIRED_SECTIONS = {
     'Validation Checklist',
     'Versioning & Updates'
   ],
-  'portability-dsh-hermes.md': [
+  'portability.md': [
     'Overview',
-    'DSH Installation',
-    'Hermes Installation',
-    'MCP & Credentials',
-    'Update Procedure',
-    'Version Locking',
-    'CI Validation'
+    'Core Principles',
+    'Portable Usage (No DSH/Hermes Required)',
+    'DSH Integration (Optional)',
+    'Hermes Integration (Optional)',
+    'MCP Configuration (Universal)',
+    'CI/CD Integration',
+    'Environment Variables Summary',
+    'Platform-Specific Notes',
+    'Migration from DSH/Hermes-Specific Setup',
+    'Verification Checklist'
   ],
   'versioning-policy.md': [
     'Overview',
@@ -175,10 +189,14 @@ function runMarkdownLint(filePath) {
       }
     }, (err, result) => {
       if (err) {
-        resolve([{ line: 0, rule: 'error', description: err.message }]);
+        resolve([{ line: 0, ruleNames: ['error'], description: err.message }]);
       } else {
         const violations = result[filePath] || [];
-        resolve(violations);
+        resolve(violations.map(v => ({
+          line: v.lineNumber || 0,
+          ruleNames: v.ruleNames || ['unknown'],
+          description: v.description || v.ruleDescription || 'Unknown violation'
+        })));
       }
     });
   });
@@ -211,11 +229,12 @@ async function main() {
     const missing = checkRequiredSections(content, required);
     
     if (missing.length > 0) {
-      console.log(chalk.yellow(`   ⚠ Missing sections:`));
+      console.log(chalk.red(`   ❌ Missing required sections:`));
       for (const m of missing) {
-        console.log(chalk.yellow(`      - ${m}`));
+        console.log(chalk.red(`      - ${m}`));
       }
-      totalWarnings += missing.length;
+      totalErrors += missing.length;
+      hasErrors = true;
     } else {
       console.log(chalk.green(`   ✅ All required sections present`));
     }
@@ -225,7 +244,7 @@ async function main() {
     if (violations.length > 0) {
       console.log(chalk.yellow(`   ⚠ Markdown lint (${violations.length} issues):`));
       for (const v of violations.slice(0, 5)) {
-        console.log(chalk.yellow(`      Line ${v.line}: [${v.rule}] ${v.description}`));
+        console.log(chalk.yellow(`      Line ${v.line}: [${v.ruleNames.join(', ')}] ${v.description}`));
       }
       if (violations.length > 5) {
         console.log(chalk.yellow(`      ... and ${violations.length - 5} more`));
@@ -238,8 +257,9 @@ async function main() {
     // Check for version header
     const versionMatch = content.match(/^\*\*Version:\*\s*(.+)$/m);
     if (!versionMatch) {
-      console.log(chalk.yellow(`   ⚠ Missing version header (e.g., **Version:** 1.0.0)`));
-      totalWarnings++;
+      console.log(chalk.red(`   ❌ Missing version header (e.g., **Version:** 1.0.0)`));
+      totalErrors++;
+      hasErrors = true;
     } else {
       console.log(chalk.green(`   ✅ Version header: ${versionMatch[1]}`));
     }

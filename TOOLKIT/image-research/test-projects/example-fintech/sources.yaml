@@ -1,0 +1,62 @@
+# Image Research Sources Configuration - Example Fintech Project
+# Overrides global source settings for this project
+
+# Sources to search (subset of global sources)
+enabledSources:
+  - unsplash
+  - pexels
+  - pixabay
+  - openverse
+  - wikimedia
+  - github
+
+# Per-source overrides
+sourceOverrides:
+  unsplash:
+    limit: 20
+    collections: ["finance", "technology", "business", "dashboard"]
+    colors: ["blue", "teal", "gray"]
+    
+  pexels:
+    limit: 20
+    colors: ["blue", "teal"]
+    
+  pixabay:
+    limit: 15
+    category: "business/finance"
+    
+  openverse:
+    limit: 15
+    license: "cc0,cc-by"
+    
+  wikimedia:
+    limit: 10
+    categories: ["Financial technology", "Dashboard", "Computer icons"]
+    
+  github:
+    limit: 5
+    topics: ["design-system", "illustrations", "icons", "fintech"]
+
+# Search strategy
+searchStrategy:
+  primary: ["unsplash", "pexels", "openverse"]
+  fallback: ["pixabay", "wikimedia", "github"]
+  maxResultsPerMoment: 5
+  requireAttribution: true
+  verifyLicenses: true
+
+# Quality filters
+qualityFilters:
+  minWidth: 1200
+  minHeight: 800
+  aspectRatioTolerance: 0.1
+  excludeKeywords: ["watermark", "logo", "text-heavy", "low-quality", "blurry"]
+  preferKeywords: ["high-resolution", "professional", "clean", "minimal"]
+
+# Output settings
+output:
+  formats: ["webp", "avif", "jpeg"]
+  breakpoints: [640, 1024, 1920, 2560]
+  quality: 80
+  generateAttributions: true
+  generateLicenses: true

@@ -419,7 +419,7 @@ function classifyRoleEnhanced(sectionClass, sectionId, heading, parentClass, isF
   const secondBestScore = entries[1]?.[1] || 0;
   
   const margin = bestScore - secondBestScore;
-  let confidence = Math.min(0.95, 0.35 + (bestScore * 0.08) + (margin * 0.05));
+  const confidence = Math.min(0.95, 0.35 + (bestScore * 0.08) + (margin * 0.05));
   
   return { 
     role: bestRole, 

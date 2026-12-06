@@ -1,5 +1,7 @@
 # Design Critique Rubric — Standard
 
+**Version:** 1.0.0
+
 ## Overview
 
 Structured, evidence-based design critique using **7 dimensions** with weighted scoring. Combines conceptual and technical evaluation.

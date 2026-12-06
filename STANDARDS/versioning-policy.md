@@ -1,5 +1,7 @@
 # Versioning Policy
 
+**Version:** 1.0.0
+
 ## Overview
 
 This policy governs versioning for the **Design Intelligence System** as a whole and its constituent parts (skills, toolkit packages, standards, templates).

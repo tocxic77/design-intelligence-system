@@ -1,0 +1,35 @@
+{
+  "project": {
+    "name": "example-fintech",
+    "description": "Fintech dashboard project token overrides",
+    "version": "1.0.0",
+    "extends": "project-template",
+    "color": {
+      "semantic": {
+        "accent": {
+          "primary": {
+            "$value": "{color.primitive.blue.600}",
+            "$type": "color",
+            "$description": "Primary brand color - fintech blue"
+          },
+          "primaryHover": {
+            "$value": "{color.primitive.blue.700}",
+            "$type": "color",
+            "$description": "Primary brand hover state"
+          }
+        }
+      }
+    },
+    "typography": {
+      "semantic": {
+        "fontFamilies": {
+          "heading": {
+            "$value": "{typography.primitive.fontFamilies.heading}",
+            "$type": "fontFamily",
+            "$description": "Heading font family"
+          }
+        }
+      }
+    }
+  }
+}

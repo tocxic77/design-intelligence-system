@@ -1,0 +1,15 @@
+# Vision Bridge - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core MCP SDK
+mcp>=1.0.0
+
+# AI Providers
+google-genai>=1.0.0
+
+# Utilities
+pyyaml>=6.0
+pillow>=10.0
+
+# Optional: Local OCR (requires system tesseract)
+# pytesseract>=0.3.10

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DSH Vision Bridge - Image analysis bridge for agents/chat.
+"""Vision Bridge - Portable Image analysis bridge for agents/chat.
 
 MCP Server providing analyze_image tool with multi-provider fallback:
   1. NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b) - free tier, reasoning, best for UI
@@ -37,22 +37,36 @@ from pathlib import Path
 from typing import Any, Optional
 
 # ---------------------------------------------------------------------------
-# Paths & Configuration
+# Configuration (portable, configurable via env vars)
 # ---------------------------------------------------------------------------
 
-# Resolve DSH_PROFILE: env var -> absolute path, or default to ~/.dsh
-_dsh_profile_env = os.environ.get("DSH_PROFILE", "")
-if _dsh_profile_env:
-    DSH_PROFILE = Path(_dsh_profile_env).expanduser().resolve()
+# Base directory for cache/temp. Can be overridden via VISION_BRIDGE_BASE_DIR env var.
+# Defaults to a local directory in the bundle or user cache dir.
+_env_base = os.environ.get("VISION_BRIDGE_BASE_DIR", "")
+if _env_base:
+    BASE_DIR = Path(_env_base).expanduser().resolve()
 else:
-    DSH_PROFILE = Path.home() / ".dsh"
+    # Try to use a local directory relative to the script, fallback to user cache
+    script_dir = Path(__file__).parent.parent
+    local_cache = script_dir / ".vision_bridge_cache"
+    try:
+        local_cache.mkdir(parents=True, exist_ok=True)
+        BASE_DIR = local_cache
+    except Exception:
+        # Fallback to platform-appropriate user cache directory
+        if sys.platform == "win32":
+            BASE_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "VisionBridge" / "cache"
+        else:
+            BASE_DIR = Path.home() / ".cache" / "vision-bridge"
 
-# Fallback: if the resolved path doesn't look like a DSH profile, try default
-if not (DSH_PROFILE / ".credentials.yaml").is_file() and (Path.home() / ".dsh" / ".credentials.yaml").is_file():
-    DSH_PROFILE = Path.home() / ".dsh"
+# Credentials file location (can be overridden via VISION_BRIDGE_CREDS_FILE)
+_creds_env = os.environ.get("VISION_BRIDGE_CREDS_FILE", "")
+if _creds_env:
+    CREDS_FILE = Path(_creds_env).expanduser().resolve()
+else:
+    CREDS_FILE = BASE_DIR / ".credentials.yaml"
 
-CACHE_DIR = DSH_PROFILE / "cache" / "vision_bridge"
-TEMP_DIR = CACHE_DIR / "tmp"          # controlled temp directory for chat images
+# Environment variable names for API keys
 ENV_GEMINI_KEY = "GOOGLE_API_KEY"
 ENV_GEMINI_KEY_ALT = "GEMINI_API_KEY"
 ENV_NVIDIA_KEY = "NVIDIA_API_KEY"
@@ -77,6 +91,8 @@ NOUS_MAX_TOKENS = 6000
 _REASONING_TAGS = ("stepfun/", "nemotron")
 
 # Cache & temp limits
+CACHE_DIR = BASE_DIR / "analysis_cache"
+TEMP_DIR = BASE_DIR / "tmp"
 CACHE_MAX_ENTRIES = 1000
 CACHE_MAX_SIZE_MB = 1024         # 1 GB
 CACHE_TTL_DAYS = 7
@@ -119,15 +135,14 @@ _PROMPT_OCR = """Extract ALL visible text from this image. Return ONLY the text 
 # ---------------------------------------------------------------------------
 
 def _env(name: str) -> str:
-    """Read env var or from DSH credentials file (supports both list and dict formats for refs)."""
+    """Read env var or from credentials file (supports both list and dict formats for refs)."""
     v = os.environ.get(name, "")
     if v and len(v) > 15:
         return v
-    cred_file = DSH_PROFILE / ".credentials.yaml"
-    if cred_file.is_file():
+    if CREDS_FILE.is_file():
         try:
             import yaml
-            data = yaml.safe_load(cred_file.read_text(encoding="utf-8"))
+            data = yaml.safe_load(CREDS_FILE.read_text(encoding="utf-8"))
             refs = data.get("refs", {})
             # Handle dict format: refs: { KEY: "value" }
             if isinstance(refs, dict) and name in refs:
@@ -143,7 +158,8 @@ def _env(name: str) -> str:
                             return val
         except Exception:
             pass
-    envf = DSH_PROFILE / ".env"
+    # Also check for .env file in base dir
+    envf = BASE_DIR / ".env"
     if envf.is_file():
         for line in envf.read_text(encoding="utf-8").splitlines():
             if line.startswith(f"{name}="):
@@ -226,7 +242,6 @@ def dimensions(path: Path) -> tuple[int, int] | None:
         if out is not None:
             return out
     return None
-
 
 # ---------------------------------------------------------------------------
 # Temp Directory Management (chat images)
@@ -442,7 +457,7 @@ def purge_cache() -> int:
 
 
 # ---------------------------------------------------------------------------
-# Local OCR (Windows)
+# Local OCR (Windows + pytesseract fallback)
 # ---------------------------------------------------------------------------
 
 OCR_SCRIPT = Path(__file__).with_name("ocr_win.ps1")
@@ -455,6 +470,7 @@ _TESSERACT_PATHS = [
 ]
 
 _TESSERACT_CONFIGURED = False
+
 
 def _configure_pytesseract() -> bool:
     """Configure pytesseract.tesseract_cmd if tesseract.exe is found."""
@@ -482,8 +498,12 @@ def _configure_pytesseract() -> bool:
 
 
 def ocr_local(path: Path) -> str:
-    """Local OCR using pytesseract (primary) or Windows OCR PowerShell (fallback)."""
-    # Try pytesseract first (more reliable in constrained environments)
+    """Local OCR using pytesseract (primary) or Windows OCR PowerShell (fallback).
+    
+    Note: On non-Windows systems, pytesseract + system tesseract is required.
+    The Windows OCR PowerShell script is Windows-only.
+    """
+    # Try pytesseract first (more reliable in constrained environments, cross-platform)
     if _configure_pytesseract():
         try:
             from PIL import Image
@@ -495,8 +515,8 @@ def ocr_local(path: Path) -> str:
         except Exception as e:
             return f"(pytesseract failed: {e})"
 
-    # Fallback to Windows OCR via PowerShell
-    if OCR_SCRIPT.is_file():
+    # Fallback to Windows OCR via PowerShell (Windows only)
+    if sys.platform == "win32" and OCR_SCRIPT.is_file():
         try:
             out = subprocess.run(
                 ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(OCR_SCRIPT), "-Path", str(path)],
@@ -511,7 +531,7 @@ def ocr_local(path: Path) -> str:
         except Exception as e:
             return f"(Windows OCR failed: {e})"
 
-    return "(Local OCR unavailable: no pytesseract/tesseract and Windows OCR script failed)"
+    return "(Local OCR unavailable: install pytesseract + tesseract, or on Windows ensure ocr_win.ps1 is present)"
 
 
 # ---------------------------------------------------------------------------
@@ -621,7 +641,7 @@ def _wrap(raw: str, provider: str) -> dict[str, Any]:
 def call_nim(path: Path, model: str, prompt: str, img_bytes: bytes, mime: str) -> dict[str, Any]:
     key = _nvidia_key()
     if not key:
-        raise RuntimeError("NVIDIA_API_KEY not found in environment or DSH credentials")
+        raise RuntimeError("NVIDIA_API_KEY not found in environment or credentials file")
     raw = _openai_vision(NIM_BASE, key, model, img_bytes, mime, prompt, NIM_MAX_TOKENS)
     return _wrap(raw, "NIM")
 
@@ -629,7 +649,7 @@ def call_nim(path: Path, model: str, prompt: str, img_bytes: bytes, mime: str) -
 def call_nous(path: Path, model: str, prompt: str, img_bytes: bytes, mime: str) -> dict[str, Any]:
     key = _nous_key()
     if not key:
-        raise RuntimeError("NOUS_API_KEY not found. Set in DSH credentials or .env")
+        raise RuntimeError("NOUS_API_KEY not found. Set in credentials file or environment")
     raw = _openai_vision(NOUS_BASE, key, model, img_bytes, mime, prompt, NOUS_MAX_TOKENS)
     return _wrap(raw, "Nous")
 
@@ -825,7 +845,11 @@ def analyze(
 
 def run_mcp_server() -> None:
     """Run as MCP server (stdio transport)."""
-    from mcp.server import MCPServer
+    try:
+        from mcp.server import MCPServer
+    except ImportError:
+        print("ERROR: mcp package not installed. Install with: pip install mcp", file=sys.stderr)
+        sys.exit(1)
 
     server = MCPServer(
         name="vision_bridge",
@@ -884,7 +908,7 @@ def run_mcp_server() -> None:
 # ---------------------------------------------------------------------------
 
 def cli() -> None:
-    ap = argparse.ArgumentParser(description="DSH Vision Bridge - Image analysis bridge for agents")
+    ap = argparse.ArgumentParser(description="Vision Bridge - Image analysis bridge for agents")
     ap.add_argument("--image", "-i", type=str, help="Image path to analyze")
     ap.add_argument("--image-data", type=str, help="Base64 image data")
     ap.add_argument("--image-uri", type=str, help="Data URI (data:image/...;base64,...)")
@@ -910,7 +934,9 @@ def cli() -> None:
     if args.self_test:
         gk, nk = _gemini_key(), _nvidia_key()
         nt = _nous_key()
-        print("DSH Vision Bridge - Self Test")
+        print("Vision Bridge - Self Test")
+        print(f"  Config dir: {BASE_DIR}")
+        print(f"  Credentials file: {CREDS_FILE} ({'present' if CREDS_FILE.is_file() else 'NOT FOUND'})")
         print(f"  Gemini key: {'present' if gk else 'MISSING'} (len={len(gk)})")
         print(f"  NVIDIA key: {'present' if nk else 'MISSING'} (len={len(nk)})")
         print(f"  Nous key:   {'present' if nt else 'MISSING'} (len={len(nt)})")

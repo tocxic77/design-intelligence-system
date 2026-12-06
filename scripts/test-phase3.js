@@ -419,7 +419,7 @@ for (const project of PROJECTS) {
 }
 const uniqueHeadings = new Set(Object.values(typo).map(t => t.heading));
 runTest('Proyectos tienen tipografías de heading distintas', () => uniqueHeadings.size === PROJECTS.length);
-console.log(`  Headings: ${JSON.stringify(Object.fromEntries(Object.entries(typo).map(([k,v])=>[k,v.heading])), null, 2)}`);
+console.log(`  Headings: ${JSON.stringify(Object.fromEntries(Object.entries(typo).map(([k, v]) => [k, v.heading])), null, 2)}`);
 
 // ──────────────────────────────────────────────
 // RESUMEN FINAL

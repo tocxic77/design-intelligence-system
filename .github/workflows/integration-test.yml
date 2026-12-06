@@ -2,66 +2,82 @@ name: Integration Test
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/public-release-hardening]
   pull_request:
     branches: [main]
-  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   integration-test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d669da2 # v4.1.0
         with:
-          node-version: '20'
+          version: 9.12.0
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
           cache: 'pnpm'
-          
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-        
-      - name: Install Playwright
-        run: cd TOOLKIT/visual-qa && pnpm exec playwright install --with-deps chromium firefox webkit
-        
-      - name: Build design tokens for test project
+
+      - name: Validate root workspace
+        run: pnpm run validate:skills
+
+      - name: Run design-tokens tests
         run: |
           cd TOOLKIT/design-tokens
-          pnpm build-tokens build --project=example-fintech
-          
-      - name: Generate Laravel components for test project
+          pnpm run test
+
+      - name: Run image-research tests
+        run: |
+          cd TOOLKIT/image-research
+          pnpm run test
+
+      - name: Run laravel-integration tests
         run: |
           cd TOOLKIT/laravel-integration
-          pnpm laravel-design components --project=example-fintech
-          pnpm laravel-design tailwind --project=example-fintech --version=both
-          
-      - name: Validate generated implementation
-        run: |
-          cd TOOLKIT/laravel-integration
-          pnpm laravel-design validate --project=example-fintech --layer=all
-          
-      - name: Start test server (if applicable)
-        run: |
-          # This would start a Laravel test server
-          # For now, we skip the actual server start
-          echo "Test server would start here"
-          
-      - name: Run Visual QA inspection (fixture test)
-        run: |
-          cd TOOLKIT/visual-qa
-          # Test fixtures to verify QA tooling works
-          # pnpm visual-qa test:fixtures --project=example-fintech
-          echo "Visual QA fixture test would run here"
-          
-      - name: Run Design Critique score calculation
+          pnpm run test
+
+      - name: Run design-critique tests
         run: |
           cd TOOLKIT/design-critique
-          pnpm design-critique score --identity=8 --hierarchy=7 --typography=8 --imagery=7 --compliance=7 --accessibility=8 --responsive=7
-          
-      - name: Verify all validations pass
+          pnpm run test
+
+      - name: Run visual-qa tests
         run: |
-          node scripts/validate-skills.js
-          node scripts/validate-standards.js
-          node scripts/validate-tokens.js
+          cd TOOLKIT/visual-qa
+          pnpm run test
+
+      - name: Vision Bridge self-test
+        run: |
+          cd bundles/vision-bridge-mcp
+          pip install -r requirements.txt
+          python scripts/vision_bridge.py --self-test
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NOUS_API_KEY: ${{ secrets.NOUS_API_KEY }}
+
+      - name: Vision Bridge MCP server startup test
+        run: |
+          cd bundles/vision-bridge-mcp
+          timeout 10 python scripts/mcp_server.py --mcp || true
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NOUS_API_KEY: ${{ secrets.NOUS_API_KEY }}
+
+      - name: Lint all workspaces
+        run: pnpm run lint

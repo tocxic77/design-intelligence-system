@@ -10,7 +10,7 @@
   },
   "scripts": {
     "build": "echo 'No build step required (ESM)'",
-    "test": "playwright test --reporter=line",
+    "test": "node scripts/test-visual-qa.js",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
     "inspect": "node bin/visual-qa.js inspect",
@@ -18,7 +18,8 @@
     "regress": "node bin/visual-qa.js regress",
     "clean": "rm -rf test-results playwright-report screenshots diffs",
     "lint": "eslint src --ext .js",
-    "format": "prettier --write src bin"
+    "format": "prettier --write src bin",
+    "format:check": "prettier --check src bin"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.10.0",

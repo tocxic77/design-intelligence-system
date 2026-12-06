@@ -1,0 +1,59 @@
+# Laravel Integration Test Project - Example Fintech
+project:
+  name: "example-fintech"
+  description: "Fintech dashboard example project"
+  tailwindVersion: "both"
+
+# Token paths
+tokens:
+  primitive: "../../design-tokens/tokens/primitive"
+  semantic: "../../design-tokens/tokens/semantic"
+  component: "../../design-tokens/tokens/component"
+  projectOverrides: "tokens/project.dtcg.json"
+
+# Output paths
+output:
+  bladeComponents: "resources/views/components"
+  tailwindV3: "tailwind-v3"
+  tailwindV4: "tailwind-v4"
+  css: "resources/css"
+  assets: "public"
+
+# Component generation
+components:
+  generate:
+    - button
+    - input
+    - card
+    - badge
+    - alert
+    - modal
+    - dropdown
+    - table
+    - pagination
+    - form
+
+# Tailwind config
+tailwind:
+  v3:
+    configPath: "tailwind.config.js"
+    presetPath: "tailwind.preset.js"
+  v4:
+    themePath: "theme.css"
+    globalsPath: "globals.css"
+
+# Asset sync
+assets:
+  fonts: true
+  icons: true
+  images: true
+  tokensCss: true
+
+# Validation
+validation:
+  layers:
+    - blade
+    - tailwind
+    - assets
+    - tokens
+  strict: true

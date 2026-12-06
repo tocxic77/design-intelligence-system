@@ -1,5 +1,7 @@
 # Tailwind Adapters — Standard
 
+**Version:** 1.0.0
+
 ## Overview
 
 Dual Tailwind support: **v3 (JS config)** and **v4 (CSS-first)**. Both consume the same design tokens. Projects choose ONE.
