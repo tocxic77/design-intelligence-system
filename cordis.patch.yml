@@ -1,0 +1,4 @@
+- insert:
+    - id: design-intelligence-system
+      name: '@local/design-intelligence-system'
+      config: {}
