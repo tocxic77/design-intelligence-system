@@ -83,7 +83,10 @@
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
-    "icon.svg"
+    "icon.svg",
+    "TOOLKIT/",
+    "SKILLS/",
+    "STANDARDS/"
   ],
   "dsh": {
     "bundle": {
@@ -95,5 +98,10 @@
     "eslint-scope": "^8.4.0",
     "eslint-visitor-keys": "^4.2.1",
     "prettier": "^3.10.2"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.33.5",
+    "playwright": "^1.45.0",
+    "style-dictionary": "^4.0.0"
   }
 }
