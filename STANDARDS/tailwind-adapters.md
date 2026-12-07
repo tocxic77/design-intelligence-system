@@ -20,6 +20,7 @@ function getTailwindVersion() {
 ## Tailwind v3 Adapter
 
 ### Output Files
+
 ```
 dist/{project}/tailwind-v3/
 ├── tailwind.config.js    # Full config with theme.extend
@@ -28,28 +29,31 @@ dist/{project}/tailwind-v3/
 ```
 
 ### Config Requirements
+
 - `darkMode: 'class'`
 - All semantic tokens mapped to `theme.extend`
 - CSS custom property references (not raw values)
 - Preset exports config with project content paths
 
 ### Token → v3 Mapping
-| Semantic Token | v3 Theme Path | Example |
-|----------------|---------------|---------|
-| `color.background.primary` | `colors.bg.primary` | `var(--color-background-primary)` |
-| `color.text.primary` | `colors.text.primary` | `var(--color-text-primary)` |
-| `color.accent.primary` | `colors.accent.primary` | `var(--color-accent-primary)` |
-| `spacing.component.md` | `spacing.comp-md` | `var(--spacing-component-md)` |
-| `border.radius.component.md` | `borderRadius.comp` | `var(--border-radius-component-md)` |
-| `shadow.elevation.1` | `boxShadow.elev-1` | `var(--shadow-elevation-1)` |
-| `typography.fontFamilies.sans` | `fontFamily.sans` | `var(--font-family-sans), ...` |
-| `typography.fontSizes.body.md` | `fontSize.body-md` | `var(--font-size-body-md) + lineHeight` |
-| `motion.duration.fast` | `transitionDuration.fast` | `var(--motion-duration-fast)` |
-| `motion.easing.standard` | `transitionTimingFunction.standard` | `var(--motion-easing-standard)` |
-| `zIndex.dropdown` | `zIndex.dropdown` | `var(--z-index-dropdown)` |
-| `maxWidth.standard` | `maxWidth.standard` | `var(--max-width-standard)` |
+
+| Semantic Token                 | v3 Theme Path                       | Example                                 |
+| ------------------------------ | ----------------------------------- | --------------------------------------- |
+| `color.background.primary`     | `colors.bg.primary`                 | `var(--color-background-primary)`       |
+| `color.text.primary`           | `colors.text.primary`               | `var(--color-text-primary)`             |
+| `color.accent.primary`         | `colors.accent.primary`             | `var(--color-accent-primary)`           |
+| `spacing.component.md`         | `spacing.comp-md`                   | `var(--spacing-component-md)`           |
+| `border.radius.component.md`   | `borderRadius.comp`                 | `var(--border-radius-component-md)`     |
+| `shadow.elevation.1`           | `boxShadow.elev-1`                  | `var(--shadow-elevation-1)`             |
+| `typography.fontFamilies.sans` | `fontFamily.sans`                   | `var(--font-family-sans), ...`          |
+| `typography.fontSizes.body.md` | `fontSize.body-md`                  | `var(--font-size-body-md) + lineHeight` |
+| `motion.duration.fast`         | `transitionDuration.fast`           | `var(--motion-duration-fast)`           |
+| `motion.easing.standard`       | `transitionTimingFunction.standard` | `var(--motion-easing-standard)`         |
+| `zIndex.dropdown`              | `zIndex.dropdown`                   | `var(--z-index-dropdown)`               |
+| `maxWidth.standard`            | `maxWidth.standard`                 | `var(--max-width-standard)`             |
 
 ### Font Size Tuple Format
+
 ```javascript
 'body-md': [
   'var(--font-size-body-md)',
@@ -65,6 +69,7 @@ dist/{project}/tailwind-v3/
 ## Tailwind v4 Adapter
 
 ### Output Files
+
 ```
 dist/{project}/tailwind-v4/
 ├── theme.css      # @theme with all tokens as CSS variables
@@ -73,6 +78,7 @@ dist/{project}/tailwind-v4/
 ```
 
 ### Theme.css Requirements
+
 - `@import "tailwindcss";`
 - `@theme { --color-*: var(--color-*-light); }` (light mode defaults)
 - All semantic tokens as `--color-*`, `--spacing-*`, `--radius-*`, `--shadow-*`, `--font-*`, `--text-*`, `--leading-*`, `--tracking-*`, `--font-weight-*`, `--duration-*`, `--ease-*`, `--z-*`, `--max-width-*`, `--breakpoint-*`
@@ -80,9 +86,10 @@ dist/{project}/tailwind-v4/
 - Dark mode handled by `variables.css` `.dark` selector
 
 ### Globals.css Requirements
+
 ```css
-@import "./theme.css";
-@import "../../css/variables.css";
+@import './theme.css';
+@import '../../css/variables.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -90,39 +97,48 @@ dist/{project}/tailwind-v4/
 ```
 
 ### Token → v4 Mapping
-| Semantic Token | v4 Theme Variable | Utility |
-|----------------|-------------------|---------|
-| `color.background.primary` | `--color-bg-primary` | `bg-bg-primary` |
-| `color.text.primary` | `--color-text-primary` | `text-text-primary` |
-| `color.accent.primary` | `--color-accent-primary` | `bg-accent-primary` |
-| `spacing.component.md` | `--spacing-comp-md` | `p-comp-md` |
-| `border.radius.component.md` | `--radius-comp` | `rounded-comp` |
-| `shadow.elevation.1` | `--shadow-elev-1` | `shadow-elev-1` |
-| `typography.fontFamilies.sans` | `--font-sans` | `font-sans` |
-| `typography.fontSizes.body.md` | `--text-body-md` | `text-body-md` |
-| `motion.duration.fast` | `--duration-fast` | `duration-fast` |
-| `motion.easing.standard` | `--ease-standard` | `ease-standard` |
-| `zIndex.dropdown` | `--z-dropdown` | `z-dropdown` |
-| `maxWidth.standard` | `--max-width-standard` | `container-standard` |
+
+| Semantic Token                 | v4 Theme Variable        | Utility              |
+| ------------------------------ | ------------------------ | -------------------- |
+| `color.background.primary`     | `--color-bg-primary`     | `bg-bg-primary`      |
+| `color.text.primary`           | `--color-text-primary`   | `text-text-primary`  |
+| `color.accent.primary`         | `--color-accent-primary` | `bg-accent-primary`  |
+| `spacing.component.md`         | `--spacing-comp-md`      | `p-comp-md`          |
+| `border.radius.component.md`   | `--radius-comp`          | `rounded-comp`       |
+| `shadow.elevation.1`           | `--shadow-elev-1`        | `shadow-elev-1`      |
+| `typography.fontFamilies.sans` | `--font-sans`            | `font-sans`          |
+| `typography.fontSizes.body.md` | `--text-body-md`         | `text-body-md`       |
+| `motion.duration.fast`         | `--duration-fast`        | `duration-fast`      |
+| `motion.easing.standard`       | `--ease-standard`        | `ease-standard`      |
+| `zIndex.dropdown`              | `--z-dropdown`           | `z-dropdown`         |
+| `maxWidth.standard`            | `--max-width-standard`   | `container-standard` |
 
 ## Shared Requirements
 
 ### CSS Variables Dependency
+
 Both adapters **require** `variables.css` (CSS custom properties) to be loaded:
+
 ```html
 <!-- v3 -->
-<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/variables.css" />
 
 <!-- v4 -->
 @import "../../css/variables.css"; /* in globals.css */
 ```
 
 ### Dark Mode
+
 Both use class-based dark mode:
+
 ```css
 /* variables.css */
-:root { /* light values */ }
-.dark { /* dark values */ }
+:root {
+  /* light values */
+}
+.dark {
+  /* dark values */
+}
 ```
 
 ```javascript
@@ -136,12 +152,14 @@ darkMode: 'class',
 ```
 
 ### Content Configuration
+
 - **v3**: `tailwind.config.js` has empty content; `tailwind.preset.js` has project paths
 - **v4**: Content configured in project's `vite.config.js` or `tailwind.config.js`
 
 ## Validation Rules
 
 ### v3 Validation
+
 - [ ] `tailwind.config.js` exports valid config
 - [ ] All semantic tokens mapped
 - [ ] Values are CSS variable references
@@ -150,6 +168,7 @@ darkMode: 'class',
 - [ ] No raw color values (hex, rgb)
 
 ### v4 Validation
+
 - [ ] `theme.css` has valid `@theme` block
 - [ ] All semantic tokens as CSS variables
 - [ ] `@utility` definitions for component utilities
@@ -158,6 +177,7 @@ darkMode: 'class',
 - [ ] No raw color values
 
 ### Cross-Adapter Consistency
+
 - [ ] Same token coverage
 - [ ] Same naming patterns (kebab-case)
 - [ ] Same dark mode behavior
@@ -166,16 +186,14 @@ darkMode: 'class',
 ## Usage in Projects
 
 ### Tailwind v3 Project
+
 ```javascript
 // tailwind.config.js
 import preset from '@design-intelligence/example-saas/tailwind-v3/tailwind.preset.js';
 
 export default {
   ...preset,
-  content: [
-    './resources/views/**/*.blade.php',
-    './resources/js/**/*.js',
-  ],
+  content: ['./resources/views/**/*.blade.php', './resources/js/**/*.js'],
 };
 ```
 
@@ -186,6 +204,7 @@ pnpm add @design-intelligence/example-saas
 ```
 
 ### Tailwind v4 Project
+
 ```javascript
 // vite.config.js
 import { defineConfig } from 'vite';
@@ -201,7 +220,7 @@ export default defineConfig({
 
 ```css
 /* resources/css/app.css */
-@import "@design-intelligence/example-saas/tailwind-v4/globals.css";
+@import '@design-intelligence/example-saas/tailwind-v4/globals.css';
 ```
 
 ```bash
@@ -212,14 +231,14 @@ pnpm add @design-intelligence/example-saas
 
 ## Anti-Patterns
 
-| Anti-Pattern | Problem | Correction |
-|--------------|---------|------------|
-| Raw values in config | `bg-blue-500`, `p-4` | Use semantic token utilities |
-| Mixing v3 and v4 | Conflicts, confusion | Pick one per project |
-| No `variables.css` | Tokens don't work | Always load CSS variables |
-| Missing dark mode | Broken in dark | Class-based dark mode |
-| Wrong content paths | Classes purged | Configure content globs |
-| No `@custom-variant` (v4) | Dark mode broken | Add dark variant |
+| Anti-Pattern              | Problem              | Correction                   |
+| ------------------------- | -------------------- | ---------------------------- |
+| Raw values in config      | `bg-blue-500`, `p-4` | Use semantic token utilities |
+| Mixing v3 and v4          | Conflicts, confusion | Pick one per project         |
+| No `variables.css`        | Tokens don't work    | Always load CSS variables    |
+| Missing dark mode         | Broken in dark       | Class-based dark mode        |
+| Wrong content paths       | Classes purged       | Configure content globs      |
+| No `@custom-variant` (v4) | Dark mode broken     | Add dark variant             |
 
 ## Migration v3 → v4
 

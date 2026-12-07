@@ -11,7 +11,7 @@
   "scripts": {
     "build": "echo 'No build step required (ESM)'",
     "build:tokens": "node bin/build-tokens.js",
-    "test": "node bin/build-tokens.js build --project example-fintech --all && node scripts/validate-output.js --project example-fintech",
+    "test": "node bin/build-tokens.js build --project example-fintech --all && node bin/build-tokens.js adapters --project example-fintech --platforms css,tailwind-v3,tailwind-v4 && node scripts/validate-output.js --project example-fintech",
     "validate": "node scripts/validate-tokens.js",
     "clean": "rm -rf dist",
     "lint": "eslint src bin --ext .js",

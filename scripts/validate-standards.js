@@ -25,7 +25,7 @@ const REQUIRED_STANDARDS = [
   'design-critique-rubric.md',
   'laravel-design-contract.md',
   'portability.md',
-  'versioning-policy.md'
+  'versioning-policy.md',
 ];
 
 // Required sections per standard (by filename) - based on actual content
@@ -40,7 +40,7 @@ const REQUIRED_SECTIONS = {
     'DTCG Format Requirements',
     'Project Token Override',
     'Anti-Patterns',
-    'Tooling'
+    'Tooling',
   ],
   'tailwind-adapters.md': [
     'Overview',
@@ -52,7 +52,7 @@ const REQUIRED_SECTIONS = {
     'Usage in Projects',
     'Anti-Patterns',
     'Migration v3 → v4',
-    'Testing'
+    'Testing',
   ],
   'visual-qa-protocol.md': [
     'Overview',
@@ -64,7 +64,7 @@ const REQUIRED_SECTIONS = {
     'Reporting',
     'CI Integration',
     'Anti-Patterns',
-    'Tooling Requirements'
+    'Tooling Requirements',
   ],
   'image-research-protocol.md': [
     'Overview',
@@ -77,7 +77,7 @@ const REQUIRED_SECTIONS = {
     'Prohibited Behaviors',
     'Error Handling & Fallbacks',
     'Rate Limiting & Caching',
-    'Security & Privacy'
+    'Security & Privacy',
   ],
   'design-critique-rubric.md': [
     'Overview',
@@ -91,7 +91,7 @@ const REQUIRED_SECTIONS = {
     'Action Item Format',
     'Critique Report Template',
     'Anti-Patterns',
-    'Facilitator Guidelines'
+    'Facilitator Guidelines',
   ],
   'laravel-design-contract.md': [
     'Overview',
@@ -108,7 +108,7 @@ const REQUIRED_SECTIONS = {
     'Accessibility Baseline',
     'Build & Deployment',
     'Validation Checklist',
-    'Versioning & Updates'
+    'Versioning & Updates',
   ],
   'portability.md': [
     'Overview',
@@ -121,7 +121,7 @@ const REQUIRED_SECTIONS = {
     'Environment Variables Summary',
     'Platform-Specific Notes',
     'Migration from DSH/Hermes-Specific Setup',
-    'Verification Checklist'
+    'Verification Checklist',
   ],
   'versioning-policy.md': [
     'Overview',
@@ -135,8 +135,8 @@ const REQUIRED_SECTIONS = {
     'Git Tagging',
     'Backporting',
     'Deprecation Policy',
-    'Compatibility Matrix'
-  ]
+    'Compatibility Matrix',
+  ],
 };
 
 function checkFileExists(filePath) {
@@ -156,7 +156,7 @@ function extractHeadings(content) {
     if (match) {
       headings.push({
         level: match[1].length,
-        text: match[2].trim()
+        text: match[2].trim(),
       });
     }
   }
@@ -178,28 +178,33 @@ function checkRequiredSections(content, required) {
 }
 
 function runMarkdownLint(filePath) {
-  return new Promise((resolve) => {
-    markdownlint({
-      files: [filePath],
-      config: {
-        'MD013': false, // Line length
-        'MD033': false, // Inline HTML
-        'MD041': false, // First line heading
-        'MD024': false, // Duplicate headings
-        'MD025': false, // Multiple top-level headings
+  return new Promise(resolve => {
+    markdownlint(
+      {
+        files: [filePath],
+        config: {
+          MD013: false, // Line length
+          MD033: false, // Inline HTML
+          MD041: false, // First line heading
+          MD024: false, // Duplicate headings
+          MD025: false, // Multiple top-level headings
+        },
+      },
+      (err, result) => {
+        if (err) {
+          resolve([{ line: 0, ruleNames: ['error'], description: err.message }]);
+        } else {
+          const violations = result[filePath] || [];
+          resolve(
+            violations.map(v => ({
+              line: v.lineNumber || 0,
+              ruleNames: v.ruleNames || ['unknown'],
+              description: v.description || v.ruleDescription || 'Unknown violation',
+            }))
+          );
+        }
       }
-    }, (err, result) => {
-      if (err) {
-        resolve([{ line: 0, ruleNames: ['error'], description: err.message }]);
-      } else {
-        const violations = result[filePath] || [];
-        resolve(violations.map(v => ({
-          line: v.lineNumber || 0,
-          ruleNames: v.ruleNames || ['unknown'],
-          description: v.description || v.ruleDescription || 'Unknown violation'
-        })));
-      }
-    });
+    );
   });
 }
 
@@ -228,7 +233,7 @@ async function main() {
     // Check required sections
     const required = REQUIRED_SECTIONS[standard] || [];
     const missing = checkRequiredSections(content, required);
-    
+
     if (missing.length > 0) {
       console.log(chalk.red(`   ❌ Missing required sections:`));
       for (const m of missing) {
@@ -245,7 +250,9 @@ async function main() {
     if (violations.length > 0) {
       console.log(chalk.yellow(`   ⚠ Markdown lint (${violations.length} issues):`));
       for (const v of violations.slice(0, 5)) {
-        console.log(chalk.yellow(`      Line ${v.line}: [${v.ruleNames.join(', ')}] ${v.description}`));
+        console.log(
+          chalk.yellow(`      Line ${v.line}: [${v.ruleNames.join(', ')}] ${v.description}`)
+        );
       }
       if (violations.length > 5) {
         console.log(chalk.yellow(`      ... and ${violations.length - 5} more`));
@@ -266,7 +273,11 @@ async function main() {
     }
   }
 
-  console.log(chalk.bold(`\n📊 Summary: ${REQUIRED_STANDARDS.length} standards, ${totalErrors} errors, ${totalWarnings} warnings\n`));
+  console.log(
+    chalk.bold(
+      `\n📊 Summary: ${REQUIRED_STANDARDS.length} standards, ${totalErrors} errors, ${totalWarnings} warnings\n`
+    )
+  );
 
   if (totalErrors > 0) {
     process.exit(1);

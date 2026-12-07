@@ -26,7 +26,7 @@ function deepMerge(target, source) {
 
 async function loadAllTokens() {
   const tokens = {};
-  
+
   // Load primitive tokens
   const primitiveDir = path.join(TOKEN_DIR, 'primitive');
   const primitiveFiles = await fs.readdir(primitiveDir);
@@ -36,7 +36,7 @@ async function loadAllTokens() {
       deepMerge(tokens, content);
     }
   }
-  
+
   // Load semantic tokens
   const semanticDir = path.join(TOKEN_DIR, 'semantic');
   const semanticFiles = await fs.readdir(semanticDir);
@@ -46,7 +46,7 @@ async function loadAllTokens() {
       deepMerge(tokens, content);
     }
   }
-  
+
   // Load component tokens
   const componentDir = path.join(TOKEN_DIR, 'component');
   const componentFiles = await fs.readdir(componentDir);
@@ -56,13 +56,13 @@ async function loadAllTokens() {
       deepMerge(tokens, content);
     }
   }
-  
+
   return tokens;
 }
 
 function resolveValue(value, tokens, visited = new Set()) {
   if (typeof value !== 'string') return value;
-  
+
   // Handle references like {color.primitive.stone.50}
   const refMatch = value.match(/^\{([^}]+)\}$/);
   if (refMatch) {
@@ -72,7 +72,7 @@ function resolveValue(value, tokens, visited = new Set()) {
       return value;
     }
     visited.add(refPath);
-    
+
     const parts = refPath.split('.');
     let current = tokens;
     for (const part of parts) {
@@ -83,23 +83,23 @@ function resolveValue(value, tokens, visited = new Set()) {
         return value;
       }
     }
-    
+
     if (current && typeof current === 'object' && '$value' in current) {
       return resolveValue(current.$value, tokens, visited);
     }
     return resolveValue(current, tokens, visited);
   }
-  
+
   return value;
 }
 
 function resolveTokens(tokens) {
   const resolved = {};
-  
+
   function process(obj, prefix = '') {
     for (const [key, value] of Object.entries(obj)) {
       const newPrefix = prefix ? `${prefix}.${key}` : key;
-      
+
       if (value && typeof value === 'object' && '$value' in value) {
         resolved[newPrefix] = resolveValue(value.$value, tokens);
       } else if (value && typeof value === 'object') {
@@ -107,14 +107,14 @@ function resolveTokens(tokens) {
       }
     }
   }
-  
+
   process(tokens);
   return resolved;
 }
 
 function generateCSS(resolved) {
   let css = ':root {\n';
-  
+
   // Group by category
   const categories = {};
   for (const [key, value] of Object.entries(resolved)) {
@@ -123,9 +123,19 @@ function generateCSS(resolved) {
     if (!categories[category]) categories[category] = {};
     categories[category][key] = value;
   }
-  
-  const categoryOrder = ['color', 'spacing', 'typography', 'border', 'shadow', 'motion', 'breakpoint', 'maxWidth', 'zIndex'];
-  
+
+  const categoryOrder = [
+    'color',
+    'spacing',
+    'typography',
+    'border',
+    'shadow',
+    'motion',
+    'breakpoint',
+    'maxWidth',
+    'zIndex',
+  ];
+
   for (const category of categoryOrder) {
     if (categories[category]) {
       css += `  /* ${category} */\n`;
@@ -136,7 +146,7 @@ function generateCSS(resolved) {
       css += '\n';
     }
   }
-  
+
   // Add any remaining categories
   for (const [category, vars] of Object.entries(categories)) {
     if (!categoryOrder.includes(category)) {
@@ -148,9 +158,9 @@ function generateCSS(resolved) {
       css += '\n';
     }
   }
-  
+
   css += '}\n\n';
-  
+
   // Add dark mode
   css += '@media (prefers-color-scheme: dark) {\n';
   css += '  :root {\n';
@@ -158,28 +168,31 @@ function generateCSS(resolved) {
   css += '    /* Dark mode values would go here */\n';
   css += '  }\n';
   css += '}\n';
-  
+
   return css;
 }
 
 async function main() {
   console.log('Loading tokens...');
   const tokens = await loadAllTokens();
-  
+
   console.log('Resolving references...');
   const resolved = resolveTokens(tokens);
-  
+
   console.log(`Resolved ${Object.keys(resolved).length} token values`);
-  
+
   console.log('Generating CSS...');
   const css = generateCSS(resolved);
-  
+
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
   await fs.writeFile(path.join(OUTPUT_DIR, 'tokens.resolved.css'), css);
-  
+
   // Also generate a JSON for easy access
-  await fs.writeFile(path.join(OUTPUT_DIR, 'tokens.resolved.json'), JSON.stringify(resolved, null, 2));
-  
+  await fs.writeFile(
+    path.join(OUTPUT_DIR, 'tokens.resolved.json'),
+    JSON.stringify(resolved, null, 2)
+  );
+
   console.log(`Output written to ${OUTPUT_DIR}`);
   console.log('Done!');
 }

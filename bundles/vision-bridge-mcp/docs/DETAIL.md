@@ -61,9 +61,9 @@ Credentials file format (YAML):
 # ~/.config/vision-bridge/.credentials.yaml
 refs:
   # Dict format
-  NVIDIA_API_KEY: "your-nvidia-nim-key"
-  GOOGLE_API_KEY: "your-gemini-key"
-  NOUS_API_KEY: "your-nous-key"
+  NVIDIA_API_KEY: 'your-nvidia-nim-key'
+  GOOGLE_API_KEY: 'your-gemini-key'
+  NOUS_API_KEY: 'your-nous-key'
   # Or list format
   # refs:
   #   - name: NVIDIA_API_KEY
@@ -73,6 +73,7 @@ refs:
 ```
 
 Custom locations via environment variables:
+
 - `VISION_BRIDGE_BASE_DIR` — Base directory for cache/temp/credentials (default: `~/.cache/vision-bridge` or local `.vision_bridge_cache`)
 - `VISION_BRIDGE_CREDS_FILE` — Explicit credentials file path
 
@@ -84,7 +85,7 @@ Custom locations via environment variables:
 {
   "tool": "mcp__vision-bridge__analyze_image",
   "arguments": {
-    "image_data": "iVBORw0KGgoAAAANSUhEUgAA...",  // base64 from chat paste/upload
+    "image_data": "iVBORw0KGgoAAAANSUhEUgAA...", // base64 from chat paste/upload
     "provider": "auto",
     "mode": "general",
     "instruction": "Focus on navigation structure and CTA visibility"
@@ -194,12 +195,12 @@ python scripts/vision_bridge.py --purge-cache
 
 **Default (auto): NVIDIA Nemotron 3.5 Super VL 120B** — Best reasoning for UI analysis
 
-| Provider | Default Model | Free Tier | Best For |
-|----------|---------------|-----------|----------|
-| **NVIDIA NIM** (primary) | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Yes | **UI understanding, reasoning** |
-| Gemini | `gemini-3.5-flash` | Yes (generous) | Highest quality, complex layouts |
-| Nous Portal | `stepfun/step-3.7-flash:free` | Yes (rate-limited) | Fast, good quality |
-| Local OCR | Local (pytesseract/Windows OCR) | Always free | Offline, text-only |
+| Provider                 | Default Model                            | Free Tier          | Best For                         |
+| ------------------------ | ---------------------------------------- | ------------------ | -------------------------------- |
+| **NVIDIA NIM** (primary) | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Yes                | **UI understanding, reasoning**  |
+| Gemini                   | `gemini-3.5-flash`                       | Yes (generous)     | Highest quality, complex layouts |
+| Nous Portal              | `stepfun/step-3.7-flash:free`            | Yes (rate-limited) | Fast, good quality               |
+| Local OCR                | Local (pytesseract/Windows OCR)          | Always free        | Offline, text-only               |
 
 **Auto-fallback order**: NIM → Gemini → Nous → Local OCR
 

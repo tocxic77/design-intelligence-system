@@ -39,7 +39,7 @@ const skillSchema = {
     'inputs',
     'examples',
     'references',
-    'changelog'
+    'changelog',
   ],
   properties: {
     name: { type: 'string', pattern: '^[a-z][a-z0-9-]*$' },
@@ -58,8 +58,8 @@ const skillSchema = {
       properties: {
         cli: { type: 'string' },
         api: { type: 'string' },
-        workflow: { type: 'string' }
-      }
+        workflow: { type: 'string' },
+      },
     },
     configSchema: { type: 'object' },
     capabilities: { type: 'array', items: { type: 'string' }, minItems: 1 },
@@ -72,9 +72,9 @@ const skillSchema = {
         required: ['description', 'command'],
         properties: {
           description: { type: 'string' },
-          command: { type: 'string' }
-        }
-      }
+          command: { type: 'string' },
+        },
+      },
     },
     references: { type: 'array', items: { type: 'string' } },
     changelog: {
@@ -85,11 +85,11 @@ const skillSchema = {
         properties: {
           version: { type: 'string' },
           date: { type: 'string', format: 'date' },
-          changes: { type: 'array', items: { type: 'string' } }
-        }
-      }
-    }
-  }
+          changes: { type: 'array', items: { type: 'string' } },
+        },
+      },
+    },
+  },
 };
 
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -118,7 +118,7 @@ function validateSkillDir(skillName) {
 
   // Read and parse SKILL.md
   const content = fs.readFileSync(skillMdPath, 'utf-8');
-  
+
   // Extract frontmatter
   const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
   if (!frontmatterMatch) {
@@ -193,7 +193,8 @@ function validateSkillDir(skillName) {
 function main() {
   console.log(chalk.bold('\n🔍 Validating Skills...\n'));
 
-  const skillDirs = fs.readdirSync(SKILLS_DIR, { withFileTypes: true })
+  const skillDirs = fs
+    .readdirSync(SKILLS_DIR, { withFileTypes: true })
     .filter(d => d.isDirectory())
     .map(d => d.name);
 
@@ -207,7 +208,7 @@ function main() {
 
   for (const skillName of skillDirs.sort()) {
     const { errors, warnings } = validateSkillDir(skillName);
-    
+
     if (errors.length > 0) {
       console.log(chalk.red(`❌ ${skillName}`));
       for (const err of errors) {
@@ -224,7 +225,11 @@ function main() {
     totalWarnings += warnings.length;
   }
 
-  console.log(chalk.bold(`\n📊 Summary: ${skillDirs.length} skills, ${totalErrors} errors, ${totalWarnings} warnings\n`));
+  console.log(
+    chalk.bold(
+      `\n📊 Summary: ${skillDirs.length} skills, ${totalErrors} errors, ${totalWarnings} warnings\n`
+    )
+  );
 
   if (totalErrors > 0) {
     process.exit(1);

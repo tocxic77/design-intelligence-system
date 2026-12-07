@@ -8,13 +8,13 @@ This contract defines the **exact output format** and **integration requirements
 
 ## Version Compatibility
 
-| Component | Versions Supported | Notes |
-|-----------|-------------------|-------|
-| Laravel | 10.x, 11.x | LTS preferred |
-| PHP | 8.2+ | Required for typed Blade components |
-| Tailwind CSS | 3.4+, 4.0+ | Dual adapter output |
-| Vite | 5.x+ | For asset pipeline |
-| Node.js | 20+ | For build tools |
+| Component    | Versions Supported | Notes                               |
+| ------------ | ------------------ | ----------------------------------- |
+| Laravel      | 10.x, 11.x         | LTS preferred                       |
+| PHP          | 8.2+               | Required for typed Blade components |
+| Tailwind CSS | 3.4+, 4.0+         | Dual adapter output                 |
+| Vite         | 5.x+               | For asset pipeline                  |
+| Node.js      | 20+                | For build tools                     |
 
 ---
 
@@ -49,15 +49,16 @@ tokens/
 
 ### Reference Rules
 
-| Level | Can Reference | Example |
-|-------|---------------|---------|
-| Primitive | None (literal values only) | `"$value": "#3b82f6"` |
-| Semantic | Primitive only | `"$value": "{color.primitive.blue.500}"` |
-| Component | Semantic only | `"$value": "{color.semantic.accent.primary}"` |
+| Level     | Can Reference              | Example                                       |
+| --------- | -------------------------- | --------------------------------------------- |
+| Primitive | None (literal values only) | `"$value": "#3b82f6"`                         |
+| Semantic  | Primitive only             | `"$value": "{color.primitive.blue.500}"`      |
+| Component | Semantic only              | `"$value": "{color.semantic.accent.primary}"` |
 
 ### Project Overrides
 
 Projects define identity at **semantic level**:
+
 ```json
 // PROJECT_SYSTEMS/example-fintech/tokens.dtcg.json
 {
@@ -106,13 +107,13 @@ Projects define identity at **semantic level**:
   /* ============================================================
      COLOR — Semantic tokens (light mode defaults)
      ============================================================ */
-  
+
   /* Background */
   --color-background-primary: #f7f4ee;
   --color-background-secondary: #efe9df;
   --color-background-tertiary: #e6dfd3;
   --color-background-inverse: #12110f;
-  
+
   /* Text */
   --color-text-primary: #1f1b16;
   --color-text-secondary: #5e554a;
@@ -120,79 +121,79 @@ Projects define identity at **semantic level**:
   --color-text-inverse: #efe9de;
   --color-text-link: #f97316;
   --color-text-link-hover: #ea580c;
-  
+
   /* Accent */
   --color-accent-primary: #f97316;
   --color-accent-on-primary: #ffffff;
   --color-accent-secondary: #16a34a;
   --color-accent-on-secondary: #ffffff;
-  
+
   /* Border */
   --color-border-default: #d6ccc2;
   --color-border-focus: #f97316;
   --color-border-error: #dc2626;
   --color-border-success: #16a34a;
-  
+
   /* Status */
   --color-status-success: #16a34a;
   --color-status-warning: #f59e0b;
   --color-status-error: #dc2626;
   --color-status-info: #3b82f6;
-  
+
   /* ============================================================
      TYPOGRAPHY
      ============================================================ */
-  
+
   /* Font Families (4 characters + mono) */
-  --font-family-sans: "Instrument Sans", "DM Sans", "Figtree", system-ui, sans-serif;
-  --font-family-heading: "Geist", "Inter", "IBM Plex Sans", system-ui, sans-serif;
-  --font-family-display: "Instrument Serif", "Georgia", serif;
-  --font-family-mono: "JetBrains Mono", "Fira Code", monospace;
-  
+  --font-family-sans: 'Instrument Sans', 'DM Sans', 'Figtree', system-ui, sans-serif;
+  --font-family-heading: 'Geist', 'Inter', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-family-display: 'Instrument Serif', 'Georgia', serif;
+  --font-family-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
   /* Font Sizes — Fluid scale using clamp() */
-  --font-size-heading-xl: clamp(2.5rem, 5vw, 4rem);      /* 40-64px */
-  --font-size-heading-lg: clamp(2rem, 4vw, 3rem);        /* 32-48px */
-  --font-size-heading-md: clamp(1.5rem, 3vw, 2rem);      /* 24-32px */
+  --font-size-heading-xl: clamp(2.5rem, 5vw, 4rem); /* 40-64px */
+  --font-size-heading-lg: clamp(2rem, 4vw, 3rem); /* 32-48px */
+  --font-size-heading-md: clamp(1.5rem, 3vw, 2rem); /* 24-32px */
   --font-size-heading-sm: clamp(1.25rem, 2.5vw, 1.5rem); /* 20-24px */
-  --font-size-body-lg: clamp(1.125rem, 2vw, 1.25rem);    /* 18-20px */
-  --font-size-body-md: clamp(1rem, 1.5vw, 1.125rem);     /* 16-18px */
-  --font-size-body-sm: 0.875rem;                          /* 14px */
-  --font-size-body-xs: 0.75rem;                           /* 12px */
-  --font-size-code-md: 0.875rem;                          /* 14px */
-  
+  --font-size-body-lg: clamp(1.125rem, 2vw, 1.25rem); /* 18-20px */
+  --font-size-body-md: clamp(1rem, 1.5vw, 1.125rem); /* 16-18px */
+  --font-size-body-sm: 0.875rem; /* 14px */
+  --font-size-body-xs: 0.75rem; /* 12px */
+  --font-size-code-md: 0.875rem; /* 14px */
+
   /* Line Heights */
   --font-line-height-heading: 1.15;
   --font-line-height-body: 1.6;
   --font-line-height-code: 1.5;
-  
+
   /* Font Weights */
   --font-weight-light: 300;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  
+
   /* Letter Spacing */
   --font-letter-spacing-tight: -0.02em;
   --font-letter-spacing-normal: 0;
   --font-letter-spacing-wide: 0.02em;
-  
+
   /* ============================================================
      SPACING — Semantic aliases
      ============================================================ */
-  
+
   /* Component spacing */
   --spacing-component-xs: 4px;
   --spacing-component-sm: 8px;
   --spacing-component-md: 16px;
   --spacing-component-lg: 24px;
   --spacing-component-xl: 32px;
-  
+
   /* Layout spacing */
   --spacing-layout-gutter: 24px;
   --spacing-layout-section: 64px;
   --spacing-layout-page: 96px;
-  
+
   /* ============================================================
      BORDER RADIUS
      ============================================================ */
@@ -200,7 +201,7 @@ Projects define identity at **semantic level**:
   --border-radius-component-md: 8px;
   --border-radius-component-lg: 12px;
   --border-radius-component-full: 9999px;
-  
+
   /* ============================================================
      SHADOWS
      ============================================================ */
@@ -209,7 +210,7 @@ Projects define identity at **semantic level**:
   --shadow-elevation-3: 0 8px 24px rgba(18, 17, 15, 0.1);
   --shadow-elevation-4: 0 16px 48px rgba(18, 17, 15, 0.12);
   --shadow-focus-ring: 0 0 0 3px rgba(249, 115, 22, 0.4);
-  
+
   /* ============================================================
      MOTION
      ============================================================ */
@@ -220,7 +221,7 @@ Projects define identity at **semantic level**:
   --motion-easing-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
   --motion-easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
-  
+
   /* ============================================================
      BREAKPOINTS
      ============================================================ */
@@ -228,7 +229,7 @@ Projects define identity at **semantic level**:
   --breakpoint-tablet: 768px;
   --breakpoint-desktop: 1024px;
   --breakpoint-wide: 1440px;
-  
+
   /* ============================================================
      Z-INDEX LAYERS
      ============================================================ */
@@ -252,7 +253,7 @@ Projects define identity at **semantic level**:
     --color-background-secondary: #1c1a18;
     --color-background-tertiary: #262421;
     --color-background-inverse: #f7f4ee;
-    
+
     /* Text */
     --color-text-primary: #efe9de;
     --color-text-secondary: #aaa398;
@@ -260,19 +261,19 @@ Projects define identity at **semantic level**:
     --color-text-inverse: #1f1b16;
     --color-text-link: #fb923c;
     --color-text-link-hover: #fed7aa;
-    
+
     /* Border */
     --color-border-default: #44403c;
     --color-border-focus: #fb923c;
     --color-border-error: #f87171;
     --color-border-success: #4ade80;
-    
+
     /* Status */
     --color-status-success: #4ade80;
     --color-status-warning: #fbbf24;
     --color-status-error: #f87171;
     --color-status-info: #60a5fa;
-    
+
     /* Shadows */
     --shadow-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-elevation-2: 0 4px 8px rgba(0, 0, 0, 0.4);
@@ -313,10 +314,10 @@ Projects define identity at **semantic level**:
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
+
     {{-- Design tokens CSS --}}
     <link rel="stylesheet" href="{{ asset('css/design-tokens.css') }}">
-    
+
     {{-- Vite assets (Tailwind, JS) --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -356,146 +357,170 @@ export default defineConfig({
 ```javascript
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    darkMode: 'media',
-    content: [
-        './resources/views/**/*.blade.php',
-        './resources/js/**/*.{js,vue,ts,tsx}',
-    ],
-    theme: {
-        extend: {
-            colors: {
-                background: {
-                    primary: 'var(--color-background-primary)',
-                    secondary: 'var(--color-background-secondary)',
-                    tertiary: 'var(--color-background-tertiary)',
-                    inverse: 'var(--color-background-inverse)',
-                },
-                text: {
-                    primary: 'var(--color-text-primary)',
-                    secondary: 'var(--color-text-secondary)',
-                    muted: 'var(--color-text-muted)',
-                    inverse: 'var(--color-text-inverse)',
-                    link: 'var(--color-text-link)',
-                },
-                accent: {
-                    primary: 'var(--color-accent-primary)',
-                    onPrimary: 'var(--color-accent-on-primary)',
-                    secondary: 'var(--color-accent-secondary)',
-                },
-                border: {
-                    DEFAULT: 'var(--color-border-default)',
-                    focus: 'var(--color-border-focus)',
-                    error: 'var(--color-border-error)',
-                    success: 'var(--color-border-success)',
-                },
-                status: {
-                    success: 'var(--color-status-success)',
-                    warning: 'var(--color-status-warning)',
-                    error: 'var(--color-status-error)',
-                    info: 'var(--color-status-info)',
-                },
-            },
-            fontFamily: {
-                sans: ['var(--font-family-sans)'],
-                heading: ['var(--font-family-heading)'],
-                display: ['var(--font-family-display)'],
-                mono: ['var(--font-family-mono)'],
-            },
-            fontSize: {
-                'heading-xl': ['var(--font-size-heading-xl)', {
-                    lineHeight: 'var(--font-line-height-heading)',
-                    fontWeight: 'var(--font-weight-bold)',
-                    letterSpacing: 'var(--font-letter-spacing-tight)',
-                }],
-                'heading-lg': ['var(--font-size-heading-lg)', {
-                    lineHeight: 'var(--font-line-height-heading)',
-                    fontWeight: 'var(--font-weight-bold)',
-                    letterSpacing: 'var(--font-letter-spacing-tight)',
-                }],
-                'heading-md': ['var(--font-size-heading-md)', {
-                    lineHeight: 'var(--font-line-height-heading)',
-                    fontWeight: 'var(--font-weight-semibold)',
-                    letterSpacing: 'var(--font-letter-spacing-tight)',
-                }],
-                'heading-sm': ['var(--font-size-heading-sm)', {
-                    lineHeight: 'var(--font-line-height-heading)',
-                    fontWeight: 'var(--font-weight-medium)',
-                    letterSpacing: 'var(--font-letter-spacing-normal)',
-                }],
-                'body-lg': ['var(--font-size-body-lg)', {
-                    lineHeight: 'var(--font-line-height-body)',
-                    fontWeight: 'var(--font-weight-normal)',
-                }],
-                'body-md': ['var(--font-size-body-md)', {
-                    lineHeight: 'var(--font-line-height-body)',
-                    fontWeight: 'var(--font-weight-normal)',
-                }],
-                'body-sm': ['var(--font-size-body-sm)', {
-                    lineHeight: 'var(--font-line-height-body)',
-                    fontWeight: 'var(--font-weight-normal)',
-                }],
-                'body-xs': ['var(--font-size-body-xs)', {
-                    lineHeight: 'var(--font-line-height-body)',
-                    fontWeight: 'var(--font-weight-medium)',
-                }],
-                'code-md': ['var(--font-size-code-md)', {
-                    lineHeight: 'var(--font-line-height-code)',
-                    fontFamily: 'var(--font-family-mono)',
-                }],
-            },
-            spacing: {
-                'comp-xs': 'var(--spacing-component-xs)',
-                'comp-sm': 'var(--spacing-component-sm)',
-                'comp-md': 'var(--spacing-component-md)',
-                'comp-lg': 'var(--spacing-component-lg)',
-                'comp-xl': 'var(--spacing-component-xl)',
-                'layout-gutter': 'var(--spacing-layout-gutter)',
-                'layout-section': 'var(--spacing-layout-section)',
-                'layout-page': 'var(--spacing-layout-page)',
-            },
-            borderRadius: {
-                'comp-sm': 'var(--border-radius-component-sm)',
-                'comp-md': 'var(--border-radius-component-md)',
-                'comp-lg': 'var(--border-radius-component-lg)',
-                'comp-full': 'var(--border-radius-component-full)',
-            },
-            boxShadow: {
-                'elev-1': 'var(--shadow-elevation-1)',
-                'elev-2': 'var(--shadow-elevation-2)',
-                'elev-3': 'var(--shadow-elevation-3)',
-                'elev-4': 'var(--shadow-elevation-4)',
-                'focus': 'var(--shadow-focus-ring)',
-            },
-            transitionDuration: {
-                'instant': 'var(--motion-duration-instant)',
-                'fast': 'var(--motion-duration-fast)',
-                'normal': 'var(--motion-duration-normal)',
-                'slow': 'var(--motion-duration-slow)',
-            },
-            transitionTimingFunction: {
-                'standard': 'var(--motion-easing-standard)',
-                'decelerate': 'var(--motion-easing-decelerate)',
-                'accelerate': 'var(--motion-easing-accelerate)',
-            },
-            screens: {
-                'mobile': 'var(--breakpoint-mobile)',
-                'tablet': 'var(--breakpoint-tablet)',
-                'desktop': 'var(--breakpoint-desktop)',
-                'wide': 'var(--breakpoint-wide)',
-            },
-            zIndex: {
-                'base': 'var(--z-index-base)',
-                'dropdown': 'var(--z-index-dropdown)',
-                'sticky': 'var(--z-index-sticky)',
-                'modal-backdrop': 'var(--z-index-modal-backdrop)',
-                'modal': 'var(--z-index-modal)',
-                'popover': 'var(--z-index-popover)',
-                'tooltip': 'var(--z-index-tooltip)',
-                'toast': 'var(--z-index-toast)',
-            },
+  darkMode: 'media',
+  content: ['./resources/views/**/*.blade.php', './resources/js/**/*.{js,vue,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        background: {
+          primary: 'var(--color-background-primary)',
+          secondary: 'var(--color-background-secondary)',
+          tertiary: 'var(--color-background-tertiary)',
+          inverse: 'var(--color-background-inverse)',
         },
+        text: {
+          primary: 'var(--color-text-primary)',
+          secondary: 'var(--color-text-secondary)',
+          muted: 'var(--color-text-muted)',
+          inverse: 'var(--color-text-inverse)',
+          link: 'var(--color-text-link)',
+        },
+        accent: {
+          primary: 'var(--color-accent-primary)',
+          onPrimary: 'var(--color-accent-on-primary)',
+          secondary: 'var(--color-accent-secondary)',
+        },
+        border: {
+          DEFAULT: 'var(--color-border-default)',
+          focus: 'var(--color-border-focus)',
+          error: 'var(--color-border-error)',
+          success: 'var(--color-border-success)',
+        },
+        status: {
+          success: 'var(--color-status-success)',
+          warning: 'var(--color-status-warning)',
+          error: 'var(--color-status-error)',
+          info: 'var(--color-status-info)',
+        },
+      },
+      fontFamily: {
+        sans: ['var(--font-family-sans)'],
+        heading: ['var(--font-family-heading)'],
+        display: ['var(--font-family-display)'],
+        mono: ['var(--font-family-mono)'],
+      },
+      fontSize: {
+        'heading-xl': [
+          'var(--font-size-heading-xl)',
+          {
+            lineHeight: 'var(--font-line-height-heading)',
+            fontWeight: 'var(--font-weight-bold)',
+            letterSpacing: 'var(--font-letter-spacing-tight)',
+          },
+        ],
+        'heading-lg': [
+          'var(--font-size-heading-lg)',
+          {
+            lineHeight: 'var(--font-line-height-heading)',
+            fontWeight: 'var(--font-weight-bold)',
+            letterSpacing: 'var(--font-letter-spacing-tight)',
+          },
+        ],
+        'heading-md': [
+          'var(--font-size-heading-md)',
+          {
+            lineHeight: 'var(--font-line-height-heading)',
+            fontWeight: 'var(--font-weight-semibold)',
+            letterSpacing: 'var(--font-letter-spacing-tight)',
+          },
+        ],
+        'heading-sm': [
+          'var(--font-size-heading-sm)',
+          {
+            lineHeight: 'var(--font-line-height-heading)',
+            fontWeight: 'var(--font-weight-medium)',
+            letterSpacing: 'var(--font-letter-spacing-normal)',
+          },
+        ],
+        'body-lg': [
+          'var(--font-size-body-lg)',
+          {
+            lineHeight: 'var(--font-line-height-body)',
+            fontWeight: 'var(--font-weight-normal)',
+          },
+        ],
+        'body-md': [
+          'var(--font-size-body-md)',
+          {
+            lineHeight: 'var(--font-line-height-body)',
+            fontWeight: 'var(--font-weight-normal)',
+          },
+        ],
+        'body-sm': [
+          'var(--font-size-body-sm)',
+          {
+            lineHeight: 'var(--font-line-height-body)',
+            fontWeight: 'var(--font-weight-normal)',
+          },
+        ],
+        'body-xs': [
+          'var(--font-size-body-xs)',
+          {
+            lineHeight: 'var(--font-line-height-body)',
+            fontWeight: 'var(--font-weight-medium)',
+          },
+        ],
+        'code-md': [
+          'var(--font-size-code-md)',
+          {
+            lineHeight: 'var(--font-line-height-code)',
+            fontFamily: 'var(--font-family-mono)',
+          },
+        ],
+      },
+      spacing: {
+        'comp-xs': 'var(--spacing-component-xs)',
+        'comp-sm': 'var(--spacing-component-sm)',
+        'comp-md': 'var(--spacing-component-md)',
+        'comp-lg': 'var(--spacing-component-lg)',
+        'comp-xl': 'var(--spacing-component-xl)',
+        'layout-gutter': 'var(--spacing-layout-gutter)',
+        'layout-section': 'var(--spacing-layout-section)',
+        'layout-page': 'var(--spacing-layout-page)',
+      },
+      borderRadius: {
+        'comp-sm': 'var(--border-radius-component-sm)',
+        'comp-md': 'var(--border-radius-component-md)',
+        'comp-lg': 'var(--border-radius-component-lg)',
+        'comp-full': 'var(--border-radius-component-full)',
+      },
+      boxShadow: {
+        'elev-1': 'var(--shadow-elevation-1)',
+        'elev-2': 'var(--shadow-elevation-2)',
+        'elev-3': 'var(--shadow-elevation-3)',
+        'elev-4': 'var(--shadow-elevation-4)',
+        focus: 'var(--shadow-focus-ring)',
+      },
+      transitionDuration: {
+        instant: 'var(--motion-duration-instant)',
+        fast: 'var(--motion-duration-fast)',
+        normal: 'var(--motion-duration-normal)',
+        slow: 'var(--motion-duration-slow)',
+      },
+      transitionTimingFunction: {
+        standard: 'var(--motion-easing-standard)',
+        decelerate: 'var(--motion-easing-decelerate)',
+        accelerate: 'var(--motion-easing-accelerate)',
+      },
+      screens: {
+        mobile: 'var(--breakpoint-mobile)',
+        tablet: 'var(--breakpoint-tablet)',
+        desktop: 'var(--breakpoint-desktop)',
+        wide: 'var(--breakpoint-wide)',
+      },
+      zIndex: {
+        base: 'var(--z-index-base)',
+        dropdown: 'var(--z-index-dropdown)',
+        sticky: 'var(--z-index-sticky)',
+        'modal-backdrop': 'var(--z-index-modal-backdrop)',
+        modal: 'var(--z-index-modal)',
+        popover: 'var(--z-index-popover)',
+        tooltip: 'var(--z-index-tooltip)',
+        toast: 'var(--z-index-toast)',
+      },
     },
-    plugins: [],
+  },
+  plugins: [],
 };
 ```
 
@@ -506,17 +531,14 @@ module.exports = {
 const preset = require('./dist/example-fintech/tailwind/v3/tailwind.preset.js');
 
 module.exports = {
-    ...preset,
-    content: [
-        './resources/views/**/*.blade.php',
-        './resources/js/**/*.js',
-    ],
-    // Project-specific overrides if needed
-    theme: {
-        extend: {
-            // ... preset.extend
-        },
+  ...preset,
+  content: ['./resources/views/**/*.blade.php', './resources/js/**/*.js'],
+  // Project-specific overrides if needed
+  theme: {
+    extend: {
+      // ... preset.extend
     },
+  },
 };
 ```
 
@@ -534,33 +556,33 @@ module.exports = {
   --color-background-secondary: var(--color-background-secondary);
   --color-background-tertiary: var(--color-background-tertiary);
   --color-background-inverse: var(--color-background-inverse);
-  
+
   --color-text-primary: var(--color-text-primary);
   --color-text-secondary: var(--color-text-secondary);
   --color-text-muted: var(--color-text-muted);
   --color-text-inverse: var(--color-text-inverse);
   --color-text-link: var(--color-text-link);
-  
+
   --color-accent-primary: var(--color-accent-primary);
   --color-accent-on-primary: var(--color-accent-on-primary);
   --color-accent-secondary: var(--color-accent-secondary);
-  
+
   --color-border-default: var(--color-border-default);
   --color-border-focus: var(--color-border-focus);
   --color-border-error: var(--color-border-error);
   --color-border-success: var(--color-border-success);
-  
+
   --color-status-success: var(--color-status-success);
   --color-status-warning: var(--color-status-warning);
   --color-status-error: var(--color-status-error);
   --color-status-info: var(--color-status-info);
-  
+
   /* Typography */
   --font-family-sans: var(--font-family-sans);
   --font-family-heading: var(--font-family-heading);
   --font-family-display: var(--font-family-display);
   --font-family-mono: var(--font-family-mono);
-  
+
   --font-size-heading-xl: var(--font-size-heading-xl);
   --font-size-heading-lg: var(--font-size-heading-lg);
   --font-size-heading-md: var(--font-size-heading-md);
@@ -570,21 +592,21 @@ module.exports = {
   --font-size-body-sm: var(--font-size-body-sm);
   --font-size-body-xs: var(--font-size-body-xs);
   --font-size-code-md: var(--font-size-code-md);
-  
+
   --font-line-height-heading: var(--font-line-height-heading);
   --font-line-height-body: var(--font-line-height-body);
   --font-line-height-code: var(--font-line-height-code);
-  
+
   --font-weight-light: var(--font-weight-light);
   --font-weight-normal: var(--font-weight-normal);
   --font-weight-medium: var(--font-weight-medium);
   --font-weight-semibold: var(--font-weight-semibold);
   --font-weight-bold: var(--font-weight-bold);
-  
+
   --font-letter-spacing-tight: var(--font-letter-spacing-tight);
   --font-letter-spacing-normal: var(--font-letter-spacing-normal);
   --font-letter-spacing-wide: var(--font-letter-spacing-wide);
-  
+
   /* Spacing */
   --spacing-comp-xs: var(--spacing-component-xs);
   --spacing-comp-sm: var(--spacing-component-sm);
@@ -594,20 +616,20 @@ module.exports = {
   --spacing-layout-gutter: var(--spacing-layout-gutter);
   --spacing-layout-section: var(--spacing-layout-section);
   --spacing-layout-page: var(--spacing-layout-page);
-  
+
   /* Border Radius */
   --radius-comp-sm: var(--border-radius-component-sm);
   --radius-comp-md: var(--border-radius-component-md);
   --radius-comp-lg: var(--border-radius-component-lg);
   --radius-comp-full: var(--border-radius-component-full);
-  
+
   /* Shadows */
   --shadow-elev-1: var(--shadow-elevation-1);
   --shadow-elev-2: var(--shadow-elevation-2);
   --shadow-elev-3: var(--shadow-elevation-3);
   --shadow-elev-4: var(--shadow-elevation-4);
   --shadow-focus: var(--shadow-focus-ring);
-  
+
   /* Motion */
   --duration-instant: var(--motion-duration-instant);
   --duration-fast: var(--motion-duration-fast);
@@ -616,13 +638,13 @@ module.exports = {
   --easing-standard: var(--motion-easing-standard);
   --easing-decelerate: var(--motion-easing-decelerate);
   --easing-accelerate: var(--motion-easing-accelerate);
-  
+
   /* Breakpoints */
   --breakpoint-mobile: var(--breakpoint-mobile);
   --breakpoint-tablet: var(--breakpoint-tablet);
   --breakpoint-desktop: var(--breakpoint-desktop);
   --breakpoint-wide: var(--breakpoint-wide);
-  
+
   /* Z-Index */
   --z-index-base: var(--z-index-base);
   --z-index-dropdown: var(--z-index-dropdown);
@@ -641,19 +663,19 @@ module.exports = {
     --color-background-secondary: var(--color-background-secondary-dark);
     --color-background-tertiary: var(--color-background-tertiary-dark);
     --color-background-inverse: var(--color-background-inverse-dark);
-    
+
     --color-text-primary: var(--color-text-primary-dark);
     --color-text-secondary: var(--color-text-secondary-dark);
     --color-text-muted: var(--color-text-muted-dark);
     --color-text-inverse: var(--color-text-inverse-dark);
     --color-text-link: var(--color-text-link-dark);
-    
+
     --color-accent-primary: var(--color-accent-primary-dark);
     --color-accent-on-primary: var(--color-accent-on-primary-dark);
-    
+
     --color-border-default: var(--color-border-default-dark);
     --color-border-focus: var(--color-border-focus-dark);
-    
+
     --shadow-elev-1: var(--shadow-elevation-1-dark);
     --shadow-elev-2: var(--shadow-elevation-2-dark);
     --shadow-elev-3: var(--shadow-elevation-3-dark);
@@ -677,8 +699,8 @@ module.exports = {
 
 ```css
 /* dist/example-fintech/tailwind/v4/globals.css */
-@import "tailwindcss";
-@import "./theme.css";
+@import 'tailwindcss';
+@import './theme.css';
 
 @layer base {
   html {
@@ -688,7 +710,7 @@ module.exports = {
     color: var(--color-text-primary);
     background-color: var(--color-background-primary);
   }
-  
+
   *:focus-visible {
     outline: 2px solid var(--color-border-focus);
     outline-offset: 2px;
@@ -697,19 +719,45 @@ module.exports = {
 
 @layer utilities {
   /* Semantic utility aliases */
-  .bg-bg-primary { background-color: var(--color-background-primary); }
-  .bg-bg-secondary { background-color: var(--color-background-secondary); }
-  .bg-bg-tertiary { background-color: var(--color-background-tertiary); }
-  .bg-accent-primary { background-color: var(--color-accent-primary); }
-  .text-text-primary { color: var(--color-text-primary); }
-  .text-text-muted { color: var(--color-text-muted); }
-  .text-accent-primary { color: var(--color-accent-primary); }
-  .border-border-default { border-color: var(--color-border-default); }
-  .rounded-comp { border-radius: var(--radius-comp-md); }
-  .shadow-elev-1 { box-shadow: var(--shadow-elev-1); }
-  .shadow-elev-2 { box-shadow: var(--shadow-elev-2); }
-  .shadow-elev-3 { box-shadow: var(--shadow-elev-3); }
-  .shadow-focus { box-shadow: var(--shadow-focus); }
+  .bg-bg-primary {
+    background-color: var(--color-background-primary);
+  }
+  .bg-bg-secondary {
+    background-color: var(--color-background-secondary);
+  }
+  .bg-bg-tertiary {
+    background-color: var(--color-background-tertiary);
+  }
+  .bg-accent-primary {
+    background-color: var(--color-accent-primary);
+  }
+  .text-text-primary {
+    color: var(--color-text-primary);
+  }
+  .text-text-muted {
+    color: var(--color-text-muted);
+  }
+  .text-accent-primary {
+    color: var(--color-accent-primary);
+  }
+  .border-border-default {
+    border-color: var(--color-border-default);
+  }
+  .rounded-comp {
+    border-radius: var(--radius-comp-md);
+  }
+  .shadow-elev-1 {
+    box-shadow: var(--shadow-elev-1);
+  }
+  .shadow-elev-2 {
+    box-shadow: var(--shadow-elev-2);
+  }
+  .shadow-elev-3 {
+    box-shadow: var(--shadow-elev-3);
+  }
+  .shadow-focus {
+    box-shadow: var(--shadow-focus);
+  }
 }
 ```
 
@@ -717,7 +765,7 @@ module.exports = {
 
 ```css
 /* resources/css/app.css */
-@import "../../dist/example-fintech/tailwind/v4/globals.css";
+@import '../../dist/example-fintech/tailwind/v4/globals.css';
 
 /* Custom components using semantic utilities */
 @layer components {
@@ -726,7 +774,7 @@ module.exports = {
            font-medium transition-colors duration-fast ease-standard
            hover:bg-accent-primary/90 focus-visible:shadow-focus;
   }
-  
+
   .card {
     @apply bg-bg-primary border border-border-default rounded-comp-lg 
            shadow-elev-1 p-comp-md;
@@ -809,7 +857,7 @@ $disabledClass = $disabled ? 'opacity-50 cursor-not-allowed pointer-events-none'
 $loadingClass = $loading ? 'relative' : '';
 ?>
 
-<button 
+<button
     type="{{ $type }}"
     class="inline-flex items-center justify-center font-medium rounded-comp transition-all duration-fast ease-standard focus-visible:shadow-focus {{ $variantClass }} {{ $sizeClass }} {{ $disabledClass }} {{ $loadingClass }} {{ $class }}"
     {{ $disabled ? 'disabled' : '' }}
@@ -846,7 +894,7 @@ $loadingClass = $loading ? 'relative' : '';
             @endif
         </label>
     @endif
-    
+
     <input
         type="{{ $type }}"
         name="{{ $name }}"
@@ -862,7 +910,7 @@ $loadingClass = $loading ? 'relative' : '';
         {{ $required ? 'required' : '' }}
         {{ $attributes->except(['class', 'id', 'name', 'type', 'placeholder', 'value', 'disabled', 'required']) }}
     />
-    
+
     @if($error)
         <p class="mt-comp-xs text-body-sm text-status-error" role="alert">{{ $error }}</p>
     @endif
@@ -877,13 +925,13 @@ $loadingClass = $loading ? 'relative' : '';
     <x-layout.container class="py-layout-page">
         <x-layout.stack gap="comp-lg" class="max-w-md mx-auto">
             <x-ui.heading size="lg" class="text-center">Welcome back</x-ui.heading>
-            
+
             <form method="POST" action="{{ route('login') }}" class="space-y-comp-md">
                 @csrf
-                
-                <x-ui.input 
-                    type="email" 
-                    name="email" 
+
+                <x-ui.input
+                    type="email"
+                    name="email"
                     id="email"
                     label="Email address"
                     placeholder="you@example.com"
@@ -891,10 +939,10 @@ $loadingClass = $loading ? 'relative' : '';
                     :error="$errors->first('email')"
                     autocomplete="email"
                 />
-                
-                <x-ui.input 
-                    type="password" 
-                    name="password" 
+
+                <x-ui.input
+                    type="password"
+                    name="password"
                     id="password"
                     label="Password"
                     placeholder="••••••••"
@@ -902,7 +950,7 @@ $loadingClass = $loading ? 'relative' : '';
                     :error="$errors->first('password')"
                     autocomplete="current-password"
                 />
-                
+
                 <x-ui.button variant="primary" class="w-full">
                     Sign in
                 </x-ui.button>
@@ -916,11 +964,11 @@ $loadingClass = $loading ? 'relative' : '';
 
 ## 6. Separation: Tokens / Components / Layouts
 
-| Layer | Responsibility | Examples | Token Usage |
-|-------|----------------|----------|-------------|
-| **Tokens** | Atomic values, no composition | `--color-accent-primary`, `--spacing-component-md` | Source of truth |
-| **Components** | Reusable UI units, single responsibility | `<x-ui.button>`, `<x-ui.input>`, `<x-ui.badge>` | Consume tokens via CSS vars / Tailwind |
-| **Layouts** | Page composition, responsive structure | `<x-layout.container>`, `<x-layout.grid>`, `<x-layout.section>` | Compose components; use layout tokens |
+| Layer          | Responsibility                           | Examples                                                        | Token Usage                            |
+| -------------- | ---------------------------------------- | --------------------------------------------------------------- | -------------------------------------- |
+| **Tokens**     | Atomic values, no composition            | `--color-accent-primary`, `--spacing-component-md`              | Source of truth                        |
+| **Components** | Reusable UI units, single responsibility | `<x-ui.button>`, `<x-ui.input>`, `<x-ui.badge>`                 | Consume tokens via CSS vars / Tailwind |
+| **Layouts**    | Page composition, responsive structure   | `<x-layout.container>`, `<x-layout.grid>`, `<x-layout.section>` | Compose components; use layout tokens  |
 
 ### Layout Components
 
@@ -987,33 +1035,33 @@ public/
 ```css
 /* resources/css/fonts.css — Generated from tokens */
 @font-face {
-    font-family: 'Geist';
-    src: url('/fonts/Geist-Variable.woff2') format('woff2-variations');
-    font-weight: 100 900;
-    font-stretch: 75% 125%;
-    font-display: swap;
-    font-named-instance: 'Regular';
+  font-family: 'Geist';
+  src: url('/fonts/Geist-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  font-named-instance: 'Regular';
 }
 
 @font-face {
-    font-family: 'Instrument Sans';
-    src: url('/fonts/InstrumentSans-Variable.woff2') format('woff2-variations');
-    font-weight: 100 900;
-    font-display: swap;
+  font-family: 'Instrument Sans';
+  src: url('/fonts/InstrumentSans-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Instrument Serif';
-    src: url('/fonts/InstrumentSerif-Regular.woff2') format('woff2');
-    font-weight: 400;
-    font-display: swap;
+  font-family: 'Instrument Serif';
+  src: url('/fonts/InstrumentSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'JetBrains Mono';
-    src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2-variations');
-    font-weight: 100 800;
-    font-display: swap;
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2-variations');
+  font-weight: 100 800;
+  font-display: swap;
 }
 ```
 
@@ -1060,7 +1108,7 @@ $sizeClass = $sizes[$size] ?? $sizes['md'];
 $ariaAttr = $ariaLabel ? 'aria-label="' . e($ariaLabel) . '"' : 'aria-hidden="true"';
 ?>
 
-<svg 
+<svg
     class="inline-block {{ $sizeClass }} text-current {{ $class }}"
     {{ $ariaAttr }}
     role="img"
@@ -1122,18 +1170,18 @@ import laravel from 'laravel-vite-plugin';
 import sharp from 'sharp';
 
 export default defineConfig({
-    plugins: [
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
-        }),
-        {
-            name: 'optimize-images',
-            async generateBundle(options, bundle) {
-                // Sharp optimization during build
-                // Generates: webp, avif, responsive widths, LQIP
-            },
-        },
-    ],
+  plugins: [
+    laravel({
+      input: ['resources/css/app.css', 'resources/js/app.js'],
+    }),
+    {
+      name: 'optimize-images',
+      async generateBundle(options, bundle) {
+        // Sharp optimization during build
+        // Generates: webp, avif, responsive widths, LQIP
+      },
+    },
+  ],
 });
 ```
 
@@ -1146,16 +1194,24 @@ export default defineConfig({
 ```css
 /* Automatic from --breakpoint-* tokens */
 /* Mobile First */
-@media (min-width: 375px) { }   /* mobile */
-@media (min-width: 768px) { }   /* tablet */
-@media (min-width: 1024px) { }  /* desktop */
-@media (min-width: 1440px) { }  /* wide */
+@media (min-width: 375px) {
+} /* mobile */
+@media (min-width: 768px) {
+} /* tablet */
+@media (min-width: 1024px) {
+} /* desktop */
+@media (min-width: 1440px) {
+} /* wide */
 
 /* Container Queries for Components */
-@container (min-width: 320px) { }  /* xs container */
-@container (min-width: 480px) { }  /* sm container */
-@container (min-width: 768px) { }  /* md container */
-@container (min-width: 1024px) { } /* lg container */
+@container (min-width: 320px) {
+} /* xs container */
+@container (min-width: 480px) {
+} /* sm container */
+@container (min-width: 768px) {
+} /* md container */
+@container (min-width: 1024px) {
+} /* lg container */
 ```
 
 ### Blade Responsive Utilities
@@ -1221,12 +1277,14 @@ export default defineConfig({
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 ```
 
@@ -1234,11 +1292,11 @@ export default defineConfig({
 
 ```css
 @media (prefers-contrast: high) {
-    :root {
-        --color-border-default: currentColor;
-        --color-border-focus: currentColor;
-        --shadow-focus-ring: 0 0 0 3px currentColor;
-    }
+  :root {
+    --color-border-default: currentColor;
+    --color-border-focus: currentColor;
+    --shadow-focus-ring: 0 0 0 3px currentColor;
+  }
 }
 ```
 
@@ -1251,11 +1309,11 @@ export default defineConfig({
 ```json
 // package.json (Laravel project)
 {
-    "scripts": {
-        "design-tokens:copy": "cp -r ../design-intelligence-system/TOOLKIT/design-tokens/dist/example-fintech/css/variables.css public/css/design-tokens.css && cp -r ../design-intelligence-system/TOOLKIT/design-tokens/dist/example-fintech/tailwind/v3/tailwind.preset.js .",
-        "design-tokens:build": "cd ../design-intelligence-system && pnpm --filter design-tokens run build:tokens example-fintech",
-        "build": "npm run design-tokens:build && npm run design-tokens:copy && vite build"
-    }
+  "scripts": {
+    "design-tokens:copy": "cp -r ../design-intelligence-system/TOOLKIT/design-tokens/dist/example-fintech/css/variables.css public/css/design-tokens.css && cp -r ../design-intelligence-system/TOOLKIT/design-tokens/dist/example-fintech/tailwind/v3/tailwind.preset.js .",
+    "design-tokens:build": "cd ../design-intelligence-system && pnpm --filter design-tokens run build:tokens example-fintech",
+    "build": "npm run design-tokens:build && npm run design-tokens:copy && vite build"
+  }
 }
 ```
 
@@ -1294,16 +1352,16 @@ jobs:
 
 ### Pre-Deployment Verification
 
-| Check | Command | Expected |
-|-------|---------|----------|
-| Token build succeeds | `pnpm --filter design-tokens run build:tokens --all` | Exit 0 |
-| CSS variables valid | `npx stylelint public/css/design-tokens.css` | No errors |
-| Tailwind 3 config valid | `npx tailwindcss --config=dist/.../tailwind.config.js --postcss` | No errors |
-| Tailwind 4 theme valid | `npx @tailwindcss/postcss --config=dist/.../theme.css` | No errors |
-| Blade components render | `php artisan view:cache` | No errors |
-| No hardcoded values | `grep -r "#[0-9a-fA-F]\{6\}" resources/views/components/` | Only in comments |
-| Accessibility baseline | `pnpm --filter visual-qa run test --project=example-fintech` | 0 critical/serious |
-| Visual regression | `pnpm --filter visual-qa run regress --baseline=main` | All pass |
+| Check                   | Command                                                          | Expected           |
+| ----------------------- | ---------------------------------------------------------------- | ------------------ |
+| Token build succeeds    | `pnpm --filter design-tokens run build:tokens --all`             | Exit 0             |
+| CSS variables valid     | `npx stylelint public/css/design-tokens.css`                     | No errors          |
+| Tailwind 3 config valid | `npx tailwindcss --config=dist/.../tailwind.config.js --postcss` | No errors          |
+| Tailwind 4 theme valid  | `npx @tailwindcss/postcss --config=dist/.../theme.css`           | No errors          |
+| Blade components render | `php artisan view:cache`                                         | No errors          |
+| No hardcoded values     | `grep -r "#[0-9a-fA-F]\{6\}" resources/views/components/`        | Only in comments   |
+| Accessibility baseline  | `pnpm --filter visual-qa run test --project=example-fintech`     | 0 critical/serious |
+| Visual regression       | `pnpm --filter visual-qa run regress --baseline=main`            | All pass           |
 
 ---
 
@@ -1322,11 +1380,11 @@ design-tokens/
 
 ### Semantic Versioning Rules
 
-| Change Type | Version Bump | Example |
-|-------------|--------------|---------|
-| Patch | Bug fix, documentation | 1.2.0 → 1.2.1 |
-| Minor | New tokens, new component variants (backward compatible) | 1.2.0 → 1.3.0 |
-| Major | Breaking changes (token rename, removal, structure change) | 1.2.0 → 2.0.0 |
+| Change Type | Version Bump                                               | Example       |
+| ----------- | ---------------------------------------------------------- | ------------- |
+| Patch       | Bug fix, documentation                                     | 1.2.0 → 1.2.1 |
+| Minor       | New tokens, new component variants (backward compatible)   | 1.2.0 → 1.3.0 |
+| Major       | Breaking changes (token rename, removal, structure change) | 1.2.0 → 2.0.0 |
 
 ### Update Procedure
 
@@ -1342,14 +1400,14 @@ design-tokens/
 
 ## Appendix: Token Naming Quick Reference
 
-| Category | CSS Variable | Tailwind 3 | Tailwind 4 | JS/TS |
-|----------|--------------|------------|------------|-------|
-| Color background primary | `--color-background-primary` | `bg-background-primary` | `bg-background-primary` | `color.background.primary` |
-| Color text muted | `--color-text-muted` | `text-text-muted` | `text-text-muted` | `color.text.muted` |
-| Color accent primary | `--color-accent-primary` | `bg-accent-primary` | `bg-accent-primary` | `color.accent.primary` |
-| Spacing component md | `--spacing-component-md` | `p-comp-md` | `p-comp-md` | `spacing.component.md` |
-| Font size heading lg | `--font-size-heading-lg` | `text-heading-lg` | `text-heading-lg` | `typography.heading.lg` |
-| Border radius comp md | `--border-radius-component-md` | `rounded-comp` | `rounded-comp` | `border.radius.compMd` |
-| Shadow elev 2 | `--shadow-elevation-2` | `shadow-elev-2` | `shadow-elev-2` | `shadow.elevation[2]` |
-| Duration fast | `--motion-duration-fast` | `duration-fast` | `duration-fast` | `motion.duration.fast` |
-| Breakpoint tablet | `--breakpoint-tablet` | `tablet:` | `@media (min-width: var(--breakpoint-tablet))` | `breakpoints.tablet` |
+| Category                 | CSS Variable                   | Tailwind 3              | Tailwind 4                                     | JS/TS                      |
+| ------------------------ | ------------------------------ | ----------------------- | ---------------------------------------------- | -------------------------- |
+| Color background primary | `--color-background-primary`   | `bg-background-primary` | `bg-background-primary`                        | `color.background.primary` |
+| Color text muted         | `--color-text-muted`           | `text-text-muted`       | `text-text-muted`                              | `color.text.muted`         |
+| Color accent primary     | `--color-accent-primary`       | `bg-accent-primary`     | `bg-accent-primary`                            | `color.accent.primary`     |
+| Spacing component md     | `--spacing-component-md`       | `p-comp-md`             | `p-comp-md`                                    | `spacing.component.md`     |
+| Font size heading lg     | `--font-size-heading-lg`       | `text-heading-lg`       | `text-heading-lg`                              | `typography.heading.lg`    |
+| Border radius comp md    | `--border-radius-component-md` | `rounded-comp`          | `rounded-comp`                                 | `border.radius.compMd`     |
+| Shadow elev 2            | `--shadow-elevation-2`         | `shadow-elev-2`         | `shadow-elev-2`                                | `shadow.elevation[2]`      |
+| Duration fast            | `--motion-duration-fast`       | `duration-fast`         | `duration-fast`                                | `motion.duration.fast`     |
+| Breakpoint tablet        | `--breakpoint-tablet`          | `tablet:`               | `@media (min-width: var(--breakpoint-tablet))` | `breakpoints.tablet`       |

@@ -84,7 +84,6 @@ captures/
 *.gif
 !docs/**/*
 !README.md
-!*.md
 
 # Demo generated artifacts
 demo/**/tokens.resolved.*
@@ -132,6 +131,7 @@ TOOLKIT/visual-qa/screenshots/
 TOOLKIT/visual-qa/diffs/
 TOOLKIT/visual-qa/visual-qa-report.html
 TOOLKIT/visual-qa/visual-qa-report.json
+TOOLKIT/visual-qa/visual-qa-diagnosis/
 TOOLKIT/design-tokens/dist/
 TOOLKIT/design-tokens/tokens/**/*.json
 !TOOLKIT/design-tokens/tokens/**/*.dtcg.json
@@ -157,20 +157,18 @@ logs/
 .vercel
 .netlify
 
+# ============================================================
+# Local-only caches & generated artifacts
+# ============================================================
+.vision_bridge_cache/
+visual-qa-diagnosis/
+~/.dsh/cache/
+
 # Lockfile (committed for reproducible installs)
 !pnpm-lock.yaml
 
 # ============================================================
-# Artefactos de trabajo local (no para release)
+# Local work artifacts (explicit paths only)
 # ============================================================
-*.md
-!README.md
-!CHANGELOG.md
-!CONTRIBUTING.md
-!LICENSE.md
-!SKILLS/**/*.md
 prototypes/
-scripts/*.js
-!scripts/package.js
-!scripts/build.js
-TOOLKIT/visual-regression/node_modules/
+scripts/local/

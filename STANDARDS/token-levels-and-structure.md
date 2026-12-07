@@ -11,6 +11,7 @@ Three-level token architecture: **Primitive → Semantic → Component**. Strict
 **Definition:** Raw, indivisible design values. No references to other tokens.
 
 ### Characteristics
+
 - Complete scales (10-step colors, full spacing range)
 - Format-agnostic canonical values
 - No semantic meaning — just values
@@ -18,6 +19,7 @@ Three-level token architecture: **Primitive → Semantic → Component**. Strict
 - Versioned independently
 
 ### Categories (8)
+
 ```
 color.primitive.*       # 4 neutral ramps + 10 hue ramps
 typography.primitive.*  # fontFamilies, fontWeights, fontSizes, lineHeights, letterSpacings
@@ -30,11 +32,13 @@ zIndex.primitive.*      # base through toast
 ```
 
 ### Reference Rules
+
 - **NEVER** reference other tokens
 - Values stored in CSS-compatible format
 - Hex for colors, rem/px for dimensions, numbers for unitless
 
 ### File Structure
+
 ```
 tokens/primitive/
 ├── color.dtcg.json
@@ -52,6 +56,7 @@ tokens/primitive/
 **Definition:** Meaning/purpose assigned to primitive values. Answer "what is this FOR?"
 
 ### Characteristics
+
 - **Always** reference primitive tokens via `{category.primitive.name}` syntax
 - Dark/light modes for all colors
 - Single purpose per token
@@ -59,6 +64,7 @@ tokens/primitive/
 - Project-agnostic (system-level)
 
 ### Categories (10)
+
 ```
 color.semantic.*        # background, text, accent, border, status
 spacing.semantic.*      # component, layout
@@ -72,12 +78,14 @@ maxWidth.semantic.*     # narrow, read, standard, wide
 ```
 
 ### Reference Rules
+
 - **ONLY** reference primitive tokens
 - **NEVER** reference other semantic tokens
 - **NEVER** reference component tokens
 - Dark/light values required for colors
 
 ### File Structure
+
 ```
 tokens/semantic/
 ├── color.dtcg.json
@@ -96,6 +104,7 @@ tokens/semantic/
 **Definition:** Component-specific token APIs. Constrained interface for each component.
 
 ### Characteristics
+
 - **Only** reference semantic tokens
 - Define root, variants, sizes, states, slots
 - Generated from art direction + component requirements
@@ -103,6 +112,7 @@ tokens/semantic/
 - Consumed by platform adapters for component output
 
 ### Structure per Component
+
 ```json
 {
   "component": {
@@ -118,12 +128,14 @@ tokens/semantic/
 ```
 
 ### Reference Rules
+
 - **ONLY** reference semantic tokens
 - **NEVER** reference primitive tokens directly
 - **NEVER** reference other component tokens
 - Complete variant/size/state coverage
 
 ### File Structure
+
 ```
 tokens/component/
 ├── button.dtcg.json
@@ -160,24 +172,28 @@ Platform Adapters (CSS, TW3, TW4, JS, JSON, SCSS)
 ## Validation Rules
 
 ### Primitive Validation
+
 - [ ] No `$value` contains `{` (no references)
 - [ ] All color ramps have 10 steps (50-950)
 - [ ] Spacing scale consistent (4px base)
 - [ ] All 8 categories present
 
 ### Semantic Validation
+
 - [ ] Every `$value` references primitive: `{color.primitive.*.*}`
 - [ ] All colors have dark AND light
 - [ ] No references to semantic or component
 - [ ] All 10 categories present
 
 ### Component Validation
+
 - [ ] Every `$value` references semantic: `{color.semantic.*.*}`
 - [ ] No references to primitive or component
 - [ ] All variants/sizes/states defined
 - [ ] Slot tokens included
 
 ### Cross-Level Validation
+
 - [ ] All primitive references resolve
 - [ ] All semantic references resolve
 - [ ] No circular references
@@ -186,6 +202,7 @@ Platform Adapters (CSS, TW3, TW4, JS, JSON, SCSS)
 ## DTCG Format Requirements
 
 ### Token Structure
+
 ```json
 {
   "tokenName": {
@@ -197,18 +214,20 @@ Platform Adapters (CSS, TW3, TW4, JS, JSON, SCSS)
 ```
 
 ### Required $type Values
-| Type | Use For |
-|------|---------|
-| `color` | All color values |
-| `dimension` | Spacing, sizing, border-radius, font-size |
-| `fontFamily` | Font family stacks |
-| `fontWeight` | Font weights (100-900) |
-| `number` | Line heights, letter spacing (unitless), z-index |
-| `duration` | Motion durations |
-| `cubicBezier` | Easing curves |
-| `shadow` | Box shadows |
+
+| Type          | Use For                                          |
+| ------------- | ------------------------------------------------ |
+| `color`       | All color values                                 |
+| `dimension`   | Spacing, sizing, border-radius, font-size        |
+| `fontFamily`  | Font family stacks                               |
+| `fontWeight`  | Font weights (100-900)                           |
+| `number`      | Line heights, letter spacing (unitless), z-index |
+| `duration`    | Motion durations                                 |
+| `cubicBezier` | Easing curves                                    |
+| `shadow`      | Box shadows                                      |
 
 ### Group Tokens (Nested)
+
 ```json
 {
   "color": {
@@ -251,6 +270,7 @@ Projects define `tokens.dtcg.json` with overrides:
 ```
 
 ### Merge Rules
+
 1. Project tokens **override** system semantic tokens
 2. Deep merge: project values replace system values at same path
 3. Project can add new tokens not in system
@@ -258,15 +278,15 @@ Projects define `tokens.dtcg.json` with overrides:
 
 ## Anti-Patterns
 
-| Anti-Pattern | Violation | Correction |
-|--------------|-----------|------------|
-| Semantic referencing semantic | Circular/indirect | Reference primitives only |
-| Component referencing primitive | Bypasses semantic | Reference semantic only |
-| Hardcoded values in semantic | Not maintainable | Use primitive references |
-| Missing dark/light in colors | Dark mode broken | Always provide both |
-| Incomplete variant coverage | Inconsistent components | Define all variants |
-| Orphan primitives | Bloat, confusion | Remove or use |
-| Token drift (hardcoded in components) | Inconsistency | Visual QA token compliance |
+| Anti-Pattern                          | Violation               | Correction                 |
+| ------------------------------------- | ----------------------- | -------------------------- |
+| Semantic referencing semantic         | Circular/indirect       | Reference primitives only  |
+| Component referencing primitive       | Bypasses semantic       | Reference semantic only    |
+| Hardcoded values in semantic          | Not maintainable        | Use primitive references   |
+| Missing dark/light in colors          | Dark mode broken        | Always provide both        |
+| Incomplete variant coverage           | Inconsistent components | Define all variants        |
+| Orphan primitives                     | Bloat, confusion        | Remove or use              |
+| Token drift (hardcoded in components) | Inconsistency           | Visual QA token compliance |
 
 ## Tooling
 

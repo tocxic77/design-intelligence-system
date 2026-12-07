@@ -17,6 +17,7 @@ MAJOR.MINOR.PATCH[-PRERELEASE][+BUILD]
 ```
 
 Examples:
+
 - `1.0.0` — First stable release
 - `1.1.0` — New skill added, backward compatible
 - `1.1.1` — Bug fix in visual-qa toolkit
@@ -26,12 +27,12 @@ Examples:
 
 ### Release Types
 
-| Type | Trigger | Version Bump | Example |
-|------|---------|--------------|---------|
-| **Major** | Breaking changes to any public contract | MAJOR + 1, MINOR = 0, PATCH = 0 | 1.5.0 → 2.0.0 |
-| **Minor** | New features, new skills, new adapters (backward compatible) | MINOR + 1, PATCH = 0 | 1.5.0 → 1.6.0 |
-| **Patch** | Bug fixes, documentation, internal refactors | PATCH + 1 | 1.5.0 → 1.5.1 |
-| **Pre-release** | Release candidates, betas | Append `-rc.1`, `-beta.2`, etc. | 2.0.0-rc.1 |
+| Type            | Trigger                                                      | Version Bump                    | Example       |
+| --------------- | ------------------------------------------------------------ | ------------------------------- | ------------- |
+| **Major**       | Breaking changes to any public contract                      | MAJOR + 1, MINOR = 0, PATCH = 0 | 1.5.0 → 2.0.0 |
+| **Minor**       | New features, new skills, new adapters (backward compatible) | MINOR + 1, PATCH = 0            | 1.5.0 → 1.6.0 |
+| **Patch**       | Bug fixes, documentation, internal refactors                 | PATCH + 1                       | 1.5.0 → 1.5.1 |
+| **Pre-release** | Release candidates, betas                                    | Append `-rc.1`, `-beta.2`, etc. | 2.0.0-rc.1    |
 
 ### Breaking Changes (Require Major)
 
@@ -63,12 +64,12 @@ Each package in `TOOLKIT/*` is independently versioned but **released together**
 
 ### Package List
 
-| Package | Scope | Version Sync |
-|---------|-------|--------------|
-| `@design-intelligence/visual-qa` | Visual QA toolkit | System version |
-| `@design-intelligence/design-tokens` | Style Dictionary config + tokens | System version |
-| `@design-intelligence/image-research` | Image research toolkit | System version |
-| `@design-intelligence/laravel-integration` | Laravel generators + helpers | System version |
+| Package                                    | Scope                            | Version Sync   |
+| ------------------------------------------ | -------------------------------- | -------------- |
+| `@design-intelligence/visual-qa`           | Visual QA toolkit                | System version |
+| `@design-intelligence/design-tokens`       | Style Dictionary config + tokens | System version |
+| `@design-intelligence/image-research`      | Image research toolkit           | System version |
+| `@design-intelligence/laravel-integration` | Laravel generators + helpers     | System version |
 
 ### Version File Locations
 
@@ -106,6 +107,7 @@ Standards (`STANDARDS/*.md`) and templates (`TEMPLATES/*/`) are **part of the sy
 - Standards reference system version in header:
   ```markdown
   # Token Levels and Structure Standard
+
   **Version:** 1.2.0 (part of design-intelligence-system v1.2.0)
   **Last Updated:** 2026-12-04
   ```
@@ -142,11 +144,11 @@ PROJECT_SYSTEMS/example-saas/
 
 ### Allowed Dependency Ranges
 
-| Dependency Type | Range | Example |
-|-----------------|-------|---------|
-| Runtime (prod) | Exact or tilde | `"style-dictionary": "~4.0.0"` |
-| Dev tools | Exact or caret | `"playwright": "^1.48.0"` |
-| Peer deps | Caret | `"tailwindcss": "^3.4.0"` |
+| Dependency Type    | Range              | Example                                           |
+| ------------------ | ------------------ | ------------------------------------------------- |
+| Runtime (prod)     | Exact or tilde     | `"style-dictionary": "~4.0.0"`                    |
+| Dev tools          | Exact or caret     | `"playwright": "^1.48.0"`                         |
+| Peer deps          | Caret              | `"tailwindcss": "^3.4.0"`                         |
 | Internal workspace | Workspace protocol | `"@design-intelligence/visual-qa": "workspace:*"` |
 
 ### Prohibited
@@ -158,12 +160,12 @@ PROJECT_SYSTEMS/example-saas/
 
 ## Release Channels
 
-| Channel | Branch | Version Suffix | Use Case |
-|---------|--------|----------------|----------|
-| **Stable** | `main` | None | Production |
-| **Beta** | `beta/*` | `-beta.N` | Pre-release testing |
-| **RC** | `release/*` | `-rc.N` | Release candidates |
-| **Canary** | `canary` | `-canary.{sha}` | Nightly/edge |
+| Channel    | Branch      | Version Suffix  | Use Case            |
+| ---------- | ----------- | --------------- | ------------------- |
+| **Stable** | `main`      | None            | Production          |
+| **Beta**   | `beta/*`    | `-beta.N`       | Pre-release testing |
+| **RC**     | `release/*` | `-rc.N`         | Release candidates  |
+| **Canary** | `canary`    | `-canary.{sha}` | Nightly/edge        |
 
 ## Changelog Format
 
@@ -175,24 +177,29 @@ Follows [Keep a Changelog](https://keepachangelog.com/) format:
 ## [1.2.0] - 2026-12-04
 
 ### Added
+
 - New `image-research` skill with Unsplash/Pexels adapters
 - Tailwind 4.x CSS-first adapter (`platforms/tailwind/v4/`)
 - Visual QA protocol: overlap detection, off-viewport detection
 
 ### Changed
+
 - Token structure: formalized primitive/semantic/component levels
 - Visual QA report format: added `confidence` and `classification` fields
 - Laravel contract: added Tailwind 4 integration guide
 
 ### Fixed
+
 - Style Dictionary v4 reference resolution for DTCG tokens
 - Playwright browser install in CI environments
 - pnpm workspace hoisting for sharp (libvips)
 
 ### Removed
+
 - Legacy token format (single-level) — migrated to three-level
 
 ### Security
+
 - Updated all dependencies to latest patched versions
 ```
 
@@ -229,9 +236,9 @@ git push origin --tags
 
 ## Compatibility Matrix
 
-| System Version | Node | pnpm | Style Dictionary | Playwright | Tailwind |
-|----------------|------|------|------------------|------------|----------|
-| 1.x | >=20 | >=9 | ^4.0 | ^1.48 | ^3.4, ^4.0 |
-| 2.x | >=22 | >=10 | ^5.0 | ^1.50 | ^4.0 |
+| System Version | Node | pnpm | Style Dictionary | Playwright | Tailwind   |
+| -------------- | ---- | ---- | ---------------- | ---------- | ---------- |
+| 1.x            | >=20 | >=9  | ^4.0             | ^1.48      | ^3.4, ^4.0 |
+| 2.x            | >=22 | >=10 | ^5.0             | ^1.50      | ^4.0       |
 
 Documented in `package.json` `engines` field and `.tool-versions`.

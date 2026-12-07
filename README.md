@@ -27,27 +27,32 @@ This system consolidates design intelligence capabilities into a **single, porta
 
 ```
 design-intelligence-system/
-├── SKILLS/                    # A. Methodologies (7 skills)
-│   ├── design-intelligence/       # Process orchestration
-│   ├── art-direction/             # Identity, character, differentiation
-│   ├── ui-ux-design/              # IA, composition, UX patterns
-│   ├── design-system-architect/   # Tokens, components, platforms
-│   ├── visual-qa/                 # Browser inspection, regression, a11y
+├── SKILLS/                    # A. Methodologies (8 skills)
+│   ├── design-intelligence/           # Process orchestration
+│   ├── art-direction/                 # Identity, character, differentiation
+│   ├── ui-ux-design/                  # IA, composition, UX patterns
+│   ├── design-system-architect/       # Tokens, components, platforms
+│   ├── visual-qa/                     # Browser inspection, regression, a11y
 │   ├── laravel-design-implementation/ # Blade, CSS, Tailwind 3/4
-│   └── image-research/            # Free asset sourcing, licensing
-├── TOOLKIT/                   # B. Executable tools (4 packages)
+│   ├── image-research/                # Free asset sourcing, licensing
+│   └── design-critique-engine/        # 7-dimension conceptual critique
+├── TOOLKIT/                   # B. Executable tools (6 packages + 1 stub)
 │   ├── visual-qa/                 # Playwright + axe-core + pixelmatch
 │   ├── design-tokens/             # Style Dictionary v4 + DTCG
 │   ├── image-research/            # Multi-source search + download
-│   └── laravel-integration/       # Blade generators, Tailwind config
-├── STANDARDS/                 # C. Technical contracts (7 docs)
+│   ├── laravel-integration/       # Blade generators, Tailwind config
+│   ├── design-critique/           # Technical verification engine
+│   ├── visual-regression/         # Pixelmatch baselines + reports
+│   └── install/                   # [stub] DSH/Hermes installer (not in workspace)
+├── STANDARDS/                 # C. Technical contracts (8 docs)
 │   ├── token-levels-and-structure.md
 │   ├── tailwind-adapters.md
 │   ├── visual-qa-protocol.md
 │   ├── image-research-protocol.md
 │   ├── design-critique-rubric.md
 │   ├── laravel-design-contract.md
-│   └── portability.md
+│   ├── portability.md
+│   └── versioning-policy.md
 ├── TEMPLATES/                 # D. Reusable starters
 │   ├── project-template/
 │   ├── component-template/
@@ -266,17 +271,18 @@ design-intelligence-system/
 ├── .gitignore
 ├── .credentials.example.yaml # Template for credentials (see Vision Bridge)
 ├── eslint.config.js          # ESLint 9 flat config
+├── .prettierrc               # Prettier config
 ├── LICENSE                   # MIT
 ├── CHANGELOG.md              # Keep a Changelog format
-├── SKILLS/                   # 7 skills
-├── TOOLKIT/                  # 4 packages
-├── STANDARDS/                # 7 technical docs
+├── SKILLS/                   # 8 skills
+├── TOOLKIT/                  # 6 packages (+ 1 stub)
+├── STANDARDS/                # 8 technical docs
 ├── TEMPLATES/                # 4 template types
 ├── bundles/                  # MCP bundles (vision-bridge-mcp)
 ├── config/                   # Project identity configs
 ├── demo/                     # Demo HTML projects
 ├── resources/                # Laravel Blade components
-├── scripts/                  # Utility scripts
+├── scripts/                  # Utility scripts (validators, generators)
 ├── test/                     # Test fixtures
 └── .github/workflows/        # CI validation
 ```
@@ -329,11 +335,13 @@ pnpm run test:tokens          # Style Dictionary build all projects
 - ✅ Standards markdown lint + required sections
 - ✅ Token build (all projects, all platforms)
 - ✅ Token validation (strict: fails on missing dirs)
-- ✅ Visual QA lint + format check
-- ✅ Design tokens lint + format check + build
-- ✅ Image research lint + format check
-- ✅ Laravel integration lint + format check
-- ✅ Design critique lint + format check
+- ✅ Visual QA lint + format check + test
+- ✅ Design tokens lint + format check + build + test
+- ✅ Image research lint + format check + test
+- ✅ Laravel integration lint + format check + test
+- ✅ Design critique lint + format check + test
+- ✅ Visual regression lint + format check + test
+- ✅ Root format:check + lint
 
 ---
 
@@ -403,6 +411,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ## 🗺 Roadmap
 
+- [x] Skill: `art-direction` functional CLI v1 (8 commands, scene direction, visual production, evaluation)
+- [x] Toolkit: `visual-regression` integrated into workspace
+- [x] Toolkit: `design-critique` integrated into workspace
+- [x] CI: Full validation pipeline green (validate:all, test:all, lint, format:check)
 - [ ] Skill: `design-intelligence` orchestration workflows
 - [ ] Skill: `art-direction` identity workshop templates
 - [ ] Skill: `ui-ux-design` pattern library

@@ -21,6 +21,7 @@ This document defines the **portable configuration and integration patterns** fo
 ### Skills (Node.js/ESM)
 
 Each skill in `SKILLS/*` is a standalone ESM package with:
+
 - `bin/*.js` — CLI entry point
 - `src/index.js` — Programmatic API
 - `workflows/*.yaml` — Declarative workflows (YAML)
@@ -105,6 +106,7 @@ dsh plugin install-bundle ./bundles/vision-bridge-mcp
 ```
 
 **Configuration**: Vision Bridge reads credentials from:
+
 - Environment variables: `NVIDIA_API_KEY`, `GOOGLE_API_KEY`, `NOUS_API_KEY`
 - Credentials file: `$VISION_BRIDGE_BASE_DIR/.credentials.yaml` (default: `~/.cache/vision-bridge/.credentials.yaml`)
 - Explicit override: `VISION_BRIDGE_CREDS_FILE`
@@ -163,11 +165,11 @@ The Vision Bridge MCP bundle works with any MCP-compatible client:
 
 ### Input Modes
 
-| Parameter | Format | Example |
-|-----------|--------|---------|
-| `image_path` | Absolute or relative file path | `./screenshots/landing.png` |
-| `image_data` | Base64 encoded image | `iVBORw0KGgoAAAANSUhEUgAA...` |
-| `image_uri` | Data URI | `data:image/png;base64,iVBORw0KGgoAAA...` |
+| Parameter    | Format                         | Example                                   |
+| ------------ | ------------------------------ | ----------------------------------------- |
+| `image_path` | Absolute or relative file path | `./screenshots/landing.png`               |
+| `image_data` | Base64 encoded image           | `iVBORw0KGgoAAAANSUhEUgAA...`             |
+| `image_uri`  | Data URI                       | `data:image/png;base64,iVBORw0KGgoAAA...` |
 
 ### Providers & Fallback Order
 
@@ -214,13 +216,13 @@ pnpm run validate:tokens
 
 ## Environment Variables Summary
 
-| Variable | Purpose | Required |
-|----------|---------|----------|
-| `VISION_BRIDGE_BASE_DIR` | Base directory for Vision Bridge cache/creds | No (defaults to `~/.cache/vision-bridge`) |
-| `VISION_BRIDGE_CREDS_FILE` | Explicit credentials file path | No |
-| `NVIDIA_API_KEY` | NVIDIA NIM API key | For NIM provider |
-| `GOOGLE_API_KEY` / `GEMINI_API_KEY` | Google Gemini API key | For Gemini provider |
-| `NOUS_API_KEY` | Nous Portal API key | For Nous provider |
+| Variable                            | Purpose                                      | Required                                  |
+| ----------------------------------- | -------------------------------------------- | ----------------------------------------- |
+| `VISION_BRIDGE_BASE_DIR`            | Base directory for Vision Bridge cache/creds | No (defaults to `~/.cache/vision-bridge`) |
+| `VISION_BRIDGE_CREDS_FILE`          | Explicit credentials file path               | No                                        |
+| `NVIDIA_API_KEY`                    | NVIDIA NIM API key                           | For NIM provider                          |
+| `GOOGLE_API_KEY` / `GEMINI_API_KEY` | Google Gemini API key                        | For Gemini provider                       |
+| `NOUS_API_KEY`                      | Nous Portal API key                          | For Nous provider                         |
 
 ---
 
@@ -228,11 +230,11 @@ pnpm run validate:tokens
 
 ### Local OCR
 
-| Platform | Method | Requirements |
-|----------|--------|--------------|
-| Linux | pytesseract | `apt-get install tesseract-ocr` + `pip install pytesseract` |
-| macOS | pytesseract | `brew install tesseract` + `pip install pytesseract` |
-| Windows | PowerShell OCR | Included script `ocr_win.ps1` (no extra install) |
+| Platform | Method         | Requirements                                                |
+| -------- | -------------- | ----------------------------------------------------------- |
+| Linux    | pytesseract    | `apt-get install tesseract-ocr` + `pip install pytesseract` |
+| macOS    | pytesseract    | `brew install tesseract` + `pip install pytesseract`        |
+| Windows  | PowerShell OCR | Included script `ocr_win.ps1` (no extra install)            |
 
 ### Path Conventions
 
@@ -264,4 +266,4 @@ If you previously used DSH/Hermes-specific installers:
 
 ---
 
-*This document replaces the former DSH/Hermes installer documentation. The installer scripts (`dsh-discover.sh`, `dsh-install.sh`, etc.) were never implemented and have been removed from the codebase. For agent-specific integration, use the patterns above.*
+_This document replaces the former DSH/Hermes installer documentation. The installer scripts (`dsh-discover.sh`, `dsh-install.sh`, etc.) were never implemented and have been removed from the codebase. For agent-specific integration, use the patterns above._
