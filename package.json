@@ -1,5 +1,5 @@
 {
-  "name": "design-intelligence-system",
+  "name": "@local/design-intelligence-system",
   "version": "1.0.0",
   "private": true,
   "type": "module",
