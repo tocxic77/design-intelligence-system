@@ -23,14 +23,14 @@ Los otros siete `SKILL.md` (design-critique-engine, design-intelligence, design-
 
 ## 2. Entorno de verificación
 
-| Ítem | Valor |
-|------|-------|
-| Tipo de entorno | Worktree Git aislado (detached HEAD), basado exclusivamente en `897e31c` |
-| Ruta del worktree | `C:\temp\audit-phase2a-verify` (eliminado tras la verificación) |
-| Estado previo | Limpio (`git status --short` vacío) |
-| No se incorporaron correcciones previas | Confirmado — worktree parte solo de `897e31c` |
-| No se modificó ningún archivo | Confirmado — solo lectura |
-| No se ejecutó commit ni push | Confirmado |
+| Ítem                                    | Valor                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------ |
+| Tipo de entorno                         | Worktree Git aislado (detached HEAD), basado exclusivamente en `897e31c` |
+| Ruta del worktree                       | `C:\temp\audit-phase2a-verify` (eliminado tras la verificación)          |
+| Estado previo                           | Limpio (`git status --short` vacío)                                      |
+| No se incorporaron correcciones previas | Confirmado — worktree parte solo de `897e31c`                            |
+| No se modificó ningún archivo           | Confirmado — solo lectura                                                |
+| No se ejecutó commit ni push            | Confirmado                                                               |
 
 ---
 
@@ -41,6 +41,7 @@ Los otros siete `SKILL.md` (design-critique-engine, design-intelligence, design-
 ```
 (salida vacía)
 ```
+
 El worktree está limpio: sin cambios detectados por Git.
 
 ### 3.2 `git diff --stat HEAD`
@@ -48,6 +49,7 @@ El worktree está limpio: sin cambios detectados por Git.
 ```
 (salida vacía)
 ```
+
 Sin cambios versionables respecto de HEAD.
 
 ### 3.3 `git diff --numstat HEAD`
@@ -61,37 +63,39 @@ Sin cambios versionables respecto de HEAD.
 ```
 exit=0
 ```
+
 Sin errores de espacios en blanco.
 
 ### 3.5 `git ls-files --eol` para los ocho archivos `SKILL.md`
 
-| Archivo | Índice (i) | Working tree (w) | Atributos |
-|---------|------------|------------------|-----------|
-| `SKILLS/art-direction/SKILL.md` | lf | crlf | (ninguno) |
-| `SKILLS/design-critique-engine/SKILL.md` | lf | crlf | (ninguno) |
-| `SKILLS/design-intelligence/SKILL.md` | lf | crlf | (ninguno) |
-| `SKILLS/design-system-architect/SKILL.md` | lf | crlf | (ninguno) |
-| `SKILLS/image-research/SKILL.md` | lf | crlf | (ninguno) |
-| `SKILLS/laravel-design-implementation/SKILL.md` | lf | crlf | (ninguno) |
-| `SKILLS/ui-ux-design/SKILL.md` | lf | crlf | (ninguno) |
-| `SKILLS/visual-qa/SKILL.md` | lf | crlf | (ninguno) |
+| Archivo                                         | Índice (i) | Working tree (w) | Atributos |
+| ----------------------------------------------- | ---------- | ---------------- | --------- |
+| `SKILLS/art-direction/SKILL.md`                 | lf         | crlf             | (ninguno) |
+| `SKILLS/design-critique-engine/SKILL.md`        | lf         | crlf             | (ninguno) |
+| `SKILLS/design-intelligence/SKILL.md`           | lf         | crlf             | (ninguno) |
+| `SKILLS/design-system-architect/SKILL.md`       | lf         | crlf             | (ninguno) |
+| `SKILLS/image-research/SKILL.md`                | lf         | crlf             | (ninguno) |
+| `SKILLS/laravel-design-implementation/SKILL.md` | lf         | crlf             | (ninguno) |
+| `SKILLS/ui-ux-design/SKILL.md`                  | lf         | crlf             | (ninguno) |
+| `SKILLS/visual-qa/SKILL.md`                     | lf         | crlf             | (ninguno) |
 
 Interpretación (`git ls-files --eol`):
+
 - `i/lf`: el blob en el índice/repositorio usa finales de línea **LF**.
 - `w/crlf`: el archivo de trabajo en Windows usa **CRLF** (comportamiento normal de `core.autocrlf=true` en Windows: Git guarda LF en el repositorio y convierte a CRLF al hacer checkout).
 
 ### 3.6 Comparación byte a byte: blob (`git show HEAD:ruta`) vs working tree
 
-| Archivo | BOM en HEAD (blob) | BOM en working tree | EOL en HEAD | EOL en working tree | ¿Aparece en `git diff`? |
-|---------|-------------------|---------------------|-------------|---------------------|------------------------|
-| `SKILLS/art-direction/SKILL.md` | No | No | LF | CRLF | **SÍ** (contenido cambiado: workflow + changelog) |
-| `SKILLS/design-critique-engine/SKILL.md` | No | No | LF | CRLF | NO |
-| `SKILLS/design-intelligence/SKILL.md` | No | No | LF | CRLF | NO |
-| `SKILLS/design-system-architect/SKILL.md` | No | No | LF | CRLF | NO |
-| `SKILLS/image-research/SKILL.md` | No | No | LF | CRLF | NO |
-| `SKILLS/laravel-design-implementation/SKILL.md` | No | No | LF | CRLF | NO |
-| `SKILLS/ui-ux-design/SKILL.md` | No | No | LF | CRLF | NO |
-| `SKILLS/visual-qa/SKILL.md` | No | No | LF | CRLF | NO |
+| Archivo                                         | BOM en HEAD (blob) | BOM en working tree | EOL en HEAD | EOL en working tree | ¿Aparece en `git diff`?                           |
+| ----------------------------------------------- | ------------------ | ------------------- | ----------- | ------------------- | ------------------------------------------------- |
+| `SKILLS/art-direction/SKILL.md`                 | No                 | No                  | LF          | CRLF                | **SÍ** (contenido cambiado: workflow + changelog) |
+| `SKILLS/design-critique-engine/SKILL.md`        | No                 | No                  | LF          | CRLF                | NO                                                |
+| `SKILLS/design-intelligence/SKILL.md`           | No                 | No                  | LF          | CRLF                | NO                                                |
+| `SKILLS/design-system-architect/SKILL.md`       | No                 | No                  | LF          | CRLF                | NO                                                |
+| `SKILLS/image-research/SKILL.md`                | No                 | No                  | LF          | CRLF                | NO                                                |
+| `SKILLS/laravel-design-implementation/SKILL.md` | No                 | No                  | LF          | CRLF                | NO                                                |
+| `SKILLS/ui-ux-design/SKILL.md`                  | No                 | No                  | LF          | CRLF                | NO                                                |
+| `SKILLS/visual-qa/SKILL.md`                     | No                 | No                  | LF          | CRLF                | NO                                                |
 
 **Hallazgo crítico:** Ninguno de los ocho archivos tiene BOM, ni en el blob del repositorio ni en el working tree. La afirmación del informe FASE 2A de "eliminar BOM" de siete archivos era **incorrecta** — no existía BOM que eliminar.
 
@@ -112,16 +116,16 @@ Todos los ocho skills fallan con "Missing YAML frontmatter (--- delimiters)" en 
 
 ## 4. Tabla resumen por archivo
 
-| # | Archivo | BOM en HEAD | BOM en working tree | EOL en HEAD | EOL en working tree | ¿Aparece en `git diff`? | ¿La corrección es necesaria? | ¿La corrección queda representada en un cambio versionable? |
-|---|---------|-------------|---------------------|-------------|---------------------|------------------------|------------------------------|-------------------------------------------------------------|
-| 1 | `SKILLS/art-direction/SKILL.md` | No | No | LF | CRLF | **SÍ** | Sí (faltaban `workflow` y `changelog`) | Sí — cambios de contenido aparecen en diff |
-| 2 | `SKILLS/design-critique-engine/SKILL.md` | No | No | LF | CRLF | NO | No (ya cumplía esquema) | No — no había nada que corregir en el repo |
-| 3 | `SKILLS/design-intelligence/SKILL.md` | No | No | LF | CRLF | NO | No (ya cumplía esquema) | No — no había nada que corregir en el repo |
-| 4 | `SKILLS/design-system-architect/SKILL.md` | No | No | LF | CRLF | NO | No (ya cumplía esquema) | No — no había nada que corregir en el repo |
-| 5 | `SKILLS/image-research/SKILL.md` | No | No | LF | CRLF | NO | No (ya cumplía esquema) | No — no había nada que corregir en el repo |
-| 6 | `SKILLS/laravel-design-implementation/SKILL.md` | No | No | LF | CRLF | NO | No (ya cumplía esquema) | No — no había nada que corregir en el repo |
-| 7 | `SKILLS/ui-ux-design/SKILL.md` | No | No | LF | CRLF | NO | No (ya cumplía esquema) | No — no había nada que corregir en el repo |
-| 8 | `SKILLS/visual-qa/SKILL.md` | No | No | LF | CRLF | NO | No (ya cumplía esquema) | No — no había nada que corregir en el repo |
+| #   | Archivo                                         | BOM en HEAD | BOM en working tree | EOL en HEAD | EOL en working tree | ¿Aparece en `git diff`? | ¿La corrección es necesaria?           | ¿La corrección queda representada en un cambio versionable? |
+| --- | ----------------------------------------------- | ----------- | ------------------- | ----------- | ------------------- | ----------------------- | -------------------------------------- | ----------------------------------------------------------- |
+| 1   | `SKILLS/art-direction/SKILL.md`                 | No          | No                  | LF          | CRLF                | **SÍ**                  | Sí (faltaban `workflow` y `changelog`) | Sí — cambios de contenido aparecen en diff                  |
+| 2   | `SKILLS/design-critique-engine/SKILL.md`        | No          | No                  | LF          | CRLF                | NO                      | No (ya cumplía esquema)                | No — no había nada que corregir en el repo                  |
+| 3   | `SKILLS/design-intelligence/SKILL.md`           | No          | No                  | LF          | CRLF                | NO                      | No (ya cumplía esquema)                | No — no había nada que corregir en el repo                  |
+| 4   | `SKILLS/design-system-architect/SKILL.md`       | No          | No                  | LF          | CRLF                | NO                      | No (ya cumplía esquema)                | No — no había nada que corregir en el repo                  |
+| 5   | `SKILLS/image-research/SKILL.md`                | No          | No                  | LF          | CRLF                | NO                      | No (ya cumplía esquema)                | No — no había nada que corregir en el repo                  |
+| 6   | `SKILLS/laravel-design-implementation/SKILL.md` | No          | No                  | LF          | CRLF                | NO                      | No (ya cumplía esquema)                | No — no había nada que corregir en el repo                  |
+| 7   | `SKILLS/ui-ux-design/SKILL.md`                  | No          | No                  | LF          | CRLF                | NO                      | No (ya cumplía esquema)                | No — no había nada que corregir en el repo                  |
+| 8   | `SKILLS/visual-qa/SKILL.md`                     | No          | No                  | LF          | CRLF                | NO                      | No (ya cumplía esquema)                | No — no había nada que corregir en el repo                  |
 
 ---
 
@@ -134,6 +138,7 @@ Los siete archivos `SKILL.md` (excepto `art-direction`) **no aparecen en `git di
 3. **No había BOM que eliminar.** La afirmación del informe FASE 2A de "eliminar BOM de siete archivos" era errónea: ningún archivo tenía BOM.
 
 En consecuencia:
+
 - Al "normalizar CRLF→LF" en el working tree local durante FASE 2A, esos archivos coincidieron exactamente con el blob (ambos LF), por lo que Git no generó ningún diff.
 - La normalización solo afectó al working tree local, no al repositorio. No es un cambio versionable porque el repositorio ya estaba correcto.
 - En una rama limpia de `897e31c` en cualquier sistema, los archivos extraerían con LF (el contenido del blob) y pasarían `validate:skills` sin problemas (el regex `/^---\n/` coincide con LF).
@@ -144,10 +149,10 @@ El único archivo que requería un cambio de contenido real (y por tanto aparece
 
 ## 6. Correcciones realmente aplicadas en FASE 2A (versión corregida)
 
-| Archivo | Cambio | ¿Versionable? | Justificación |
-|---------|--------|---------------|---------------|
-| `SKILLS/art-direction/SKILL.md` | +`workflow: "workflows/complete-art-direction.yaml"` en `entryPoints`; +bloque `changelog` | **SÍ** | Faltaban propiedades requeridas por el esquema de `validate-skills.js` |
-| `SKILLS/art-direction/bin/art-direction.js` | 3 líneas: espacios alrededor de `=>` en `reduce` (líneas 809-811) | **SÍ** | 6 errores `arrow-spacing` de ESLint |
+| Archivo                                     | Cambio                                                                                     | ¿Versionable? | Justificación                                                          |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------- | ---------------------------------------------------------------------- |
+| `SKILLS/art-direction/SKILL.md`             | +`workflow: "workflows/complete-art-direction.yaml"` en `entryPoints`; +bloque `changelog` | **SÍ**        | Faltaban propiedades requeridas por el esquema de `validate-skills.js` |
+| `SKILLS/art-direction/bin/art-direction.js` | 3 líneas: espacios alrededor de `=>` en `reduce` (líneas 809-811)                          | **SÍ**        | 6 errores `arrow-spacing` de ESLint                                    |
 
 Los siete archivos restantes **no requirieron ninguna corrección en el repositorio**. Su contenido en el blob de `897e31c` ya cumple el esquema del validador (lo demuestra que en CI Linux con checkout LF pasarían la validación de frontmatter).
 
@@ -164,6 +169,7 @@ Los siete archivos restantes **no requirieron ninguna corrección en el reposito
 ## 8. Conclusión
 
 El informe `AUDIT_PHASE_2A.md` contenía una imprecisión: afirmó haberse eliminado BOM y normalizado CRLF→LF en siete archivos `SKILL.md`, pero:
+
 1. **No existía BOM** en ninguno de los ocho archivos (ni en blob ni en working tree).
 2. **El CRLF del working tree es comportamiento normal de Git en Windows**, no un defecto del archivo.
 3. **El blob del repositorio ya almacena LF** en todos los ocho archivos — no había nada que corregir en el repositorio para esos siete archivos.

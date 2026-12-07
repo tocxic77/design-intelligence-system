@@ -9,17 +9,18 @@
 
 ## 1. Preparación del entorno
 
-| Paso | Acción | Resultado |
-|------|--------|-----------|
-| 1 | Crear worktree aislado desde `897e31c` | `C:\temp\audit-phase2b` (detached HEAD) |
-| 2 | Verificar limpieza antes de correcciones | `git status --short` vacío — worktree limpio |
-| 3 | Incorporar las 2 correcciones aprobadas de Fase 2A | `SKILLS/art-direction/SKILL.md` (+`workflow`, +`changelog`); `SKILLS/art-direction/bin/art-direction.js` (6 `arrow-spacing`) |
-| 4 | Verificar que solo esos 2 archivos cambiaron | `git diff --stat HEAD`: 2 files, 9 insertions, 4 deletions |
-| 5 | Confirmar repositorio original intacto | No se tocó el working tree original ni sus 202 cambios existentes |
-| 6 | Instalar dependencias | `pnpm install --frozen-lockfile` exit 0 |
-| 7 | Confirmar validaciones Fase 2A pasan | `lint` exit 0 (0 errores); `validate:skills` falla por CRLF materializado en Windows (naturaleza CR-01 rectificada en verificación) |
+| Paso | Acción                                             | Resultado                                                                                                                           |
+| ---- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Crear worktree aislado desde `897e31c`             | `C:\temp\audit-phase2b` (detached HEAD)                                                                                             |
+| 2    | Verificar limpieza antes de correcciones           | `git status --short` vacío — worktree limpio                                                                                        |
+| 3    | Incorporar las 2 correcciones aprobadas de Fase 2A | `SKILLS/art-direction/SKILL.md` (+`workflow`, +`changelog`); `SKILLS/art-direction/bin/art-direction.js` (6 `arrow-spacing`)        |
+| 4    | Verificar que solo esos 2 archivos cambiaron       | `git diff --stat HEAD`: 2 files, 9 insertions, 4 deletions                                                                          |
+| 5    | Confirmar repositorio original intacto             | No se tocó el working tree original ni sus 202 cambios existentes                                                                   |
+| 6    | Instalar dependencias                              | `pnpm install --frozen-lockfile` exit 0                                                                                             |
+| 7    | Confirmar validaciones Fase 2A pasan               | `lint` exit 0 (0 errores); `validate:skills` falla por CRLF materializado en Windows (naturaleza CR-01 rectificada en verificación) |
 
 **Hashes de cambios Fase 2A incorporados:**
+
 - `SKILLS/art-direction/SKILL.md`: +7 líneas (workflow entry point + changelog block)
 - `SKILLS/art-direction/bin/art-direction.js`: 3 líneas modificadas (espacios alrededor de `=>`)
 
@@ -46,24 +47,25 @@ EXIT: 1
 
 ### 2.2 Configuración encontrada
 
-| Archivo | Línea | Contenido relevante |
-|---------|-------|---------------------|
-| `.prettierrc` | 9 | `"endOfLine": "lf"` |
-| `package.json` | 49 | `"format:check": "prettier --check ."` (root, **todos** los archivos) |
-| `TOOLKIT/design-tokens/package.json` | 19 | `"format:check": "prettier --check src bin scripts"` (toolkit-scopado) |
+| Archivo                              | Línea | Contenido relevante                                                    |
+| ------------------------------------ | ----- | ---------------------------------------------------------------------- |
+| `.prettierrc`                        | 9     | `"endOfLine": "lf"`                                                    |
+| `package.json`                       | 49    | `"format:check": "prettier --check ."` (root, **todos** los archivos)  |
+| `TOOLKIT/design-tokens/package.json` | 19    | `"format:check": "prettier --check src bin scripts"` (toolkit-scopado) |
 
 **No existe:**
+
 - `.prettierignore`
 - `.gitattributes`
 - `prettier.config.*` alternativo
 
 ### 2.3 Comparación de finales de línea
 
-| Capa | Archivo ejemplo | EOL | BOM |
-|------|-----------------|-----|-----|
-| Blob Git (HEAD) | `SKILLS/art-direction/bin/art-direction.js` | **LF** | No |
-| Working tree (Windows) | `SKILLS/art-direction/bin/art-direction.js` | **CRLF** | No |
-| Working tree (Windows) | `package.json` | **CRLF** | No |
+| Capa                   | Archivo ejemplo                             | EOL      | BOM |
+| ---------------------- | ------------------------------------------- | -------- | --- |
+| Blob Git (HEAD)        | `SKILLS/art-direction/bin/art-direction.js` | **LF**   | No  |
+| Working tree (Windows) | `SKILLS/art-direction/bin/art-direction.js` | **CRLF** | No  |
+| Working tree (Windows) | `package.json`                              | **CRLF** | No  |
 
 Verificación byte a byte confirmada: el working tree materializa CRLF (comportamiento normal de `core.autocrlf=true` en Windows); el blob almacena LF. No hay BOM en ningún archivo.
 
@@ -73,20 +75,20 @@ Verificación byte a byte confirmada: el working tree materializa CRLF (comporta
 
 ### 2.5 Aspectos hipotéticos (no demostrables en este entorno)
 
-| Hipótesis | Estado | Razón |
-|-----------|--------|-------|
+| Hipótesis                                                           | Estado       | Razón                                 |
+| ------------------------------------------------------------------- | ------------ | ------------------------------------- |
 | En CI Linux (Node 20), Git checkout extraería LF y Prettier pasaría | ⚠️ Hipótesis | No hay Linux/Node 20 para verificarlo |
-| En CI Linux, `format:check` pasaría sin cambios | ⚠️ Hipótesis | Idem |
-| El fallo remoto de CI en `format:check` se debe a CRLF | ⚠️ Hipótesis | Logs de CI inaccesibles (HTTP 403) |
+| En CI Linux, `format:check` pasaría sin cambios                     | ⚠️ Hipótesis | Idem                                  |
+| El fallo remoto de CI en `format:check` se debe a CRLF              | ⚠️ Hipótesis | Logs de CI inaccesibles (HTTP 403)    |
 
 ### 2.6 Alternativas de corrección (para autorización posterior)
 
-| Alternativa | Ventajas | Riesgos |
-|-------------|----------|---------|
-| Agregar `.gitattributes` con `* text eol=lf` | Fuerza LF en checkout en todos los SO; estándar Git | Cambia comportamiento de checkout; puede afectar otros archivos; no verificado en CI Linux |
-| Cambiar `endOfLine` a `"native"` en `.prettierrc` | Prettier aceptaría CRLF en Windows | Cambia estándar de estilo; en CI Linux seguiría esperando LF; inconsistencia entre entornos |
-| Agregar `.prettierignore` para excluir archivos generados/templates | Reduce alcance de `format:check` | No resuelve el problema de fondo; puede ocultar archivos que sí deberían formatearse |
-| Ejecutar `prettier --write` solo en archivos afectados | Corrige los 188 archivos | Modificación masiva no autorizada; fuera de alcance CR-03 diagnóstico |
+| Alternativa                                                         | Ventajas                                            | Riesgos                                                                                     |
+| ------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Agregar `.gitattributes` con `* text eol=lf`                        | Fuerza LF en checkout en todos los SO; estándar Git | Cambia comportamiento de checkout; puede afectar otros archivos; no verificado en CI Linux  |
+| Cambiar `endOfLine` a `"native"` en `.prettierrc`                   | Prettier aceptaría CRLF en Windows                  | Cambia estándar de estilo; en CI Linux seguiría esperando LF; inconsistencia entre entornos |
+| Agregar `.prettierignore` para excluir archivos generados/templates | Reduce alcance de `format:check`                    | No resuelve el problema de fondo; puede ocultar archivos que sí deberían formatearse        |
+| Ejecutar `prettier --write` solo en archivos afectados              | Corrige los 188 archivos                            | Modificación masiva no autorizada; fuera de alcance CR-03 diagnóstico                       |
 
 ### 2.7 Pruebas de aceptación propuestas
 
@@ -137,15 +139,18 @@ Output Dir: dist\example-fintech
 ### 3.2 Archivos y líneas involucrados
 
 #### `TOOLKIT/design-tokens/bin/build-tokens.js`
+
 - Línea 29-46: comando `build` → llama a `buildAllTokens({project, outputDir, level})`
 - **No invoca `generateAdapters`** en ninguna ruta del flujo `build`
 
 #### `TOOLKIT/design-tokens/src/build.js`
+
 - Líneas 14-38: `buildAllTokens` — llama solo a `buildTokenLevel` (por nivel) + `writeVersionFile`
 - Línea 35: `await writeVersionFile(project, outputDir, builtLevels)`
 - **No hay llamada a `generateAdapters`** ni a ningún generador de plataformas
 
 #### `TOOLKIT/design-tokens/src/build.js` (líneas 1506-1515)
+
 ```javascript
 async function writeVersionFile(project, outputDir, builtLevels) {
   const version = {
@@ -153,20 +158,23 @@ async function writeVersionFile(project, outputDir, builtLevels) {
     version: '1.0.0',
     builtAt: new Date().toISOString(),
     levels: builtLevels,
-    platforms: []   // ← siempre vacío
+    platforms: [], // ← siempre vacío
   };
   await fs.writeJson(path.join(outputDir, project, 'version.json'), version, { spaces: 2 });
 }
 ```
+
 `platforms: []` confirma que ninguna plataforma se construye durante `build`.
 
 #### `TOOLKIT/design-tokens/src/adapters.js`
+
 - Línea 13-50: `generateAdapters({project, platforms, outputDir})`
 - Líneas 24-47: plataformas soportadas: `css`, `tailwind-v3`, `tailwind-v4`, `js`, `json`, `scss`
 - **No existe case para plataforma `flat`**
 - Línea 25: `const platformDir = path.join(distDir, platform)` — escribe en subdirectorio `distDir/platform/`, **no en raíz**
 
 #### `TOOLKIT/design-tokens/scripts/validate-output.js`
+
 - Líneas 18-26: `EXPECTED_FILES` para plataforma `flat`:
   ```
   globals.css, variables.css, tailwind.config.js, tailwind.preset.js, theme.css,
@@ -176,6 +184,7 @@ async function writeVersionFile(project, outputDir, builtLevels) {
 - Línea 62: `platformResults.missing.push(expectedFile)` — los 5 archivos CSS/Tailwind faltan
 
 #### `TOOLKIT/design-tokens/package.json`
+
 - Línea 14: `"test": "node bin/build-tokens.js build --project example-fintech --all && node scripts/validate-output.js --project example-fintech"`
 - **Secuencia:** `build` → `validate-output` (sin paso intermedio de adaptadores)
 
@@ -193,20 +202,20 @@ El defecto CR-04 tiene **tres capas**:
 
 ### 3.4 Aspectos hipotéticos
 
-| Hipótesis | Estado | Razón |
-|-----------|--------|-------|
-| El adaptador `flat` debería generarse en `build` | ⚠️ Hipótesis | No hay documentación ni tests que especifiquen el comportamiento esperado |
-| Los archivos `flat` deberían ir en raíz o en subdirectorio | ⚠️ Hipótesis | `validate-output.js` espera raíz; adaptadores escriben subdirectorio |
-| CI Linux se comportaría diferente | ⚠️ Hipótesis | No hay entorno Linux/Node 20 para verificarlo |
+| Hipótesis                                                  | Estado       | Razón                                                                     |
+| ---------------------------------------------------------- | ------------ | ------------------------------------------------------------------------- |
+| El adaptador `flat` debería generarse en `build`           | ⚠️ Hipótesis | No hay documentación ni tests que especifiquen el comportamiento esperado |
+| Los archivos `flat` deberían ir en raíz o en subdirectorio | ⚠️ Hipótesis | `validate-output.js` espera raíz; adaptadores escriben subdirectorio      |
+| CI Linux se comportaría diferente                          | ⚠️ Hipótesis | No hay entorno Linux/Node 20 para verificarlo                             |
 
 ### 3.5 Alternativas de corrección (para autorización posterior)
 
-| Alternativa | Ventajas | Riesgos |
-|-------------|----------|---------|
-| Invocar `generateAdapters` desde `buildAllTokens` con plataforma `flat` | Completa el flujo `build → validate` | Requiere crear adaptador `flat` que no existe; puede cambiar salida esperada |
-| Crear adaptador `flat` en `adapters.js` | Genera los 7 archivos esperados | Nueva superficie de código no probada; comportamiento no especificado |
-| Cambiar `validate-output.js` para buscar en subdirectorio de plataforma | Se adapta a donde escriben los adaptadores | Cambia expectativas de validación; puede reducir rigurosidad |
-| Agregar paso `adapters` al script `test` de `package.json` | Ejecuta adaptadores antes de validar | Cambia secuencia de test; no resuelve que `build` no genere plataformas |
+| Alternativa                                                             | Ventajas                                   | Riesgos                                                                      |
+| ----------------------------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------- |
+| Invocar `generateAdapters` desde `buildAllTokens` con plataforma `flat` | Completa el flujo `build → validate`       | Requiere crear adaptador `flat` que no existe; puede cambiar salida esperada |
+| Crear adaptador `flat` en `adapters.js`                                 | Genera los 7 archivos esperados            | Nueva superficie de código no probada; comportamiento no especificado        |
+| Cambiar `validate-output.js` para buscar en subdirectorio de plataforma | Se adapta a donde escriben los adaptadores | Cambia expectativas de validación; puede reducir rigurosidad                 |
+| Agregar paso `adapters` al script `test` de `package.json`              | Ejecuta adaptadores antes de validar       | Cambia secuencia de test; no resuelve que `build` no genere plataformas      |
 
 ### 3.6 Pruebas de aceptación propuestas
 
@@ -219,10 +228,10 @@ El defecto CR-04 tiene **tres capas**:
 
 ## 4. CR-03 vs CR-04: capas distintas
 
-| CR | Capa afectada | Archivos clave | Naturaleza del defecto |
-|----|---------------|----------------|------------------------|
-| CR-03 | Herramienta de formateo (Prettier) | `.prettierrc`, `package.json`, working tree CRLF | Validador espera LF; Windows materializa CRLF; 188 archivos fallan |
-| CR-04 | Generador/validador de tokens | `build.js`, `adapters.js`, `validate-output.js` | `build` no genera plataformas `flat`; adaptador `flat` inexistente; desajuste de ubicación |
+| CR    | Capa afectada                      | Archivos clave                                   | Naturaleza del defecto                                                                     |
+| ----- | ---------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| CR-03 | Herramienta de formateo (Prettier) | `.prettierrc`, `package.json`, working tree CRLF | Validador espera LF; Windows materializa CRLF; 188 archivos fallan                         |
+| CR-04 | Generador/validador de tokens      | `build.js`, `adapters.js`, `validate-output.js`  | `build` no genera plataformas `flat`; adaptador `flat` inexistente; desajuste de ubicación |
 
 Ambos son defectos demostrados en el código, no problemas de contenido de archivos versionados (salvo CRLF materialización en CR-03, que es capa de SO, no de Git).
 

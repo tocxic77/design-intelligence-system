@@ -10,14 +10,14 @@
 
 ## 1. Preparación del worktree
 
-| Paso | Acción | Resultado |
-|------|--------|-----------|
-| 1 | Worktree aislado desde `897e31c` | `C:\temp\audit-phase2b`, detached HEAD, estado limpio |
-| 2 | Incorporar correcciones Fase 2A (2 archivos) | `SKILLS/art-direction/SKILL.md` (+`workflow`, +`changelog`); `SKILLS/art-direction/bin/art-direction.js` (6 `arrow-spacing`) |
-| 3 | Verificar limpieza antes de correcciones Fase 2B | `git diff --stat HEAD` mostraba solo los 2 archivos de Fase 2A |
-| 4 | Repositorio original intacto | No se tocó el working tree original ni sus 202 cambios existentes |
-| 5 | Dependencias instaladas | `pnpm install --frozen-lockfile` exit 0 |
-| 6 | Validaciones Fase 2A confirmadas | `lint` exit 0; `validate:standards` exit 0 |
+| Paso | Acción                                           | Resultado                                                                                                                    |
+| ---- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Worktree aislado desde `897e31c`                 | `C:\temp\audit-phase2b`, detached HEAD, estado limpio                                                                        |
+| 2    | Incorporar correcciones Fase 2A (2 archivos)     | `SKILLS/art-direction/SKILL.md` (+`workflow`, +`changelog`); `SKILLS/art-direction/bin/art-direction.js` (6 `arrow-spacing`) |
+| 3    | Verificar limpieza antes de correcciones Fase 2B | `git diff --stat HEAD` mostraba solo los 2 archivos de Fase 2A                                                               |
+| 4    | Repositorio original intacto                     | No se tocó el working tree original ni sus 202 cambios existentes                                                            |
+| 5    | Dependencias instaladas                          | `pnpm install --frozen-lockfile` exit 0                                                                                      |
+| 6    | Validaciones Fase 2A confirmadas                 | `lint` exit 0; `validate:standards` exit 0                                                                                   |
 
 **Entorno:** Windows, Node.js v26.13.0, pnpm 9.12.0. **Limitación:** no hay Docker, WSL2 ni Node 20. No se pudo reproducir el entorno de GitHub Actions (Linux, Node 20). Toda afirmación sobre CI es hipótesis no demostrada.
 
@@ -29,8 +29,8 @@
 
 ### 2.1 CR-03 — Prettier y finales de línea
 
-| Archivo | Cambio | Propósito |
-|---------|--------|-----------|
+| Archivo                  | Cambio                                  | Propósito                                                                                                                                                             |
+| ------------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.gitattributes` (nuevo) | `* text=auto eol=lf` + binarios `-text` | Fuerza LF en checkout en todas las plataformas, evitando que `autocrlf=true` en Windows materialice CRLF que rompe el regex de validadores y Prettier `endOfLine: lf` |
 
 **Causa raíz demostrada:** Los blobs Git almacenan LF (correcto), pero Windows materializa CRLF en el working tree (`autocrlf=true`). Prettier con `endOfLine: lf` y el regex `/^---\n/` de `validate-skills.js` esperan LF. `.gitattributes` con `eol=lf` garantiza que Git extraiga LF en todas las plataformas.
@@ -39,29 +39,31 @@
 
 ### 2.2 CR-04 — Design Tokens (plataforma `flat`)
 
-| Archivo | Cambio | Propósito |
-|---------|--------|-----------|
-| `TOOLKIT/design-tokens/src/adapters.js` | +caso `flat` en `generateAdapters` | Invoca `generateCSSAdapter`, `generateTailwindV3Adapter`, `generateTailwindV4Adapter` escribiendo en el directorio raíz de salida (`distDir`), no en subdirectorio |
-| `TOOLKIT/design-tokens/src/build.js` | +import `generateAdapters` | Importa el módulo de adaptadores |
-| `TOOLKIT/design-tokens/src/build.js` | +llamada `generateAdapters(['flat'])` en `buildAllTokens` | El comando `build` ahora genera la plataforma `flat` después de construir los niveles de tokens |
-| `TOOLKIT/design-tokens/src/build.js` | `platforms: []` → `platforms: ['flat']` en `writeVersionFile` | `version.json` registra la plataforma construida |
+| Archivo                                 | Cambio                                                        | Propósito                                                                                                                                                          |
+| --------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `TOOLKIT/design-tokens/src/adapters.js` | +caso `flat` en `generateAdapters`                            | Invoca `generateCSSAdapter`, `generateTailwindV3Adapter`, `generateTailwindV4Adapter` escribiendo en el directorio raíz de salida (`distDir`), no en subdirectorio |
+| `TOOLKIT/design-tokens/src/build.js`    | +import `generateAdapters`                                    | Importa el módulo de adaptadores                                                                                                                                   |
+| `TOOLKIT/design-tokens/src/build.js`    | +llamada `generateAdapters(['flat'])` en `buildAllTokens`     | El comando `build` ahora genera la plataforma `flat` después de construir los niveles de tokens                                                                    |
+| `TOOLKIT/design-tokens/src/build.js`    | `platforms: []` → `platforms: ['flat']` en `writeVersionFile` | `version.json` registra la plataforma construida                                                                                                                   |
 
 **Causa raíz demostrada (3 capas):**
+
 1. `buildAllTokens` nunca invocaba `generateAdapters`, por lo que ningún archivo de plataforma se generaba durante `build`
 2. No existía caso `flat` en `generateAdapters`
 3. Los adaptadores escriben en `distDir/platform/` (subdirectorio), pero `validate-output.js` espera los archivos `flat` en `distDir/` raíz
 
 El adaptador `flat` aprovecha generadores existentes:
+
 - `generateCSSAdapter` → `variables.css`
 - `generateTailwindV3Adapter` → `tailwind.config.js` + `tailwind.preset.js`
 - `generateTailwindV4Adapter` → `theme.css` + `globals.csv`
 
 ### 2.3 Correcciones Fase 2A (ya aprobadas, reincorporadas aquí)
 
-| Archivo | Cambio | Origen |
-|---------|--------|--------|
-| `SKILLS/art-direction/SKILL.md` | +`workflow` entry point, +`changelog` | Fase 2A C1 (CR-01 rectificado) |
-| `SKILLS/art-direction/bin/art-direction.js` | 3 líneas: espacios alrededor de `=>` | Fase 2A C2 (CR-02) |
+| Archivo                                     | Cambio                                | Origen                         |
+| ------------------------------------------- | ------------------------------------- | ------------------------------ |
+| `SKILLS/art-direction/SKILL.md`             | +`workflow` entry point, +`changelog` | Fase 2A C1 (CR-01 rectificado) |
+| `SKILLS/art-direction/bin/art-direction.js` | 3 líneas: espacios alrededor de `=>`  | Fase 2A C2 (CR-02)             |
 
 ---
 
@@ -69,12 +71,12 @@ El adaptador `flat` aprovecha generadores existentes:
 
 ### 3.1 Validaciones raíz
 
-| Validación | Comando | Errores | Warnings | Exit | Estado |
-|------------|---------|---------|----------|------|--------|
-| `validate:skills` | `pnpm run validate:skills` | **0** | 8 | 0 | ✅ PASS |
-| `lint` | `pnpm run lint` | **0** | 168 | 0 | ✅ PASS |
-| `validate:standards` | `pnpm run validate:standards` | **0** | 155 | 0 | ✅ PASS |
-| `format:check` | `pnpm run format:check` | — | 179 archivos | 1 | ⚠️ Véase pendientes |
+| Validación           | Comando                       | Errores | Warnings     | Exit | Estado              |
+| -------------------- | ----------------------------- | ------- | ------------ | ---- | ------------------- |
+| `validate:skills`    | `pnpm run validate:skills`    | **0**   | 8            | 0    | ✅ PASS             |
+| `lint`               | `pnpm run lint`               | **0**   | 168          | 0    | ✅ PASS             |
+| `validate:standards` | `pnpm run validate:standards` | **0**   | 155          | 0    | ✅ PASS             |
+| `format:check`       | `pnpm run format:check`       | —       | 179 archivos | 1    | ⚠️ Véase pendientes |
 
 **`validate:skills`:** 8/8 skills pasan. Los 8 warnings son "Reference not found" para workflows referenciados en `SKILLS/art-direction/references/` que no existen en el repo — son warnings preexistentes, no errores.
 
@@ -86,16 +88,17 @@ El adaptador `flat` aprovecha generadores existentes:
 
 ### 3.2 Test de toolkits (`test:all`)
 
-| Toolkit | Pruebas | Fallos | Exit | Estado |
-|---------|---------|--------|------|--------|
-| design-tokens | PASS | 0 | 0 | ✅ PASS (CR-04 corregido) |
-| image-research | 13/13 | 0 | 0 | ✅ PASS |
-| laravel-integration | 14/14 | 0 | 0 | ✅ PASS |
-| design-critique | 13/13 | 0 | 0 | ✅ PASS |
-| visual-qa | 9/9 | 0 | 0 | ✅ PASS |
-| **Total** | — | **0** | **0** | ✅ **PASS** |
+| Toolkit             | Pruebas | Fallos | Exit  | Estado                    |
+| ------------------- | ------- | ------ | ----- | ------------------------- |
+| design-tokens       | PASS    | 0      | 0     | ✅ PASS (CR-04 corregido) |
+| image-research      | 13/13   | 0      | 0     | ✅ PASS                   |
+| laravel-integration | 14/14   | 0      | 0     | ✅ PASS                   |
+| design-critique     | 13/13   | 0      | 0     | ✅ PASS                   |
+| visual-qa           | 9/9     | 0      | 0     | ✅ PASS                   |
+| **Total**           | —       | **0**  | **0** | ✅ **PASS**               |
 
 **`test:all` exit 0** — todas las pruebas de todos los toolkits pasan, incluyendo design-tokens con los 7 archivos `flat` generados correctamente:
+
 ```
 ✅ flat: globals.css, variables.css, tailwind.config.js, tailwind.preset.js, theme.css, contrast-metadata.json, version.json
 ```
@@ -104,10 +107,10 @@ El adaptador `flat` aprovecha generadores existentes:
 
 ## 4. Pendientes (no resueltos en esta fase)
 
-| ID | Descripción | Por qué está pendiente |
-|----|-------------|----------------------|
+| ID   | Descripción                                                                                                                      | Por qué está pendiente                                                                                                                                                                                       |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | P-01 | `format:check` falla en 179 archivos por diferencias de formato Prettier preexistentes (indentación, comillas, funciones flecha) | No son diferencias de finales de línea (CR-03 resuelto). Corregirlas requeriría `prettier --write` en 179 files — modificación masiva no autorizada, fuera del alcance de CR-03. No se reduce la validación. |
-| P-02 | No se pudo reproducir en Linux/Node 20 | No hay Docker, WSL2 ni Node 20 disponibles. No se declara equivalencia con CI. |
+| P-02 | No se pudo reproducir en Linux/Node 20                                                                                           | No hay Docker, WSL2 ni Node 20 disponibles. No se declara equivalencia con CI.                                                                                                                               |
 
 ---
 
@@ -129,10 +132,10 @@ El adaptador `flat` aprovecha generadores existentes:
 
 Se confirma expresamente que se resolvió **únicamente CR-03 y CR-04**:
 
-| CR | Corrección | Archivos | ¿Verificado? |
-|----|------------|----------|--------------|
-| CR-03 | `.gitattributes` con `eol=lf`; working tree normalizado a LF | `.gitattributes` (nuevo) | Sí — `format:check` pasó de 188 a 179 archivos fallando; los 9 resueltos fueron por CRLF→LF |
-| CR-04 | Adaptador `flat` + invocación en `build` + `platforms` en `version.json` | `adapters.js`, `build.js` | Sí — `test:all` exit 0, todos los toolkits pasan |
+| CR    | Corrección                                                               | Archivos                  | ¿Verificado?                                                                                |
+| ----- | ------------------------------------------------------------------------ | ------------------------- | ------------------------------------------------------------------------------------------- |
+| CR-03 | `.gitattributes` con `eol=lf`; working tree normalizado a LF             | `.gitattributes` (nuevo)  | Sí — `format:check` pasó de 188 a 179 archivos fallando; los 9 resueltos fueron por CRLF→LF |
+| CR-04 | Adaptador `flat` + invocación en `build` + `platforms` en `version.json` | `adapters.js`, `build.js` | Sí — `test:all` exit 0, todos los toolkits pasan                                            |
 
 Las diferencias de formato Prettier preexistentes (179 archivos) quedan documentadas como P-01 y no se modificaron.
 
@@ -151,6 +154,7 @@ Las diferencias de formato Prettier preexistentes (179 archivos) quedan document
 ## 8. Siguientes pasos (Fase 3, pendientes de instrucciones)
 
 La Fase 2 queda cerrada. Al iniciar Fase 3, se sugiere:
+
 1. Decidir si abordar P-01 (formato Prettier en 179 archivos) mediante `prettier --write` o manteniendo el estado actual.
 2. Decidir si abordar P-02 (reproducir en Linux/Node 20 para verificar CI).
 3. No iniciar Fase 3 sin instrucciones explícitas.
