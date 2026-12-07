@@ -1,191 +1,195 @@
-name: "Source and Evaluate Assets"
-version: "1.0.0"
-description: "Search, evaluate, and select images from approved free sources"
-category: "image-research"
-phase: "design"
-estimatedTime: "2-4 hours"
+name: 'Source and Evaluate Assets'
+version: '1.0.0'
+description: 'Search, evaluate, and select images from approved free sources'
+category: 'image-research'
+phase: 'design'
+estimatedTime: '2-4 hours'
 prerequisites:
-  - "direction.md complete (visual world, moments defined)"
-  - "Signature moments identified (from art-direction)"
-  - "Project tokens available (for color matching)"
+  - 'direction.md complete (visual world, moments defined)'
+  - 'Signature moments identified (from art-direction)'
+  - 'Project tokens available (for color matching)'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "moments"
-    type: "array"
+  - name: 'moments'
+    type: 'array'
     items:
-      type: "object"
+      type: 'object'
       properties:
-        name: { type: "string" }
-        visualTreatment: { type: "object" }
-        imageQueries: { type: "array", items: { type: "string" } }
+        name: { type: 'string' }
+        visualTreatment: { type: 'object' }
+        imageQueries: { type: 'array', items: { type: 'string' } }
     required: true
 
 steps:
-  - id: "1"
-    name: "Query Formulation"
-    description: "Create search queries for each moment"
-    type: "analysis"
+  - id: '1'
+    name: 'Query Formulation'
+    description: 'Create search queries for each moment'
+    type: 'analysis'
     instructions:
-      - "For each moment, extract imageQueries from art-direction output"
-      - "Enhance queries with visual world keywords:"
-      - "  Metaphor terms (book, workspace, canvas, etc.)"
-      - "  Material terms (paper, glass, metal, fabric)"
-      - "  Atmosphere terms (natural light, golden hour, cool daylight)"
-      - "  Color terms (project accent hue, neutral ramp tones)"
-      - "  Style terms (minimal, editorial, isometric, documentary)"
-      - "Generate 3-5 query variations per moment"
+      - 'For each moment, extract imageQueries from art-direction output'
+      - 'Enhance queries with visual world keywords:'
+      - '  Metaphor terms (book, workspace, canvas, etc.)'
+      - '  Material terms (paper, glass, metal, fabric)'
+      - '  Atmosphere terms (natural light, golden hour, cool daylight)'
+      - '  Color terms (project accent hue, neutral ramp tones)'
+      - '  Style terms (minimal, editorial, isometric, documentary)'
+      - 'Generate 3-5 query variations per moment'
     output:
       queries:
-        type: "array"
+        type: 'array'
         items:
-          type: "object"
+          type: 'object'
           properties:
-            moment: { type: "string" }
-            query: { type: "string" }
-            source: { type: "string", enum: ["unsplash", "pexels", "pixabay", "openverse", "wikimedia", "github"] }
-            filters: { type: "object" }
+            moment: { type: 'string' }
+            query: { type: 'string' }
+            source:
+              {
+                type: 'string',
+                enum: ['unsplash', 'pexels', 'pixabay', 'openverse', 'wikimedia', 'github'],
+              }
+            filters: { type: 'object' }
 
-  - id: "2"
-    name: "Multi-Source Search"
-    description: "Search all 6 approved sources"
-    type: "search"
+  - id: '2'
+    name: 'Multi-Source Search'
+    description: 'Search all 6 approved sources'
+    type: 'search'
     instructions:
-      - "For each query, search across sources with priority:"
-      - "  1. Unsplash (highest quality photos)"
-      - "  2. Pexels (strong lifestyle/business)"
-      - "  3. Pixabay (illustrations, vectors)"
-      - "  4. Openverse (cultural, CC licensed)"
-      - "  5. Wikimedia (diagrams, educational)"
-      - "  6. GitHub (open-source illustrations)"
-      - "Apply filters: orientation, min width, color, license"
-      - "Collect 20-30 candidates per query"
-      - "Store results with source metadata"
+      - 'For each query, search across sources with priority:'
+      - '  1. Unsplash (highest quality photos)'
+      - '  2. Pexels (strong lifestyle/business)'
+      - '  3. Pixabay (illustrations, vectors)'
+      - '  4. Openverse (cultural, CC licensed)'
+      - '  5. Wikimedia (diagrams, educational)'
+      - '  6. GitHub (open-source illustrations)'
+      - 'Apply filters: orientation, min width, color, license'
+      - 'Collect 20-30 candidates per query'
+      - 'Store results with source metadata'
     output:
       candidates:
-        type: "array"
+        type: 'array'
         items:
-          type: "object"
+          type: 'object'
           properties:
-            moment: { type: "string" }
-            source: { type: "string" }
-            url: { type: "string" }
-            downloadUrl: { type: "string" }
-            license: { type: "string" }
-            width: { type: "number" }
-            height: { type: "number" }
-            creator: { type: "object" }
+            moment: { type: 'string' }
+            source: { type: 'string' }
+            url: { type: 'string' }
+            downloadUrl: { type: 'string' }
+            license: { type: 'string' }
+            width: { type: 'number' }
+            height: { type: 'number' }
+            creator: { type: 'object' }
 
-  - id: "3"
-    name: "License Verification"
-    description: "Verify every candidate license for commercial use"
-    type: "validation"
+  - id: '3'
+    name: 'License Verification'
+    description: 'Verify every candidate license for commercial use'
+    type: 'validation'
     instructions:
-      - "Check license against verification matrix:"
-      - "  ✅ Unsplash / Pexels / Pixabay / CC0 = APPROVED"
-      - "  ⚠️ CC BY / CC BY-SA = APPROVED (attribution required)"
-      - "  ❌ CC BY-NC = REJECT (non-commercial)"
-      - "  ❌ CC BY-ND = REJECT (no derivatives)"
-      - "  ❌ GPL / Viral = REJECT (unless project compatible)"
-      - "  ❌ No license / Custom = REJECT (verify manually)"
-      - "Flag trademarked content (logos, brands, recognizable people)"
-      - "Verify model releases for recognizable people (commercial use)"
-      - "Document license decision per candidate"
+      - 'Check license against verification matrix:'
+      - '  ✅ Unsplash / Pexels / Pixabay / CC0 = APPROVED'
+      - '  ⚠️ CC BY / CC BY-SA = APPROVED (attribution required)'
+      - '  ❌ CC BY-NC = REJECT (non-commercial)'
+      - '  ❌ CC BY-ND = REJECT (no derivatives)'
+      - '  ❌ GPL / Viral = REJECT (unless project compatible)'
+      - '  ❌ No license / Custom = REJECT (verify manually)'
+      - 'Flag trademarked content (logos, brands, recognizable people)'
+      - 'Verify model releases for recognizable people (commercial use)'
+      - 'Document license decision per candidate'
     output:
       verified:
-        type: "array"
+        type: 'array'
         items:
-          type: "object"
+          type: 'object'
           properties:
-            candidate: { type: "object" }
-            licenseStatus: { type: "string", enum: ["approved", "rejected", "manual-review"] }
-            attributionRequired: { type: "boolean" }
-            shareAlike: { type: "boolean" }
-            trademarkRisk: { type: "string", enum: ["none", "low", "high"] }
-            notes: { type: "string" }
+            candidate: { type: 'object' }
+            licenseStatus: { type: 'string', enum: ['approved', 'rejected', 'manual-review'] }
+            attributionRequired: { type: 'boolean' }
+            shareAlike: { type: 'boolean' }
+            trademarkRisk: { type: 'string', enum: ['none', 'low', 'high'] }
+            notes: { type: 'string' }
 
-  - id: "4"
-    name: "Quality & Relevance Scoring"
-    description: "Score approved candidates"
-    type: "evaluation"
+  - id: '4'
+    name: 'Quality & Relevance Scoring'
+    description: 'Score approved candidates'
+    type: 'evaluation'
     instructions:
-      - "Score each approved candidate 1-5:"
-      - "  Relevance: Matches moment visual treatment, metaphor, palette"
-      - "  Quality: Resolution, sharpness, composition, color harmony"
-      - "  Technical: Format, color space, compression artifacts"
-      - "  Uniqueness: Not generic stock feel, distinctive"
-      - "  Negative Space: Room for text/UI overlay if needed"
-      - "Calculate composite score: (Relevance × 2 + Quality + Technical + Uniqueness) / 5"
-      - "Select top 3 per moment"
+      - 'Score each approved candidate 1-5:'
+      - '  Relevance: Matches moment visual treatment, metaphor, palette'
+      - '  Quality: Resolution, sharpness, composition, color harmony'
+      - '  Technical: Format, color space, compression artifacts'
+      - '  Uniqueness: Not generic stock feel, distinctive'
+      - '  Negative Space: Room for text/UI overlay if needed'
+      - 'Calculate composite score: (Relevance × 2 + Quality + Technical + Uniqueness) / 5'
+      - 'Select top 3 per moment'
     output:
       scored:
-        type: "array"
+        type: 'array'
         items:
-          type: "object"
+          type: 'object'
           properties:
-            candidate: { type: "object" }
-            relevance: { type: "number", minimum: 1, maximum: 5 }
-            quality: { type: "number", minimum: 1, maximum: 5 }
-            technical: { type: "number", minimum: 1, maximum: 5 }
-            uniqueness: { type: "number", minimum: 1, maximum: 5 }
-            composite: { type: "number" }
-            rank: { type: "number" }
+            candidate: { type: 'object' }
+            relevance: { type: 'number', minimum: 1, maximum: 5 }
+            quality: { type: 'number', minimum: 1, maximum: 5 }
+            technical: { type: 'number', minimum: 1, maximum: 5 }
+            uniqueness: { type: 'number', minimum: 1, maximum: 5 }
+            composite: { type: 'number' }
+            rank: { type: 'number' }
 
-  - id: "5"
-    name: "Asset Selection"
-    description: "Final selection with rationale"
-    type: "decision"
+  - id: '5'
+    name: 'Asset Selection'
+    description: 'Final selection with rationale'
+    type: 'decision'
     instructions:
-      - "For each moment, select primary + 1-2 alternates"
-      - "Document selection rationale"
-      - "Note any required edits (crop, color grade, composite)"
-      - "Assign asset IDs"
-      - "Update moment specs with selected asset references"
+      - 'For each moment, select primary + 1-2 alternates'
+      - 'Document selection rationale'
+      - 'Note any required edits (crop, color grade, composite)'
+      - 'Assign asset IDs'
+      - 'Update moment specs with selected asset references'
     output:
       selected:
-        type: "array"
+        type: 'array'
         items:
-          type: "object"
+          type: 'object'
           properties:
-            moment: { type: "string" }
-            primary: { type: "object" }
-            alternates: { type: "array" }
-            rationale: { type: "string" }
-            editsNeeded: { type: "array" }
+            moment: { type: 'string' }
+            primary: { type: 'object' }
+            alternates: { type: 'array' }
+            rationale: { type: 'string' }
+            editsNeeded: { type: 'array' }
 
-  - id: "6"
-    name: "Metadata Registration"
-    description: "Create metadata records for selected assets"
-    type: "documentation"
+  - id: '6'
+    name: 'Metadata Registration'
+    description: 'Create metadata records for selected assets'
+    type: 'documentation'
     instructions:
-      - "For each selected asset, create metadata.json per schema"
-      - "Include: source, URLs, license, attribution, technical specs"
-      - "Record evaluation scores and selection rationale"
-      - "Link to moment and project"
-      - "Save to assets/metadata/{asset-id}.json"
+      - 'For each selected asset, create metadata.json per schema'
+      - 'Include: source, URLs, license, attribution, technical specs'
+      - 'Record evaluation scores and selection rationale'
+      - 'Link to moment and project'
+      - 'Save to assets/metadata/{asset-id}.json'
     output:
-      metadataFiles: { type: "array", items: { type: "string" } }
+      metadataFiles: { type: 'array', items: { type: 'string' } }
 
 outputs:
-  - name: "assetSelection"
-    type: "object"
+  - name: 'assetSelection'
+    type: 'object'
     properties:
-      selected: { type: "array" }
-      metadata: { type: "array" }
-      rejections: { type: "array" }
+      selected: { type: 'array' }
+      metadata: { type: 'array' }
+      rejections: { type: 'array' }
 
 acceptanceCriteria:
-  - "All moments have at least 1 primary asset selected"
-  - "All selected assets have verified commercial licenses"
-  - "No NC, ND, or viral licenses in selection"
-  - "Attribution recorded for CC BY/CC BY-SA assets"
-  - "Metadata files created for all selected assets"
-  - "Top 3 candidates scored per moment"
-  - "Selection rationale documented"
+  - 'All moments have at least 1 primary asset selected'
+  - 'All selected assets have verified commercial licenses'
+  - 'No NC, ND, or viral licenses in selection'
+  - 'Attribution recorded for CC BY/CC BY-SA assets'
+  - 'Metadata files created for all selected assets'
+  - 'Top 3 candidates scored per moment'
+  - 'Selection rationale documented'
 
 references:
-  - "SKILLS/image-research/references/source-evaluation.md"
-  - "SKILLS/art-direction/references/visual-world.md"
-  - "SKILLS/art-direction/workflows/define-moments.yaml"
+  - 'SKILLS/image-research/references/source-evaluation.md'
+  - 'SKILLS/art-direction/references/visual-world.md'
+  - 'SKILLS/art-direction/workflows/define-moments.yaml'

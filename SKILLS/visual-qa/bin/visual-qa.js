@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Visual QA Skill CLI
- * 
+ *
  * 13 inspection capabilities, 3 browsers × 4 breakpoints, regression testing
  */
 
@@ -21,16 +21,20 @@ program
   .requiredOption('-p, --project <name>', 'Project system name')
   .requiredOption('-u, --url <url>', 'URL to inspect')
   .option('--browsers <list>', 'Browsers (chromium,firefox,webkit)', 'chromium,firefox,webkit')
-  .option('--breakpoints <list>', 'Breakpoints (mobile,tablet,desktop,wide)', 'mobile,tablet,desktop,wide')
+  .option(
+    '--breakpoints <list>',
+    'Breakpoints (mobile,tablet,desktop,wide)',
+    'mobile,tablet,desktop,wide'
+  )
   .option('--capabilities <list>', 'Capabilities to run (default: all)', 'all')
   .option('--output <path>', 'Output report path', 'visual-qa-report.json')
-  .action(async (options) => {
+  .action(async options => {
     console.log(chalk.cyan('🔍 Visual QA: Full Inspection'));
     console.log(chalk.gray(`Project: ${options.project}`));
     console.log(chalk.gray(`URL: ${options.url}`));
     console.log(chalk.gray(`Browsers: ${options.browsers}`));
     console.log(chalk.gray(`Breakpoints: ${options.breakpoints}`));
-    
+
     const capabilities = [
       '1. Computed Styles - Token compliance',
       '2. Geometry - Bounding boxes, viewport',
@@ -44,22 +48,22 @@ program
       '10. Overlaps - Intersection, z-index',
       '11. Responsive - 4 breakpoints',
       '12. Accessibility - axe-core WCAG AA',
-      '13. Visual Regression - pixelmatch'
+      '13. Visual Regression - pixelmatch',
     ];
-    
+
     console.log(chalk.yellow('\n📋 13 Inspection Capabilities:'));
     capabilities.forEach(c => console.log(`  ${c}`));
-    
+
     console.log(chalk.yellow('\n📋 Browser × Breakpoint Matrix (12 combos):'));
     ['chromium', 'firefox', 'webkit'].forEach(browser => {
       console.log(`  ${browser}: mobile(375), tablet(768), desktop(1280), wide(1536)`);
     });
-    
+
     console.log(chalk.yellow('\n📋 Special Modes:'));
     console.log('  - prefers-reduced-motion: reduce');
     console.log('  - prefers-contrast: more (forced-colors)');
     console.log('  - prefers-color-scheme: dark');
-    
+
     console.log(chalk.green('\n✅ Inspection loaded.'));
   });
 
@@ -72,24 +76,24 @@ program
   .option('--threshold <num>', 'Max diff percent', '0.1')
   .option('--update-baseline', 'Update baseline for approved changes')
   .option('--approve <ids>', 'Comma-separated finding IDs to approve')
-  .action(async (options) => {
+  .action(async options => {
     console.log(chalk.cyan('🔄 Visual QA: Regression Test'));
     console.log(chalk.gray(`Project: ${options.project}`));
     console.log(chalk.gray(`Baseline: ${options.baseline}`));
     console.log(chalk.gray(`Threshold: ${options.threshold}%`));
-    
+
     console.log(chalk.yellow('\n📋 Thresholds:'));
     console.log('  Component fixtures: 0.05%');
     console.log('  Page screenshots: 0.1%');
     console.log('  Cross-browser: 0.2%');
-    
+
     console.log(chalk.yellow('\n📋 Workflow:'));
     console.log('  1. Load baselines from git reference');
     console.log('  2. Capture current screenshots');
     console.log('  3. pixelmatch comparison');
     console.log('  4. Classify: Intentional / Defect / Noise');
     console.log('  5. Update baseline (if --update-baseline --approve)');
-    
+
     console.log(chalk.green('\n✅ Regression test loaded.'));
   });
 
@@ -100,11 +104,11 @@ program
   .option('--url <url>', 'Fixture server URL', 'http://localhost:3000')
   .option('--fixtures <list>', 'Fixtures to test')
   .option('--broken', 'Test broken fixture for QA validation')
-  .action(async (options) => {
+  .action(async options => {
     console.log(chalk.cyan('🧪 Visual QA: Fixture Tests'));
     console.log(chalk.gray(`Project: ${options.project}`));
     console.log(chalk.gray(`URL: ${options.url}`));
-    
+
     const fixtures = [
       'button (7 variants × 5 sizes × 6 states)',
       'input (4 states)',
@@ -115,12 +119,12 @@ program
       'grid (4 cols × 6 gaps)',
       'stack (2 dirs × 5 gaps)',
       'navigation (3 breakpoints)',
-      'modal, toast, data-table, form-field'
+      'modal, toast, data-table, form-field',
     ];
-    
+
     console.log(chalk.yellow('\n📋 Fixtures:'));
     fixtures.forEach(f => console.log(`  ${f}`));
-    
+
     if (options.broken) {
       console.log(chalk.yellow('\n📋 Broken Fixture - 8 Deliberate Defects:'));
       console.log('  1. Horizontal overflow (420px > 375px)');
@@ -133,7 +137,7 @@ program
       console.log('  8. Hardcoded padding 12px vs token 16px');
       console.log('\n  ALL 8 MUST BE DETECTED WITH CONFIDENCE ≥ 0.9');
     }
-    
+
     console.log(chalk.green('\n✅ Fixture test loaded.'));
   });
 
@@ -145,9 +149,9 @@ program
   .option('--branch <name>', 'Branch name', 'main')
   .option('--tag <name>', 'Tag name (for releases)')
   .option('--approve <ids>', 'Finding IDs to approve')
-  .action(async (options) => {
+  .action(async options => {
     console.log(chalk.cyan('📸 Visual QA: Baseline Management'));
-    
+
     if (options.create) {
       console.log(chalk.gray(`Creating baseline for branch: ${options.branch}`));
     }
@@ -157,7 +161,7 @@ program
     if (options.tag) {
       console.log(chalk.gray(`Creating release baseline for tag: ${options.tag}`));
     }
-    
+
     console.log(chalk.green('\n✅ Baseline management loaded.'));
   });
 

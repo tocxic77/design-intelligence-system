@@ -7,6 +7,7 @@ Blade components are the **building blocks** of the Laravel implementation. They
 ## Component Architecture
 
 ### Directory Structure
+
 ```
 resources/views/components/
 ├── ui/              # Primitives (atomic)
@@ -41,6 +42,7 @@ resources/views/components/
 Every component follows this contract:
 
 ### 1. Props Declaration
+
 ```blade
 @props([
     'variant' => 'default',
@@ -52,6 +54,7 @@ Every component follows this contract:
 ```
 
 ### 2. Variant Configuration (Token-Driven)
+
 ```php
 <?php
 $variants = [
@@ -77,6 +80,7 @@ $sizeClass = $sizeClasses[$size] ?? $sizeClasses['md'];
 ```
 
 ### 3. Root Element with Attributes
+
 ```blade
 <button
     class="{{ $variantClass }} {{ $sizeClass }} rounded-comp border border-solid transition-colors duration-fast focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-primary disabled:opacity-50 disabled:cursor-not-allowed {{ $class }}"
@@ -89,6 +93,7 @@ $sizeClass = $sizeClasses[$size] ?? $sizeClasses['md'];
 ## Token Consumption Patterns
 
 ### CSS Custom Properties (Tailwind v4 / No Tailwind)
+
 ```blade
 <div class="card" style="
     --card-bg: var(--color-background-primary);
@@ -99,6 +104,7 @@ $sizeClass = $sizeClasses[$size] ?? $sizeClasses['md'];
 ```
 
 ### Tailwind v3 Utilities (Mapped to Tokens)
+
 ```blade
 <!-- Spacing -->
 <p class="p-comp-md">     <!-- padding: var(--spacing-component-md) -->
@@ -125,6 +131,7 @@ $sizeClass = $sizeClasses[$size] ?? $sizeClasses['md'];
 ```
 
 ### Tailwind v4 (@theme)
+
 ```blade
 <!-- Direct token usage via @theme -->
 <div class="bg-bg-primary text-text-primary rounded-comp">
@@ -133,6 +140,7 @@ $sizeClass = $sizeClasses[$size] ?? $sizeClasses['md'];
 ## Component Examples
 
 ### Button (UI Primitive)
+
 ```blade
 {{-- resources/views/components/ui/button.blade.php --}}
 @props([
@@ -183,6 +191,7 @@ $baseClasses = 'inline-flex items-center justify-center font-medium rounded-comp
 ```
 
 ### Input (UI Primitive)
+
 ```blade
 {{-- resources/views/components/ui/input.blade.php --}}
 @props([
@@ -216,7 +225,7 @@ $ariaDescribedBy = $describedBy ? implode(' ', $describedBy) : null;
             @endif
         </label>
     @endif
-    
+
     <input
         type="{{ $type }}"
         id="{{ $inputId }}"
@@ -238,13 +247,13 @@ $ariaDescribedBy = $describedBy ? implode(' ', $describedBy) : null;
             {{ $class }}"
         {{ $attributes }}
     />
-    
+
     @if($error)
         <p id="{{ $inputId }}-error" class="mt-comp-xs text-body-sm text-status-error" role="alert">
             {{ $error }}
         </p>
     @endif
-    
+
     @if($hint && !$error)
         <p id="{{ $inputId }}-hint" class="mt-comp-xs text-body-sm text-text-muted">
             {{ $hint }}
@@ -254,6 +263,7 @@ $ariaDescribedBy = $describedBy ? implode(' ', $describedBy) : null;
 ```
 
 ### Card (Composite)
+
 ```blade
 {{-- resources/views/components/composite/card.blade.php --}}
 @props([
@@ -285,8 +295,8 @@ $paddings = [
 $variantClass = $variants[$variant] ?? $variants['default'];
 $paddingClass = $paddings[$padding] ?? $paddings['md'];
 
-$interactiveClass = $interactive || $variant === 'interactive' 
-    ? 'hover:shadow-elev-2 transition-shadow duration-fast cursor-pointer' 
+$interactiveClass = $interactive || $variant === 'interactive'
+    ? 'hover:shadow-elev-2 transition-shadow duration-fast cursor-pointer'
     : '';
 ?>
 
@@ -299,6 +309,7 @@ $interactiveClass = $interactive || $variant === 'interactive'
 ```
 
 ### Container (Layout)
+
 ```blade
 {{-- resources/views/components/layout/container.blade.php --}}
 @props([
@@ -324,6 +335,7 @@ $sizeClass = $sizes[$size] ?? $sizes['standard'];
 ```
 
 ### Grid (Layout)
+
 ```blade
 {{-- resources/views/components/layout/grid.blade.php --}}
 @props([
@@ -363,6 +375,7 @@ if ($responsive) {
 ```
 
 ### Stack (Layout)
+
 ```blade
 {{-- resources/views/components/layout/stack.blade.php --}}
 @props([
@@ -400,6 +413,7 @@ $alignClass = $alignClasses[$align] ?? $alignClasses['stretch'];
 ```
 
 ### Form Field (Composite)
+
 ```blade
 {{-- resources/views/components/composite/form-field.blade.php --}}
 @props([
@@ -419,11 +433,11 @@ $alignClass = $alignClasses[$align] ?? $alignClasses['stretch'];
             @endif
         </label>
     @endif
-    
+
     <div class="relative">
         {{ $slot }}
     </div>
-    
+
     @if($error)
         <p class="mt-comp-xs text-body-sm text-status-error" role="alert">
             {{ $error }}
@@ -437,6 +451,7 @@ $alignClass = $alignClasses[$align] ?? $alignClasses['stretch'];
 ```
 
 ### Modal (Composite)
+
 ```blade
 {{-- resources/views/components/composite/modal.blade.php --}}
 @props([
@@ -460,14 +475,14 @@ $sizeClass = $sizes[$size] ?? $sizes['md'];
 ?>
 
 @if($open)
-    <div class="fixed inset-0 z-modal-backdrop flex items-center justify-center p-comp-md" 
+    <div class="fixed inset-0 z-modal-backdrop flex items-center justify-center p-comp-md"
          role="dialog" aria-modal="true" aria-labelledby="{{ $title ? 'modal-title' : null }}">
         <!-- Backdrop -->
-        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" 
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"
              wire:click="$dispatch('close-modal')"></div>
-        
+
         <!-- Modal -->
-        <div class="relative w-full {{ $sizeClass }} bg-bg-primary rounded-comp-lg shadow-elev-4 
+        <div class="relative w-full {{ $sizeClass }} bg-bg-primary rounded-comp-lg shadow-elev-4
                     animate-in fade-in-0 zoom-in-95 duration-fast {{ $class }}">
             @if($title || $closeable)
                 <div class="flex items-center justify-between p-comp-md border-b border-border-default">
@@ -477,9 +492,9 @@ $sizeClass = $sizes[$size] ?? $sizes['md'];
                         </h2>
                     @endif
                     @if($closeable)
-                        <button 
+                        <button
                             wire:click="$dispatch('close-modal')"
-                            class="p-comp-xs text-text-muted hover:text-text-primary 
+                            class="p-comp-xs text-text-muted hover:text-text-primary
                                    rounded-comp hover:bg-bg-tertiary transition-colors duration-fast
                                    focus:outline-none focus:ring-2 focus:ring-accent-primary"
                             aria-label="Close modal"
@@ -489,7 +504,7 @@ $sizeClass = $sizes[$size] ?? $sizes['md'];
                     @endif
                 </div>
             @endif
-            
+
             <div class="p-comp-md">
                 {{ $slot }}
             </div>
@@ -500,16 +515,16 @@ $sizeClass = $sizes[$size] ?? $sizes['md'];
 
 ## Anti-Patterns
 
-| Anti-Pattern | Problem | Fix |
-|--------------|---------|-----|
-| Hardcoded colors | `bg-blue-500` | Use `bg-accent-primary` |
-| Hardcoded spacing | `p-4` | Use `p-comp-md` |
-| Hardcoded radius | `rounded-lg` | Use `rounded-comp` |
-| Inline styles for tokens | `style="color: #2563eb"` | Use utility or CSS var |
-| Missing focus states | No `:focus-visible` | Always include focus ring |
-| No disabled states | Inaccessible | Add `disabled:opacity-50` |
-| Props without defaults | Errors when omitted | Always provide defaults |
-| Slot without fallback | Empty components | Design for empty slots |
+| Anti-Pattern             | Problem                  | Fix                       |
+| ------------------------ | ------------------------ | ------------------------- |
+| Hardcoded colors         | `bg-blue-500`            | Use `bg-accent-primary`   |
+| Hardcoded spacing        | `p-4`                    | Use `p-comp-md`           |
+| Hardcoded radius         | `rounded-lg`             | Use `rounded-comp`        |
+| Inline styles for tokens | `style="color: #2563eb"` | Use utility or CSS var    |
+| Missing focus states     | No `:focus-visible`      | Always include focus ring |
+| No disabled states       | Inaccessible             | Add `disabled:opacity-50` |
+| Props without defaults   | Errors when omitted      | Always provide defaults   |
+| Slot without fallback    | Empty components         | Design for empty slots    |
 
 ## Validation Rules
 

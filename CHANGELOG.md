@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2026-12-04
 
 ### Added
+
 - **Architecture**: Complete portable design intelligence system structure
 - **Skills (7)**: design-intelligence, art-direction, ui-ux-design, design-system-architect, visual-qa, laravel-design-implementation, image-research
 - **Toolkit (4 packages)**: visual-qa, design-tokens, image-research, laravel-integration
@@ -20,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Documentation**: Comprehensive README with quick start guides
 
 ### Standards Established
+
 - **Token Levels**: Primitive → Semantic → Component three-level architecture with DTCG format
 - **Tailwind Dual Adapters**: v3 (JS config) + v4 (CSS-first @theme) from same semantic tokens
 - **Visual QA Protocol**: 13 inspection capabilities with diagnosis reports (evidence, confidence, cause, fix)
@@ -29,12 +31,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Portability**: Idempotent installers, config protection, rollback, credential isolation
 
 ### Integrated from Phase 1 Labs
+
 - **visual-qa-lab**: 48 passing tests (8 browsers × 6 capabilities) → TOOLKIT/visual-qa
 - **design-tokens-lab**: 4 projects × 5 platforms (CSS, Tailwind, JS, JSON, SCSS) → TOOLKIT/design-tokens
 - **FIGMA_MCP_EVALUATION.md** → STANDARDS/ (referenced)
 - **FASE_1_INFORME_EJECUCION.md** → CHANGELOG history
 
 ### Security & Compliance
+
 - Zero credentials in repository
 - USD 0 budget enforced (no paid services, no commercial APIs)
 - All dependencies open source with permissive licenses
@@ -46,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned for 1.1.0
+
 - Skill implementations (SKILL.md + workflows for all 7 skills)
 - Toolkit package implementations:
   - visual-qa: diagnosis engine, confidence scoring, HTML/Markdown reporters
@@ -57,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Standards: MCP configuration guide
 
 ### Planned for 1.2.0
+
 - Design Critique Engine: automated rubric scoring from Visual QA findings
 - Image Research: batch optimization pipeline, CDN upload helpers
 - Laravel Integration: component library starter kit (UI + Layout + Composite)
@@ -67,15 +73,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Migration Notes
 
 ### From Phase 1 Labs
+
 If you were using the original labs directly:
 
-| Old Path | New Path |
-|----------|----------|
-| `visual-qa-lab/` | `design-intelligence-system/TOOLKIT/visual-qa/` |
-| `design-tokens-lab/` | `design-intelligence-system/TOOLKIT/design-tokens/` |
-| `visual-qa-lab/tests/utils/visual-qa.js` | `TOOLKIT/visual-qa/src/inspector.js` (refactored) |
-| `design-tokens-lab/style-dictionary.config.js` | `TOOLKIT/design-tokens/style-dictionary.config.js` |
-| `design-tokens-lab/tokens/core/*.dtcg.json` | `TOOLKIT/design-tokens/tokens/primitive/*.dtcg.json` + `semantic/*.dtcg.json` |
-| `design-tokens-lab/tokens/projects/*.dtcg.json` | `PROJECT_SYSTEMS/*/tokens.dtcg.json` |
+| Old Path                                        | New Path                                                                      |
+| ----------------------------------------------- | ----------------------------------------------------------------------------- |
+| `visual-qa-lab/`                                | `design-intelligence-system/TOOLKIT/visual-qa/`                               |
+| `design-tokens-lab/`                            | `design-intelligence-system/TOOLKIT/design-tokens/`                           |
+| `visual-qa-lab/tests/utils/visual-qa.js`        | `TOOLKIT/visual-qa/src/inspector.js` (refactored)                             |
+| `design-tokens-lab/style-dictionary.config.js`  | `TOOLKIT/design-tokens/style-dictionary.config.js`                            |
+| `design-tokens-lab/tokens/core/*.dtcg.json`     | `TOOLKIT/design-tokens/tokens/primitive/*.dtcg.json` + `semantic/*.dtcg.json` |
+| `design-tokens-lab/tokens/projects/*.dtcg.json` | `PROJECT_SYSTEMS/*/tokens.dtcg.json`                                          |
 
 The original labs at `../visual-qa-lab/` and `../design-tokens-lab/` are **preserved unchanged** — this system integrates them as toolkit packages.

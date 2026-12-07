@@ -14,38 +14,46 @@ const COMPONENT_CATEGORIES = {
   ui: ['button', 'input', 'badge', 'avatar', 'icon', 'spinner'],
   layout: ['container', 'grid', 'stack', 'section', 'divider'],
   composite: ['card', 'formField', 'dataTable', 'navigation', 'modal', 'toast'],
-  forms: ['select', 'checkbox', 'radio', 'textarea']
+  forms: ['select', 'checkbox', 'radio', 'textarea'],
 };
 
 export async function generateComponents(options) {
   const { project, outputDir } = options;
-  
+
   const rootDir = path.join(__dirname, '..', '..', '..');
   const projectDir = path.join(rootDir, 'PROJECT_SYSTEMS', project);
-  const tokenDir = path.join(rootDir, 'TOOLKIT', 'design-tokens', 'dist', project, 'tokens', 'component');
+  const tokenDir = path.join(
+    rootDir,
+    'TOOLKIT',
+    'design-tokens',
+    'dist',
+    project,
+    'tokens',
+    'component'
+  );
   const outputPath = path.join(rootDir, outputDir);
-  
+
   await fs.ensureDir(outputPath);
-  
+
   let count = 0;
-  
+
   for (const [category, components] of Object.entries(COMPONENT_CATEGORIES)) {
     const categoryDir = path.join(outputPath, category);
     await fs.ensureDir(categoryDir);
-    
+
     for (const component of components) {
       const tokenPath = path.join(tokenDir, `${component}.component.dtcg.json`);
-      
+
       if (await fs.pathExists(tokenPath)) {
         const tokens = await fs.readJson(tokenPath);
         const blade = generateBladeComponent(component, tokens[component]?.component || {});
-        
+
         await fs.writeFile(path.join(categoryDir, `${component}.blade.php`), blade);
         count++;
       }
     }
   }
-  
+
   return { count, outputDir: outputPath };
 }
 
@@ -53,13 +61,13 @@ function generateBladeComponent(name, tokens) {
   const variants = tokens.variants ? Object.keys(tokens.variants) : [];
   const sizes = tokens.sizes ? Object.keys(tokens.sizes) : [];
   const states = tokens.states ? Object.keys(tokens.states) : [];
-  
+
   let blade = `{{-- ${name} component --}}\n`;
   blade += `@props([\n`;
   blade += `    'variant' => 'default',\n`;
   blade += `    'size' => 'md',\n`;
   blade += `    'state' => 'default',\n`;
-  
+
   // Add component-specific props
   if (name === 'button') {
     blade += `    'href' => null,\n`;
@@ -81,14 +89,14 @@ function generateBladeComponent(name, tokens) {
     blade += `    'message' => null,\n`;
     blade += `    'onClose' => null,\n`;
   }
-  
+
   blade += `    'class' => '',\n`;
   blade += `])\n\n`;
-  
+
   // Build classes
   blade += `@php\n`;
   blade += `$classes = ['${name}'];\n\n`;
-  
+
   // Variant classes
   if (variants.length > 0) {
     blade += `// Variant\n`;
@@ -99,7 +107,7 @@ function generateBladeComponent(name, tokens) {
     blade += `    default => $classes[] = '${name}--default',\n`;
     blade += `};\n\n`;
   }
-  
+
   // Size classes
   if (sizes.length > 0) {
     blade += `// Size\n`;
@@ -110,7 +118,7 @@ function generateBladeComponent(name, tokens) {
     blade += `    default => $classes[] = '${name}--md',\n`;
     blade += `};\n\n`;
   }
-  
+
   // State classes
   if (states.length > 0) {
     blade += `// State\n`;
@@ -120,7 +128,7 @@ function generateBladeComponent(name, tokens) {
     }
     blade += `};\n\n`;
   }
-  
+
   // Component-specific logic
   if (name === 'button') {
     blade += `if ($disabled || $loading) $classes[] = '${name}--disabled';\n`;
@@ -130,10 +138,10 @@ function generateBladeComponent(name, tokens) {
   } else if (name === 'modal') {
     blade += `if (!$open) $classes[] = 'hidden';\n`;
   }
-  
+
   blade += `$classString = implode(' ', array_merge($classes, $attributes->get('class') ? explode(' ', $attributes->get('class')) : []));\n`;
   blade += `@endphp\n\n`;
-  
+
   // Render
   if (name === 'button') {
     blade += `@if($href)\n`;
@@ -179,6 +187,6 @@ function generateBladeComponent(name, tokens) {
     blade += `    {{ $slot }}\n`;
     blade += `</div>\n`;
   }
-  
+
   return blade;
 }

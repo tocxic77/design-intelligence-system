@@ -23,7 +23,7 @@ async function runTests() {
   const results = {
     passed: 0,
     failed: 0,
-    tests: []
+    tests: [],
   };
 
   function addTest(name, passed, details = '') {
@@ -44,7 +44,7 @@ async function runTests() {
     { name: 'Tailwind v3', dir: 'templates/tailwind-v3' },
     { name: 'Tailwind v4', dir: 'templates/tailwind-v4' },
     { name: 'CSS variables', dir: 'templates/css' },
-    { name: 'Asset helpers', dir: 'templates/assets' }
+    { name: 'Asset helpers', dir: 'templates/assets' },
   ];
 
   for (const t of templateDirs) {
@@ -63,10 +63,14 @@ async function runTests() {
     if (fs.existsSync(compPath)) {
       const content = fs.readFileSync(compPath, 'utf-8');
       const hasExport = content.includes('export async function generateComponents');
-      const hasBladeGen = content.includes('generateBladeComponent') || content.includes('.blade.php');
+      const hasBladeGen =
+        content.includes('generateBladeComponent') || content.includes('.blade.php');
       const hasTokens = content.includes('tokens') || content.includes('token');
       const hasCategories = content.includes('COMPONENT_CATEGORIES');
-      addTest('generateComponents module with Blade generation', hasExport && hasBladeGen && hasTokens && hasCategories);
+      addTest(
+        'generateComponents module with Blade generation',
+        hasExport && hasBladeGen && hasTokens && hasCategories
+      );
     } else {
       addTest('components.js module exists', false, 'File not found');
     }
@@ -81,7 +85,8 @@ async function runTests() {
       const content = fs.readFileSync(tw3Path, 'utf-8');
       const hasExport = content.includes('export async function generateTailwind');
       const hasV3 = content.includes('v3') || content.includes('tailwind.config');
-      const hasV4 = content.includes('v4') || content.includes('theme.css') || content.includes('@theme');
+      const hasV4 =
+        content.includes('v4') || content.includes('theme.css') || content.includes('@theme');
       addTest('generateTailwind module with v3 & v4 support', hasExport && hasV3 && hasV4);
     } else {
       addTest('tailwind.js module exists', false, 'File not found');
@@ -99,7 +104,10 @@ async function runTests() {
       const hasFonts = content.includes('font') || content.includes('Font');
       const hasIcons = content.includes('icon') || content.includes('Icon');
       const hasImages = content.includes('image') || content.includes('Image');
-      addTest('syncAssets module with fonts/icons/images', hasExport && hasFonts && hasIcons && hasImages);
+      addTest(
+        'syncAssets module with fonts/icons/images',
+        hasExport && hasFonts && hasIcons && hasImages
+      );
     } else {
       addTest('assets.js module exists', false, 'File not found');
     }
@@ -113,7 +121,11 @@ async function runTests() {
     if (fs.existsSync(validatePath)) {
       const content = fs.readFileSync(validatePath, 'utf-8');
       const hasExport = content.includes('export async function validateImplementation');
-      const hasLayers = content.includes('blade') && content.includes('tailwind') && content.includes('assets') && content.includes('tokens');
+      const hasLayers =
+        content.includes('blade') &&
+        content.includes('tailwind') &&
+        content.includes('assets') &&
+        content.includes('tokens');
       addTest('validateImplementation with all layers', hasExport && hasLayers);
     } else {
       addTest('validate.js module exists', false, 'File not found');
@@ -139,7 +151,13 @@ async function runTests() {
 
   // Test 7: Check test project structure
   try {
-    const projectDir = path.join(ROOT, 'TOOLKIT', 'laravel-integration', 'test-projects', TEST_PROJECT);
+    const projectDir = path.join(
+      ROOT,
+      'TOOLKIT',
+      'laravel-integration',
+      'test-projects',
+      TEST_PROJECT
+    );
     if (fs.existsSync(projectDir)) {
       const hasTokens = fs.existsSync(path.join(projectDir, 'tokens'));
       const hasConfig = fs.existsSync(path.join(projectDir, 'config.yaml'));
@@ -157,7 +175,7 @@ async function runTests() {
     if (!fs.existsSync(outputDir)) {
       fs.mkdirSync(outputDir, { recursive: true });
     }
-    
+
     // This tests the function can be called without errors
     // We don't actually run it fully as it requires a full project setup
     // Just verify the function exists and has correct signature
@@ -187,7 +205,9 @@ async function runTests() {
   }
 
   // Summary
-  console.log(chalk.bold(`\n📊 Test Results: ${results.passed} passed, ${results.failed} failed\n`));
+  console.log(
+    chalk.bold(`\n📊 Test Results: ${results.passed} passed, ${results.failed} failed\n`)
+  );
 
   if (results.failed > 0) {
     console.log(chalk.red('\nFailed tests:'));

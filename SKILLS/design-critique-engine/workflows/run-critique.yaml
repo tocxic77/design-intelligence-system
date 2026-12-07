@@ -1,134 +1,134 @@
-name: "Run Design Critique Session"
-version: "1.0.0"
-description: "Execute structured design critique with conceptual and technical evaluation"
-category: "design-critique-engine"
-phase: "validate"
-estimatedTime: "90 minutes"
+name: 'Run Design Critique Session'
+version: '1.0.0'
+description: 'Execute structured design critique with conceptual and technical evaluation'
+category: 'design-critique-engine'
+phase: 'validate'
+estimatedTime: '90 minutes'
 prerequisites:
-  - "Implementation deployed to test URL"
-  - "Visual QA report available"
-  - "Art direction (direction.md) exists"
-  - "Participants: facilitator, designer, developer, PM"
+  - 'Implementation deployed to test URL'
+  - 'Visual QA report available'
+  - 'Art direction (direction.md) exists'
+  - 'Participants: facilitator, designer, developer, PM'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "url"
-    type: "string"
+  - name: 'url'
+    type: 'string'
     required: true
-    description: "Test URL to critique"
-  - name: "visualQaReport"
-    type: "string"
+    description: 'Test URL to critique'
+  - name: 'visualQaReport'
+    type: 'string'
     required: true
-    description: "Path to visual-qa-report.json"
+    description: 'Path to visual-qa-report.json'
 
 steps:
-  - id: "1"
-    name: "Silent Review"
-    description: "Participants independently review and score"
-    type: "analysis"
+  - id: '1'
+    name: 'Silent Review'
+    description: 'Participants independently review and score'
+    type: 'analysis'
     duration: 15
     instructions:
-      - "Open test URL in browser"
-      - "Review Visual QA report findings"
-      - "Score each of 7 dimensions 1-10 with evidence"
-      - "Note: What works? Concerns? Questions?"
-      - "Do not discuss during this phase"
+      - 'Open test URL in browser'
+      - 'Review Visual QA report findings'
+      - 'Score each of 7 dimensions 1-10 with evidence'
+      - 'Note: What works? Concerns? Questions?'
+      - 'Do not discuss during this phase'
     outputs:
-      - "individualScores"
+      - 'individualScores'
 
-  - id: "2"
-    name: "Conceptual Discussion"
-    description: "Discuss identity, hierarchy, typography, imagery"
-    type: "discussion"
+  - id: '2'
+    name: 'Conceptual Discussion'
+    description: 'Discuss identity, hierarchy, typography, imagery'
+    type: 'discussion'
     duration: 25
     instructions:
-      - "Dimension 1: Identity & Differentiation (weight 1.0)"
-      - "  Does it express defined character?"
-      - "  Distinguishable from competitors?"
-      - "  Blur test: still recognizable?"
-      - "Dimension 2: Visual Hierarchy & Composition (weight 1.0)"
-      - "  Clear focal points?"
-      - "  Guides task completion?"
-      - "  Active whitespace (not empty)?"
-      - "Dimension 3: Typography & Readability (weight 1.0)"
-      - "  Pairing reinforces character?"
-      - "  Measure 45-75ch?"
-      - "  Line-height ≥ 1.5?"
-      - "Dimension 4: Imagery & Asset Quality (weight 0.5)"
-      - "  Treatment consistent with visual world?"
-      - "  Licenses verified?"
+      - 'Dimension 1: Identity & Differentiation (weight 1.0)'
+      - '  Does it express defined character?'
+      - '  Distinguishable from competitors?'
+      - '  Blur test: still recognizable?'
+      - 'Dimension 2: Visual Hierarchy & Composition (weight 1.0)'
+      - '  Clear focal points?'
+      - '  Guides task completion?'
+      - '  Active whitespace (not empty)?'
+      - 'Dimension 3: Typography & Readability (weight 1.0)'
+      - '  Pairing reinforces character?'
+      - '  Measure 45-75ch?'
+      - '  Line-height ≥ 1.5?'
+      - 'Dimension 4: Imagery & Asset Quality (weight 0.5)'
+      - '  Treatment consistent with visual world?'
+      - '  Licenses verified?'
 
-  - id: "3"
-    name: "Technical Discussion"
-    description: "Discuss compliance, accessibility, responsive (using Visual QA evidence)"
-    type: "discussion"
+  - id: '3'
+    name: 'Technical Discussion'
+    description: 'Discuss compliance, accessibility, responsive (using Visual QA evidence)'
+    type: 'discussion'
     duration: 25
     instructions:
-      - "Dimension 5: Component & Token Compliance (weight 1.5)"
-      - "  Visual QA token compliance findings"
-      - "  Zero hardcoded values?"
-      - "  Semantic tokens used correctly?"
-      - "Dimension 6: Accessibility & Inclusive Design (weight 2.0)"
-      - "  axe-core violations (critical/serious)"
-      - "  Contrast ratios ≥ 4.5:1"
-      - "  Keyboard operable, focus visible"
-      - "  Reduced motion respected"
-      - "Dimension 7: Responsive & Cross-Device (weight 1.0)"
-      - "  All 4 breakpoints functional"
-      - "  Touch targets ≥ 44px"
-      - "  No horizontal overflow"
-      - "Reference Visual QA report for EVERY technical point"
+      - 'Dimension 5: Component & Token Compliance (weight 1.5)'
+      - '  Visual QA token compliance findings'
+      - '  Zero hardcoded values?'
+      - '  Semantic tokens used correctly?'
+      - 'Dimension 6: Accessibility & Inclusive Design (weight 2.0)'
+      - '  axe-core violations (critical/serious)'
+      - '  Contrast ratios ≥ 4.5:1'
+      - '  Keyboard operable, focus visible'
+      - '  Reduced motion respected'
+      - 'Dimension 7: Responsive & Cross-Device (weight 1.0)'
+      - '  All 4 breakpoints functional'
+      - '  Touch targets ≥ 44px'
+      - '  No horizontal overflow'
+      - 'Reference Visual QA report for EVERY technical point'
 
-  - id: "4"
-    name: "Critical Defect Review"
-    description: "Identify any blocking issues"
-    type: "decision"
+  - id: '4'
+    name: 'Critical Defect Review'
+    description: 'Identify any blocking issues'
+    type: 'decision'
     duration: 10
     instructions:
-      - "Any dimension score ≤ 3? → Critical Defect = BLOCK"
-      - "Any Visual QA critical finding? → BLOCK"
-      - "Any WCAG AA contrast failure? → BLOCK"
-      - "Any keyboard trap? → BLOCK"
-      - "Any focus indicator missing? → BLOCK"
-      - "Any horizontal overflow on mobile? → BLOCK"
-      - "Hardcoded token values in production? → BLOCK"
-      - "Decision: BLOCK / CONDITIONAL PASS / PASS"
+      - 'Any dimension score ≤ 3? → Critical Defect = BLOCK'
+      - 'Any Visual QA critical finding? → BLOCK'
+      - 'Any WCAG AA contrast failure? → BLOCK'
+      - 'Any keyboard trap? → BLOCK'
+      - 'Any focus indicator missing? → BLOCK'
+      - 'Any horizontal overflow on mobile? → BLOCK'
+      - 'Hardcoded token values in production? → BLOCK'
+      - 'Decision: BLOCK / CONDITIONAL PASS / PASS'
 
-  - id: "5"
-    name: "Synthesis & Action Items"
-    description: "Calculate weighted average, create action items"
-    type: "synthesis"
+  - id: '5'
+    name: 'Synthesis & Action Items'
+    description: 'Calculate weighted average, create action items'
+    type: 'synthesis'
     duration: 15
     instructions:
-      - "Calculate weighted average: Σ(score × weight) / 8.0"
-      - "≥ 8.0 = PASS"
-      - "7.0-7.9 = CONDITIONAL PASS"
-      - "< 7.0 = BLOCK"
-      - "Create action items with owner, due date, verification method"
-      - "Schedule follow-up critique if conditional or block"
+      - 'Calculate weighted average: Σ(score × weight) / 8.0'
+      - '≥ 8.0 = PASS'
+      - '7.0-7.9 = CONDITIONAL PASS'
+      - '< 7.0 = BLOCK'
+      - 'Create action items with owner, due date, verification method'
+      - 'Schedule follow-up critique if conditional or block'
 
 outputs:
-  - name: "critiqueReport"
-    type: "object"
+  - name: 'critiqueReport'
+    type: 'object'
     properties:
-      scores: { type: "object" }
-      weightedAverage: { type: "number" }
-      criticalDefects: { type: "array" }
-      actionItems: { type: "array" }
-      decision: { type: "string", enum: ["pass", "conditional", "block"] }
-      nextCritique: { type: "string" }
+      scores: { type: 'object' }
+      weightedAverage: { type: 'number' }
+      criticalDefects: { type: 'array' }
+      actionItems: { type: 'array' }
+      decision: { type: 'string', enum: ['pass', 'conditional', 'block'] }
+      nextCritique: { type: 'string' }
 
 acceptanceCriteria:
-  - "All 7 dimensions scored with evidence"
-  - "Technical dimensions reference Visual QA report"
-  - "Weighted average calculated correctly"
-  - "Critical defects identified (or confirmed none)"
-  - "Action items have owner, due date, verification"
-  - "Decision recorded with rationale"
+  - 'All 7 dimensions scored with evidence'
+  - 'Technical dimensions reference Visual QA report'
+  - 'Weighted average calculated correctly'
+  - 'Critical defects identified (or confirmed none)'
+  - 'Action items have owner, due date, verification'
+  - 'Decision recorded with rationale'
 
 references:
-  - "STANDARDS/design-critique-rubric.md"
-  - "SKILLS/visual-qa/references/inspection-capabilities.md"
-  - "SKILLS/art-direction/workflows/validate-differentiation.yaml"
+  - 'STANDARDS/design-critique-rubric.md'
+  - 'SKILLS/visual-qa/references/inspection-capabilities.md'
+  - 'SKILLS/art-direction/workflows/validate-differentiation.yaml'

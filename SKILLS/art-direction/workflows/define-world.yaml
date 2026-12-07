@@ -1,98 +1,98 @@
-name: "Define World"
-version: "1.0.0"
-description: "Create the cohesive visual environment: materials, lighting, atmosphere, composition rules"
-category: "art-direction"
-phase: "define"
-estimatedTime: "30 minutes"
+name: 'Define World'
+version: '1.0.0'
+description: 'Create the cohesive visual environment: materials, lighting, atmosphere, composition rules'
+category: 'art-direction'
+phase: 'define'
+estimatedTime: '30 minutes'
 prerequisites:
-  - "Character, signatures, moments defined"
+  - 'Character, signatures, moments defined'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "character"
-    type: "object"
+  - name: 'character'
+    type: 'object'
     required: true
 
 steps:
-  - id: "1"
-    name: "Define Materials"
-    description: "Select surface qualities that express character"
-    type: "decision"
+  - id: '1'
+    name: 'Define Materials'
+    description: 'Select surface qualities that express character'
+    type: 'decision'
     instructions:
-      - "Paper/Matte: Tactile, grounded, editorial (Steward, Expert, Partner)"
-      - "Glass/Frosted: Depth, hierarchy, modern (Builder, Explorer, Craftsperson)"
-      - "Metal/Brushed: Precision, industrial, technical (Craftsperson, Expert)"
-      - "Fabric/Soft: Warmth, approachability, human (Partner, Explorer)"
-      - "Code/Terminal: Monospace, syntax, raw (Craftsperson, Builder)"
-      - "Max 2-3 materials for coherence"
-      - "Document: Material name, visual properties, usage rules"
+      - 'Paper/Matte: Tactile, grounded, editorial (Steward, Expert, Partner)'
+      - 'Glass/Frosted: Depth, hierarchy, modern (Builder, Explorer, Craftsperson)'
+      - 'Metal/Brushed: Precision, industrial, technical (Craftsperson, Expert)'
+      - 'Fabric/Soft: Warmth, approachability, human (Partner, Explorer)'
+      - 'Code/Terminal: Monospace, syntax, raw (Craftsperson, Builder)'
+      - 'Max 2-3 materials for coherence'
+      - 'Document: Material name, visual properties, usage rules'
 
-  - id: "2"
-    name: "Define Lighting"
-    description: "Establish light direction, quality, and shadow behavior"
-    type: "decision"
+  - id: '2'
+    name: 'Define Lighting'
+    description: 'Establish light direction, quality, and shadow behavior'
+    type: 'decision'
     instructions:
-      - "Natural/Top-down: Even, professional, paper-like (Corporate, Editorial)"
-      - "Studio/Key-light: Dramatic, dimensional, product-focused (Marketing, Explorer)"
-      - "Ambient/Soft: Calm, spacious, reduced contrast (Wellness, Partner)"
-      - "Dark-mode native: Syntax highlighting as light source (Dev tools, Craftsperson)"
-      - "Document: Direction, intensity, color temperature, shadow softness"
+      - 'Natural/Top-down: Even, professional, paper-like (Corporate, Editorial)'
+      - 'Studio/Key-light: Dramatic, dimensional, product-focused (Marketing, Explorer)'
+      - 'Ambient/Soft: Calm, spacious, reduced contrast (Wellness, Partner)'
+      - 'Dark-mode native: Syntax highlighting as light source (Dev tools, Craftsperson)'
+      - 'Document: Direction, intensity, color temperature, shadow softness'
 
-  - id: "3"
-    name: "Define Atmosphere"
-    description: "Set overall mood and environmental feeling"
-    type: "decision"
+  - id: '3'
+    name: 'Define Atmosphere'
+    description: 'Set overall mood and environmental feeling'
+    type: 'decision'
     instructions:
-      - "Clean/Clinical: High contrast, minimal, precise (Expert, Craftsperson)"
-      - "Warm/Inviting: Lower contrast, organic, human (Partner, Steward)"
-      - "Cool/Technical: Blue bias, efficient, dense (Builder, Craftsperson)"
-      - "Spacious/Airy: Generous whitespace, breathing room (Explorer, Partner)"
-      - "Focused/Dense: Information-rich, scannable (Expert, Craftsperson)"
-      - "Document: Mood, whitespace philosophy, density preference"
+      - 'Clean/Clinical: High contrast, minimal, precise (Expert, Craftsperson)'
+      - 'Warm/Inviting: Lower contrast, organic, human (Partner, Steward)'
+      - 'Cool/Technical: Blue bias, efficient, dense (Builder, Craftsperson)'
+      - 'Spacious/Airy: Generous whitespace, breathing room (Explorer, Partner)'
+      - 'Focused/Dense: Information-rich, scannable (Expert, Craftsperson)'
+      - 'Document: Mood, whitespace philosophy, density preference'
 
-  - id: "4"
-    name: "Define Composition Rules"
-    description: "Layout principles and grid behavior"
-    type: "decision"
+  - id: '4'
+    name: 'Define Composition Rules'
+    description: 'Layout principles and grid behavior'
+    type: 'decision'
     instructions:
-      - "Grid: 12-col, 8pt baseline, container widths (narrow/read/standard/wide)"
-      - "Alignment: Optical vs mathematical, left vs center preferences"
-      - "Whitespace: Active (guides eye) vs Passive (separates)"
-      - "Density: Compact (expert) vs Comfortable (general) vs Spacious (marketing)"
-      - "Asymmetry: Allowed? When? How much?"
-      - "Document: Grid, alignment, whitespace, density, asymmetry rules"
+      - 'Grid: 12-col, 8pt baseline, container widths (narrow/read/standard/wide)'
+      - 'Alignment: Optical vs mathematical, left vs center preferences'
+      - 'Whitespace: Active (guides eye) vs Passive (separates)'
+      - 'Density: Compact (expert) vs Comfortable (general) vs Spacious (marketing)'
+      - 'Asymmetry: Allowed? When? How much?'
+      - 'Document: Grid, alignment, whitespace, density, asymmetry rules'
 
-  - id: "5"
-    name: "Document World"
-    description: "Record complete visual world specification"
-    type: "documentation"
+  - id: '5'
+    name: 'Document World'
+    description: 'Record complete visual world specification'
+    type: 'documentation'
     instructions:
-      - "Materials: Names, properties, usage"
-      - "Lighting: Direction, quality, shadows"
-      - "Atmosphere: Mood, density, whitespace"
-      - "Composition: Grid, alignment, rules"
-      - "Add to direction.md"
-      - "Inform component token generation"
+      - 'Materials: Names, properties, usage'
+      - 'Lighting: Direction, quality, shadows'
+      - 'Atmosphere: Mood, density, whitespace'
+      - 'Composition: Grid, alignment, rules'
+      - 'Add to direction.md'
+      - 'Inform component token generation'
 
 outputs:
-  - name: "worldResult"
-    type: "object"
+  - name: 'worldResult'
+    type: 'object'
     properties:
-      materials: { type: "array" }
-      lighting: { type: "object" }
-      atmosphere: { type: "object" }
-      composition: { type: "object" }
+      materials: { type: 'array' }
+      lighting: { type: 'object' }
+      atmosphere: { type: 'object' }
+      composition: { type: 'object' }
 
 acceptanceCriteria:
-  - "2-3 materials selected with usage rules"
-  - "Lighting direction and quality defined"
-  - "Atmosphere/mood articulated"
-  - "Composition rules (grid, alignment, whitespace, density) documented"
-  - "Coherent with character and signatures"
-  - "Documented in direction.md"
+  - '2-3 materials selected with usage rules'
+  - 'Lighting direction and quality defined'
+  - 'Atmosphere/mood articulated'
+  - 'Composition rules (grid, alignment, whitespace, density) documented'
+  - 'Coherent with character and signatures'
+  - 'Documented in direction.md'
 
 references:
-  - "references/corporate-examples.md"
-  - "references/technology-examples.md"
+  - 'references/corporate-examples.md'
+  - 'references/technology-examples.md'

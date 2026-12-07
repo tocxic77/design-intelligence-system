@@ -2,7 +2,8 @@ import fs from 'fs';
 const content = fs.readFileSync('TOOLKIT/design-tokens/src/build.js', 'utf-8');
 
 // Find the second occurrence of "TOKEN CONTRAST METADATA" and remove from there to before writeVersionFile
-const firstMarker = '// ============================================================================\n// TOKEN CONTRAST METADATA (D1.2)';
+const firstMarker =
+  '// ============================================================================\n// TOKEN CONTRAST METADATA (D1.2)';
 const secondIdx = content.indexOf(firstMarker, content.indexOf(firstMarker) + 1);
 
 if (secondIdx !== -1) {

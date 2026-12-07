@@ -26,7 +26,7 @@ program
   .requiredOption('--qa-report <path>', 'Visual QA report path')
   .option('--output <dir>', 'Output directory', 'critique-results')
   .option('--participants <list>', 'Comma-separated participant names')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Running critique session...').start();
     try {
       const result = await runCritique({
@@ -34,7 +34,7 @@ program
         url: options.url,
         qaReport: options.qaReport,
         outputDir: options.output,
-        participants: options.participants?.split(',') || []
+        participants: options.participants?.split(',') || [],
       });
       spinner.succeed('Critique complete');
       console.log(chalk.green(`Report: ${result.reportPath}`));
@@ -58,14 +58,14 @@ program
   .requiredOption('-u, --url <url>', 'URL to audit')
   .requiredOption('--qa-report <path>', 'Visual QA report path')
   .option('--output <dir>', 'Output directory', 'critique-audit')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Running technical audit...').start();
     try {
       const result = await runAudit({
         project: options.project,
         url: options.url,
         qaReport: options.qaReport,
-        outputDir: options.output
+        outputDir: options.output,
       });
       spinner.succeed('Audit complete');
       console.log(chalk.green(`Report: ${result.reportPath}`));
@@ -91,7 +91,7 @@ program
   .option('--compliance <num>', 'Component & Token Compliance (1-10)', '7')
   .option('--accessibility <num>', 'Accessibility & Inclusive Design (1-10)', '7')
   .option('--responsive <num>', 'Responsive & Cross-Device (1-10)', '7')
-  .action(async (options) => {
+  .action(async options => {
     const scores = {
       identity: parseInt(options.identity),
       hierarchy: parseInt(options.hierarchy),
@@ -99,26 +99,40 @@ program
       imagery: parseInt(options.imagery),
       compliance: parseInt(options.compliance),
       accessibility: parseInt(options.accessibility),
-      responsive: parseInt(options.responsive)
+      responsive: parseInt(options.responsive),
     };
-    
+
     const scoreResult = calculateScore(scores);
     const criticalDefects = checkCriticalDefects(scores, null);
     const decision = determineDecision(scoreResult.weightedAverage, criticalDefects);
-    
+
     console.log(chalk.bold('\n📊 Design Critique Score Calculation\n'));
     console.log(chalk.gray('Conceptual (weight: 3.5)'));
-    console.log(`  Identity & Differentiation: ${scores.identity} × 1.0 = ${(scores.identity * 1.0).toFixed(1)}`);
-    console.log(`  Visual Hierarchy:           ${scores.hierarchy} × 1.0 = ${(scores.hierarchy * 1.0).toFixed(1)}`);
-    console.log(`  Typography:                 ${scores.typography} × 1.0 = ${(scores.typography * 1.0).toFixed(1)}`);
-    console.log(`  Imagery:                    ${scores.imagery} × 0.5 = ${(scores.imagery * 0.5).toFixed(1)}`);
+    console.log(
+      `  Identity & Differentiation: ${scores.identity} × 1.0 = ${(scores.identity * 1.0).toFixed(1)}`
+    );
+    console.log(
+      `  Visual Hierarchy:           ${scores.hierarchy} × 1.0 = ${(scores.hierarchy * 1.0).toFixed(1)}`
+    );
+    console.log(
+      `  Typography:                 ${scores.typography} × 1.0 = ${(scores.typography * 1.0).toFixed(1)}`
+    );
+    console.log(
+      `  Imagery:                    ${scores.imagery} × 0.5 = ${(scores.imagery * 0.5).toFixed(1)}`
+    );
     console.log(chalk.gray('Technical (weight: 4.5)'));
-    console.log(`  Token Compliance:           ${scores.compliance} × 1.5 = ${(scores.compliance * 1.5).toFixed(1)}`);
-    console.log(`  Accessibility:              ${scores.accessibility} × 2.0 = ${(scores.accessibility * 2.0).toFixed(1)}`);
-    console.log(`  Responsive:                 ${scores.responsive} × 1.0 = ${(scores.responsive * 1.0).toFixed(1)}`);
+    console.log(
+      `  Token Compliance:           ${scores.compliance} × 1.5 = ${(scores.compliance * 1.5).toFixed(1)}`
+    );
+    console.log(
+      `  Accessibility:              ${scores.accessibility} × 2.0 = ${(scores.accessibility * 2.0).toFixed(1)}`
+    );
+    console.log(
+      `  Responsive:                 ${scores.responsive} × 1.0 = ${(scores.responsive * 1.0).toFixed(1)}`
+    );
     console.log(chalk.bold(`\nWeighted Average: ${scoreResult.weightedAverage}/10`));
     console.log(chalk.bold(`Decision: ${decision.toUpperCase()}`));
-    
+
     if (criticalDefects.length > 0) {
       console.log(chalk.red('\n⚠ Critical Defects:'));
       for (const d of criticalDefects) {

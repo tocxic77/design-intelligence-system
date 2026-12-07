@@ -7,18 +7,21 @@ Technology/developer art direction patterns: **precision, speed, craft, transpar
 ## Character Archetypes
 
 ### The Craftsperson
+
 - **Traits:** Meticulous, quality-obsessed, opinionated, elegant
 - **Voice:** Precise, "show don't tell", code-first, respectful of expertise
 - **Visual Language:** Mono-heavy, syntax highlighting, keyboard-centric, dense but scannable
 - **Examples:** Linear, Vercel, Railway, Render, Netlify
 
 ### The Builder
+
 - **Traits:** Pragmatic, empowering, flexible, transparent
 - **Voice:** Direct, documentation-as-UI, "here's how it works"
 - **Visual Language:** Component playgrounds, live examples, copy-paste ready
 - **Examples:** Stripe, Supabase, PlanetScale, Neon, Clerk
 
 ### The Explorer
+
 - **Traits:** Curious, experimental, boundary-pushing, visual
 - **Voice:** Inspiring, "what if", demo-driven, community-focused
 - **Visual Language:** Interactive demos, visual metaphors, gradient/glow accents
@@ -26,32 +29,36 @@ Technology/developer art direction patterns: **precision, speed, craft, transpar
 
 ## Neutral Ramps
 
-| Ramp | Character Fit | Use Case |
-|------|---------------|----------|
-| **Slate** | Craftsperson, Builder | Cool precision, code-like, terminal aesthetic |
-| **Zinc** | Craftsperson, Explorer | Pure neutrality, lets accent shine |
-| **Neutral** | Builder | Pure gray, documentation feel |
-| **Graphite** | Builder | Slight warmth, approachable technical |
-| **Custom (Near-Black)** | Craftsperson | High contrast, terminal vibe (#0d0d0d, #111111) |
+| Ramp                    | Character Fit          | Use Case                                        |
+| ----------------------- | ---------------------- | ----------------------------------------------- |
+| **Slate**               | Craftsperson, Builder  | Cool precision, code-like, terminal aesthetic   |
+| **Zinc**                | Craftsperson, Explorer | Pure neutrality, lets accent shine              |
+| **Neutral**             | Builder                | Pure gray, documentation feel                   |
+| **Graphite**            | Builder                | Slight warmth, approachable technical           |
+| **Custom (Near-Black)** | Craftsperson           | High contrast, terminal vibe (#0d0d0d, #111111) |
 
 ## Accent Strategies
 
 ### Syntax-Inspired
+
 - Accent maps to syntax highlighting (keyword, string, function, comment)
 - **Best for:** Craftsperson, Builder — familiar to developers
 - **Example:** Vercel (Green), Linear (Cyan), Railway (Purple)
 
 ### Mono + One Accent
+
 - Near-monochrome UI, single accent for primary actions
 - **Best for:** Craftsperson — focus, restraint
 - **Example:** Linear (Cyan), Raycast (Blue), Warp (Purple)
 
 ### Functional Palette
+
 - Distinct hues per category: Primary, Success, Warning, Error, Info, Code
 - **Best for:** Builder — clear semantics in complex UIs
 - **Example:** Stripe (Blue, Green, Yellow, Red, Purple, Orange)
 
 ### Gradient/Brand Accent
+
 - Gradient or multi-stop accent for brand moments
 - **Best for:** Explorer — visual interest, memorability
 - **Example:** Vercel (Gradient), Supabase (Green gradient), Framer (Purple gradient)
@@ -59,6 +66,7 @@ Technology/developer art direction patterns: **precision, speed, craft, transpar
 ## Typography Patterns
 
 ### Mono-First (Code as UI)
+
 - **Character:** Craftsperson, Builder
 - **Headings:** Variable Sans (Geist, Inter, DM Sans)
 - **Body:** Variable Sans
@@ -66,6 +74,7 @@ Technology/developer art direction patterns: **precision, speed, craft, transpar
 - **Usage:** Mono for ANY technical content (paths, commands, IDs, keys)
 
 ### Sans + Mono (Technical Hierarchy)
+
 - **Character:** Builder, Explorer
 - **Headings:** Geometric Variable (Geist, Space Grotesk, DM Sans)
 - **Body:** Humanist Variable (Inter, Source Sans, DM Sans)
@@ -73,6 +82,7 @@ Technology/developer art direction patterns: **precision, speed, craft, transpar
 - **Usage:** Clear distinction between prose and code
 
 ### Display + Sans (Marketing + Product)
+
 - **Character:** Explorer
 - **Headings:** Distinctive Display (Space Grotesk, Satoshi, General Sans)
 - **Body:** Neutral Variable (Inter, DM Sans)
@@ -81,54 +91,60 @@ Technology/developer art direction patterns: **precision, speed, craft, transpar
 
 ## Signature Elements
 
-| Element | Tech Pattern |
-|---------|--------------|
-| **Corners** | 4-6px (precise), 0px for code blocks, 8px for cards |
+| Element     | Tech Pattern                                                        |
+| ----------- | ------------------------------------------------------------------- |
+| **Corners** | 4-6px (precise), 0px for code blocks, 8px for cards                 |
 | **Shadows** | Subtle (elevation 1), inner shadows for code inputs, glow for focus |
-| **Motion** | 100-200ms (fast), instant for toggles, spring for panels |
-| **Focus** | 2px ring, accent color, often inset or glow (keyboard-first) |
+| **Motion**  | 100-200ms (fast), instant for toggles, spring for panels            |
+| **Focus**   | 2px ring, accent color, often inset or glow (keyboard-first)        |
 
 ## Moments
 
 ### Dashboard: "Control Plane"
+
 - Information density, scannable, keyboard navigable
 - Live data, real-time indicators
 - Command palette accessible (⌘K)
 
 ### Empty State: "Quick Start"
+
 - Copy-paste commands, one-liner to value
 - Live preview if possible
 - "Time to Hello World" prominent
 
 ### Error: "Debug Companion"
+
 - Full context: request ID, timestamp, stack trace link
 - Copyable error code, docs link, Discord/support link
 - Not alarming — errors are normal in development
 
 ### Documentation: "Executable Reference"
+
 - Live code editors, copy buttons
 - API explorer with real credentials
 - Versioned, searchable, offline-capable
 
 ### Deployment: "Ship It"
+
 - Real-time logs, progress visualization
 - Rollback one-click
 - Preview URLs automatic
 
 ## Visual World
 
-| Aspect | Tech Treatment |
-|--------|----------------|
-| **Materials** | Terminal, code editor, glass, metal, paper (docs) |
-| **Lighting** | Dark mode default, syntax highlighting as "light", subtle glows |
-| **Atmosphere** | Focused, dense, efficient, dark-mode-native |
-| **Composition** | Information-dense, scannable, keyboard-aligned, modular |
-| **Imagery** | Architecture diagrams, sequence diagrams, live screenshots |
-| **Illustration** | Algorithmic, generative, geometric, code-as-art |
+| Aspect           | Tech Treatment                                                  |
+| ---------------- | --------------------------------------------------------------- |
+| **Materials**    | Terminal, code editor, glass, metal, paper (docs)               |
+| **Lighting**     | Dark mode default, syntax highlighting as "light", subtle glows |
+| **Atmosphere**   | Focused, dense, efficient, dark-mode-native                     |
+| **Composition**  | Information-dense, scannable, keyboard-aligned, modular         |
+| **Imagery**      | Architecture diagrams, sequence diagrams, live screenshots      |
+| **Illustration** | Algorithmic, generative, geometric, code-as-art                 |
 
 ## Differentiation Strategies
 
 ### Within Category (e.g., Deployment Platforms)
+
 - **Vercel:** Gradient brand, "Develop. Preview. Ship.", Next.js native
 - **Netlify:** Teal/green, "All-in-one", form/functions/edge built-in
 - **Railway:** Purple, "Infrastructure as code", database-first
@@ -136,36 +152,37 @@ Technology/developer art direction patterns: **precision, speed, craft, transpar
 - **Fly.io:** Orange, "Global apps", edge-focused, literal fly metaphor
 
 ### Dev Tools vs Infra vs Platform
+
 - **Dev Tools (Linear, Raycast):** Craft, speed, keyboard, mono-heavy
 - **Infra (PlanetScale, Neon, Upstash):** Reliability, transparency, diagrams
 - **Platform (Vercel, Supabase, Clerk):** Complete solution, "batteries included"
 
 ## Anti-Patterns
 
-| Anti-Pattern | Why It Fails | Correction |
-|--------------|--------------|------------|
-| Marketing-speak ("revolutionary") | Developers detect BS | Show code, benchmarks, specs |
-| Low contrast "aesthetic" code | Unreadable in terminal | High contrast, syntax highlighting |
-| Decorative gradients everywhere | Distracts from content | Restrained: hero only, or focus rings |
-| Hiding complexity | Developers need control | Progressive disclosure, not removal |
-| No dark mode | Primary environment is dark | Dark-first, light as alternative |
-| Generic stock illustrations | Signals "not technical" | Diagrams, architecture, real screenshots |
-| Mouse-only interactions | Keyboard is primary | Every action keyboard-accessible |
+| Anti-Pattern                      | Why It Fails                | Correction                               |
+| --------------------------------- | --------------------------- | ---------------------------------------- |
+| Marketing-speak ("revolutionary") | Developers detect BS        | Show code, benchmarks, specs             |
+| Low contrast "aesthetic" code     | Unreadable in terminal      | High contrast, syntax highlighting       |
+| Decorative gradients everywhere   | Distracts from content      | Restrained: hero only, or focus rings    |
+| Hiding complexity                 | Developers need control     | Progressive disclosure, not removal      |
+| No dark mode                      | Primary environment is dark | Dark-first, light as alternative         |
+| Generic stock illustrations       | Signals "not technical"     | Diagrams, architecture, real screenshots |
+| Mouse-only interactions           | Keyboard is primary         | Every action keyboard-accessible         |
 
 ## Case Study References
 
-| Product | Archetype | Neutral | Accent | Typography | Key Differentiator |
-|---------|-----------|---------|--------|------------|-------------------|
-| **Linear** | Craftsperson | Slate | Cyan 500 | Inter + JetBrains Mono | Speed, craft, keyboard-first |
-| **Vercel** | Explorer | Zinc | Gradient (Purple→Pink) | Geist + Inter | DX, Next.js, gradient brand |
-| **Stripe** | Builder | Slate | Indigo 600 + Functional | Sharp Grotesk + JetBrains Mono | Documentation-as-UI, precision |
-| **Supabase** | Builder | Slate | Green 500 (gradient) | Inter + JetBrains Mono | Open source, Postgres, real-time |
-| **Raycast** | Craftsperson | Near-Black | Blue 500 | SF Pro + SF Mono | Extensibility, speed, macOS native |
-| **Warp** | Craftsperson | Near-Black | Purple 500 | Inter + JetBrains Mono | Rust-based, AI, blocks |
-| **PlanetScale** | Builder | Graphite | Teal 500 | Inter + JetBrains Mono | Branching, schema safety |
-| **Clerk** | Builder | Slate | Indigo 600 | Inter + JetBrains Mono | Auth components, developer-first |
-| **Turborepo** | Craftsperson | Zinc | Orange 500 | Geist Mono + Inter | Build system, caching, visual |
-| **Prisma** | Builder | Slate | Teal 500 | Inter + JetBrains Mono | Type-safe ORM, schema-driven |
+| Product         | Archetype    | Neutral    | Accent                  | Typography                     | Key Differentiator                 |
+| --------------- | ------------ | ---------- | ----------------------- | ------------------------------ | ---------------------------------- |
+| **Linear**      | Craftsperson | Slate      | Cyan 500                | Inter + JetBrains Mono         | Speed, craft, keyboard-first       |
+| **Vercel**      | Explorer     | Zinc       | Gradient (Purple→Pink)  | Geist + Inter                  | DX, Next.js, gradient brand        |
+| **Stripe**      | Builder      | Slate      | Indigo 600 + Functional | Sharp Grotesk + JetBrains Mono | Documentation-as-UI, precision     |
+| **Supabase**    | Builder      | Slate      | Green 500 (gradient)    | Inter + JetBrains Mono         | Open source, Postgres, real-time   |
+| **Raycast**     | Craftsperson | Near-Black | Blue 500                | SF Pro + SF Mono               | Extensibility, speed, macOS native |
+| **Warp**        | Craftsperson | Near-Black | Purple 500              | Inter + JetBrains Mono         | Rust-based, AI, blocks             |
+| **PlanetScale** | Builder      | Graphite   | Teal 500                | Inter + JetBrains Mono         | Branching, schema safety           |
+| **Clerk**       | Builder      | Slate      | Indigo 600              | Inter + JetBrains Mono         | Auth components, developer-first   |
+| **Turborepo**   | Craftsperson | Zinc       | Orange 500              | Geist Mono + Inter             | Build system, caching, visual      |
+| **Prisma**      | Builder      | Slate      | Teal 500                | Inter + JetBrains Mono         | Type-safe ORM, schema-driven       |
 
 ## Token Override Examples
 
@@ -202,6 +219,7 @@ Technology/developer art direction patterns: **precision, speed, craft, transpar
 ## Technical-Specific Token Considerations
 
 ### Syntax Colors as Semantic Tokens
+
 ```json
 {
   "color": {
@@ -220,6 +238,7 @@ Technology/developer art direction patterns: **precision, speed, craft, transpar
 ```
 
 ### Terminal Colors (ANSI 16)
+
 ```json
 {
   "color": {
@@ -240,6 +259,7 @@ Technology/developer art direction patterns: **precision, speed, craft, transpar
 ```
 
 ### Code Block Tokens
+
 ```json
 {
   "component": {

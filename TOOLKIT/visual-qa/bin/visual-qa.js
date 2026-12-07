@@ -23,12 +23,20 @@ program
   .description('Run full visual inspection on a URL')
   .requiredOption('-u, --url <url>', 'URL to inspect')
   .option('-p, --project <name>', 'Project name for baseline storage', 'default')
-  .option('-b, --browsers <list>', 'Comma-separated browsers (chromium,firefox,webkit)', 'chromium,firefox,webkit')
-  .option('--breakpoints <list>', 'Comma-separated breakpoints (mobile,tablet,desktop,wide)', 'mobile,tablet,desktop,wide')
+  .option(
+    '-b, --browsers <list>',
+    'Comma-separated browsers (chromium,firefox,webkit)',
+    'chromium,firefox,webkit'
+  )
+  .option(
+    '--breakpoints <list>',
+    'Comma-separated breakpoints (mobile,tablet,desktop,wide)',
+    'mobile,tablet,desktop,wide'
+  )
   .option('--output <dir>', 'Output directory', 'visual-qa-results')
   .option('--headless', 'Run in headless mode', true)
   .option('--threshold <num>', 'Pixelmatch threshold (0-1)', '0.1')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Starting visual inspection...').start();
     try {
       const result = await inspect({
@@ -38,11 +46,15 @@ program
         breakpoints: options.breakpoints.split(','),
         outputDir: options.output,
         headless: options.headless,
-        threshold: parseFloat(options.threshold)
+        threshold: parseFloat(options.threshold),
       });
       spinner.succeed('Inspection complete');
       console.log(chalk.green(`Report: ${result.reportPath}`));
-      console.log(chalk.gray(`Findings: ${result.summary.total} (${result.summary.critical} critical, ${result.summary.high} high)`));
+      console.log(
+        chalk.gray(
+          `Findings: ${result.summary.total} (${result.summary.critical} critical, ${result.summary.high} high)`
+        )
+      );
     } catch (error) {
       spinner.fail('Inspection failed');
       console.error(chalk.red(error.message));
@@ -61,7 +73,7 @@ program
   .option('--output <dir>', 'Output directory', 'visual-qa-regression')
   .option('--threshold <num>', 'Pixelmatch threshold', '0.1')
   .option('--update', 'Update baseline with current screenshots')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Running regression test...').start();
     try {
       const result = await regress({
@@ -72,11 +84,15 @@ program
         breakpoints: options.breakpoints.split(','),
         outputDir: options.output,
         threshold: parseFloat(options.threshold),
-        update: options.update
+        update: options.update,
       });
       spinner.succeed('Regression test complete');
       console.log(chalk.green(`Report: ${result.reportPath}`));
-      console.log(chalk.gray(`Diffs: ${result.summary.diffs} (${result.summary.passed} passed, ${result.summary.failed} failed)`));
+      console.log(
+        chalk.gray(
+          `Diffs: ${result.summary.diffs} (${result.summary.passed} passed, ${result.summary.failed} failed)`
+        )
+      );
       if (result.summary.failed > 0) {
         console.log(chalk.yellow('Review diff images in output directory'));
         process.exit(1);
@@ -94,17 +110,21 @@ program
   .requiredOption('-u, --url <url>', 'URL to diagnose')
   .option('-p, --project <name>', 'Project name', 'default')
   .option('--output <dir>', 'Output directory', 'visual-qa-diagnosis')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Running diagnostics...').start();
     try {
       const result = await diagnose({
         url: options.url,
         project: options.project,
-        outputDir: options.output
+        outputDir: options.output,
       });
       spinner.succeed('Diagnosis complete');
       console.log(chalk.green(`Report: ${result.reportPath}`));
-      console.log(chalk.gray(`A11y violations: ${result.summary.violations} (${result.summary.critical} critical, ${result.summary.serious} serious)`));
+      console.log(
+        chalk.gray(
+          `A11y violations: ${result.summary.violations} (${result.summary.critical} critical, ${result.summary.serious} serious)`
+        )
+      );
     } catch (error) {
       spinner.fail('Diagnosis failed');
       console.error(chalk.red(error.message));

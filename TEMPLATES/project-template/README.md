@@ -40,26 +40,32 @@ my-new-project/
 # Project Direction: My New Project
 
 ## Character
+
 **Primary:** precise
 **Secondary:** warm
 
 ## World
+
 A world where data feels approachable and trustworthy.
 
 ## Moments
+
 1. Dashboard clarity at a glance
 2. Confident decision making
 3. Seamless collaboration
 
 ## Neutral Ramp
+
 - **Selected:** graphite (cool, technical)
 - **Alternative:** warm (human, approachable)
 
 ## Accent Color
+
 - **Primary:** #2563eb (cobalt)
 - **Usage:** Primary actions, links, key data highlights
 
 ## Signature Visual
+
 Subtle grid background with data-point accents.
 ```
 

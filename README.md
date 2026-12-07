@@ -64,18 +64,21 @@ design-intelligence-system/
 ## ✨ Features
 
 ### Design Tokens (Style Dictionary v4 + DTCG)
+
 - **Three-level architecture**: Primitive → Semantic → Component
 - **Multi-platform output**: CSS, Tailwind 3, Tailwind 4, JS/TS, JSON, SCSS
 - **Project-specific identities**: Select neutral ramp, define accent, inherit rest
 - **Reference validation**: Build-time cross-level reference checking
 
 ### Visual QA (Playwright + axe-core + pixelmatch)
+
 - **13 inspection capabilities**: Computed styles, geometry, DOM, typography, box model, positioning, scroll, overflow, off-viewport, overlaps, responsive, accessibility, regression
 - **Real browser inspection** — not just screenshots
 - **Diagnosis reports**: Evidence, confidence, probable cause, fix recommendations
 - **Multi-browser**: Chromium, Firefox, WebKit × Desktop/Tablet/Mobile
 
 ### Vision Bridge (MCP Bundle)
+
 - **Multi-provider fallback**: NVIDIA NIM → Google Gemini → Nous Portal → Local OCR
 - **Input modes**: File path, base64 (`image_data`), data URI (`image_uri`)
 - **Defensive copy + SHA-256 deduplication** to controlled temp directory
@@ -85,18 +88,21 @@ design-intelligence-system/
 - **Platform notes**: Local OCR uses pytesseract (Linux/macOS: requires system `tesseract`; Windows: includes PowerShell OCR script)
 
 ### Image Research (Free Sources Only)
+
 - **6 sources**: Unsplash, Pexels, Pixabay, Openverse, unDraw, SVG Repo
 - **License verification**: Per-asset, automated checks
 - **Assisted download**: Optimization (WebP/AVIF), LQIP, responsive widths
 - **Attribution registry**: Metadata + ATTRIBUTIONS.md generation
 
 ### Laravel Integration (Blade + Tailwind 3/4)
+
 - **Dual Tailwind adapters**: v3 (JS config) + v4 (CSS-first @theme)
 - **Component library**: UI primitives, layout, composite, forms
 - **Token-driven**: Zero hardcoded values in components
 - **Font/SVG/Image management**: Self-hosted preferred, CDN fallback
 
 ### Design Critique Engine
+
 - **7 conceptual dimensions**: Identity, Composition, Typography, Imagery, UX, Responsive, A11y Experience
 - **Technical verification**: Token compliance, a11y, browser, performance, regression
 - **Separation**: Conceptual (advisory) vs Technical (blocking)
@@ -106,6 +112,7 @@ design-intelligence-system/
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - Node.js ≥ 20
 - pnpm ≥ 9
 - Git
@@ -130,6 +137,7 @@ pnpm run validate:all
 ## 📦 Toolkit Usage
 
 ### Build Design Tokens
+
 ```bash
 # All projects
 cd TOOLKIT/design-tokens && pnpm run build:tokens -- --all
@@ -141,6 +149,7 @@ pnpm run build:tokens example-fintech
 ```
 
 ### Run Visual QA
+
 ```bash
 # Full inspection
 cd TOOLKIT/visual-qa && pnpm run inspect -- --url=http://localhost:3000 --project=example-saas
@@ -153,6 +162,7 @@ pnpm run regress -- --baseline=main --current=feature/login
 ```
 
 ### Vision Bridge (MCP)
+
 ```bash
 # Analyze image by file path (primary mode)
 python bundles/vision-bridge-mcp/scripts/vision_bridge.py \
@@ -184,6 +194,7 @@ python bundles/vision-bridge-mcp/scripts/vision_bridge.py \
 ```
 
 **Configuration**: Set API keys via environment variables or credentials file (see `.credentials.example.yaml`):
+
 - `NVIDIA_API_KEY` — NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b)
 - `GOOGLE_API_KEY` / `GEMINI_API_KEY` — Google Gemini (gemini-3.5-flash)
 - `NOUS_API_KEY` — Nous Portal (stepfun/step-3.7-flash:free)
@@ -191,6 +202,7 @@ python bundles/vision-bridge-mcp/scripts/vision_bridge.py \
 Credentials file location: `$VISION_BRIDGE_BASE_DIR/.credentials.yaml` (default: `~/.cache/vision-bridge/.credentials.yaml`) or set `VISION_BRIDGE_CREDS_FILE` explicitly.
 
 ### Research Images
+
 ```bash
 # Search with context
 cd TOOLKIT/image-research && pnpm run search -- --project=example-fintech --context=hero-moment-1
@@ -203,6 +215,7 @@ pnpm run attributions -- --project=example-fintech
 ```
 
 ### Laravel Integration
+
 ```bash
 # Generate Blade component
 cd TOOLKIT/laravel-integration && pnpm run generate:component -- --name=DataTable --type=composite
@@ -215,15 +228,15 @@ pnpm run generate:tailwind -- --project=example-fintech --version=4
 
 ## 📚 Standards
 
-| Document | Purpose |
-|----------|---------|
-| [Token Levels](STANDARDS/token-levels-and-structure.md) | Primitive/Semantic/Component architecture |
-| [Tailwind Adapters](STANDARDS/tailwind-adapters.md) | v3 (JS) + v4 (CSS-first) dual output |
-| [Visual QA Protocol](STANDARDS/visual-qa-protocol.md) | 13 capabilities, diagnosis reports |
-| [Image Research](STANDARDS/image-research-protocol.md) | Free sources, licensing, attribution |
-| [Design Critique](STANDARDS/design-critique-rubric.md) | 7 conceptual + technical dimensions |
-| [Laravel Contract](STANDARDS/laravel-design-contract.md) | Blade, CSS, Tailwind 3/4 integration |
-| [Portability](STANDARDS/portability.md) | Portable adapters, MCP config, no vendor lock-in |
+| Document                                                 | Purpose                                          |
+| -------------------------------------------------------- | ------------------------------------------------ |
+| [Token Levels](STANDARDS/token-levels-and-structure.md)  | Primitive/Semantic/Component architecture        |
+| [Tailwind Adapters](STANDARDS/tailwind-adapters.md)      | v3 (JS) + v4 (CSS-first) dual output             |
+| [Visual QA Protocol](STANDARDS/visual-qa-protocol.md)    | 13 capabilities, diagnosis reports               |
+| [Image Research](STANDARDS/image-research-protocol.md)   | Free sources, licensing, attribution             |
+| [Design Critique](STANDARDS/design-critique-rubric.md)   | 7 conceptual + technical dimensions              |
+| [Laravel Contract](STANDARDS/laravel-design-contract.md) | Blade, CSS, Tailwind 3/4 integration             |
+| [Portability](STANDARDS/portability.md)                  | Portable adapters, MCP config, no vendor lock-in |
 
 ---
 
@@ -231,11 +244,11 @@ pnpm run generate:tailwind -- --project=example-fintech --version=4
 
 Project systems define **identity at semantic level** — inherits primitive tokens, overrides semantic selections.
 
-| Project | Character | Neutral Ramp | Accent | Use Case |
-|---------|-----------|--------------|--------|----------|
-| `example-saas` | Precise | Graphite | Cobalt #2563eb | B2B Analytics Dashboard |
-| `example-fintech` | Warm | Warm | Coral #f97316 | Consumer Finance App |
-| `project-template` | — | — | Placeholder | New project starter |
+| Project            | Character | Neutral Ramp | Accent         | Use Case                |
+| ------------------ | --------- | ------------ | -------------- | ----------------------- |
+| `example-saas`     | Precise   | Graphite     | Cobalt #2563eb | B2B Analytics Dashboard |
+| `example-fintech`  | Warm      | Warm         | Coral #f97316  | Consumer Finance App    |
+| `project-template` | —         | —            | Placeholder    | New project starter     |
 
 > **Note**: Project system configurations are maintained in `config/project-identity.json` and generated via the design-tokens toolkit. The `PROJECT_SYSTEMS/` directory (generated assets) is not included in this repository.
 
@@ -244,6 +257,7 @@ Project systems define **identity at semantic level** — inherits primitive tok
 ## 🔧 Development
 
 ### Repository Structure
+
 ```
 design-intelligence-system/
 ├── package.json              # Root workspace
@@ -268,6 +282,7 @@ design-intelligence-system/
 ```
 
 ### Adding a New Skill
+
 ```bash
 # 1. Copy template
 cp -r TEMPLATES/skill-template SKILLS/my-new-skill
@@ -280,6 +295,7 @@ pnpm run validate:skills
 ```
 
 ### Adding a New Toolkit Package
+
 ```bash
 # 1. Create in TOOLKIT/
 mkdir TOOLKIT/my-tool
@@ -307,6 +323,7 @@ pnpm run test:tokens          # Style Dictionary build all projects
 ```
 
 ### CI Pipeline (GitHub Actions)
+
 - ✅ Dependency install (frozen lockfile)
 - ✅ Skill structure validation
 - ✅ Standards markdown lint + required sections
@@ -324,21 +341,22 @@ pnpm run test:tokens          # Style Dictionary build all projects
 
 **Budget: USD 0 — Hard Requirement**
 
-| Category | Tool | Cost | License |
-|----------|------|------|---------|
-| Runtime | Node.js 20+ | $0 | MIT |
-| Package Manager | pnpm 9+ | $0 | MIT |
-| Testing | Playwright | $0 | Apache-2.0 |
-| Visual Regression | pixelmatch + pngjs | $0 | MIT |
-| Accessibility | axe-core | $0 | MPL-2.0 |
-| Design Tokens | Style Dictionary v4 | $0 | Apache-2.0 |
-| Image Sources | Unsplash, Pexels, Pixabay, Openverse, unDraw, SVG Repo | $0 | Various free |
-| Image Optimization | Sharp (libvips) | $0 | Apache-2.0 |
-| Fonts | Google Fonts (self-host) | $0 | SIL OFL |
-| Icons | Lucide, Heroicons, Tabler | $0 | MIT/CC0 |
-| CI/CD | GitHub Actions | $0 | Free for public |
+| Category           | Tool                                                   | Cost | License         |
+| ------------------ | ------------------------------------------------------ | ---- | --------------- |
+| Runtime            | Node.js 20+                                            | $0   | MIT             |
+| Package Manager    | pnpm 9+                                                | $0   | MIT             |
+| Testing            | Playwright                                             | $0   | Apache-2.0      |
+| Visual Regression  | pixelmatch + pngjs                                     | $0   | MIT             |
+| Accessibility      | axe-core                                               | $0   | MPL-2.0         |
+| Design Tokens      | Style Dictionary v4                                    | $0   | Apache-2.0      |
+| Image Sources      | Unsplash, Pexels, Pixabay, Openverse, unDraw, SVG Repo | $0   | Various free    |
+| Image Optimization | Sharp (libvips)                                        | $0   | Apache-2.0      |
+| Fonts              | Google Fonts (self-host)                               | $0   | SIL OFL         |
+| Icons              | Lucide, Heroicons, Tabler                              | $0   | MIT/CC0         |
+| CI/CD              | GitHub Actions                                         | $0   | Free for public |
 
 **Optional (Clearly Identified):**
+
 - Figma MCP (Official) — Requires Figma account; read: free (6/mo Starter), write: Pro+
 - 21st.dev Generative Blocks — Free tier: 1 fetch/day
 - Stable Diffusion Local — Requires GPU (hardware cost)
@@ -399,4 +417,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ---
 
-*Built with design intelligence — free, portable, professional.*
+_Built with design intelligence — free, portable, professional._

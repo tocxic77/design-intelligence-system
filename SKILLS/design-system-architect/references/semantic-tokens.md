@@ -7,7 +7,7 @@ Semantic tokens give **meaning to primitive values**. They answer "what is this 
 ## Token Hierarchy
 
 ```
-Primitive (raw values) 
+Primitive (raw values)
     → Semantic (meaning/purpose)
         → Component (usage/context)
 ```
@@ -15,6 +15,7 @@ Primitive (raw values)
 ## Semantic Color Tokens
 
 ### Background
+
 ```json
 {
   "color": {
@@ -47,6 +48,7 @@ Primitive (raw values)
 ```
 
 ### Text
+
 ```json
 "text": {
   "primary": {
@@ -73,6 +75,7 @@ Primitive (raw values)
 ```
 
 ### Accent (from project)
+
 ```json
 "accent": {
   "primary": {
@@ -99,6 +102,7 @@ Primitive (raw values)
 ```
 
 ### Border
+
 ```json
 "border": {
   "default": {
@@ -121,6 +125,7 @@ Primitive (raw values)
 ```
 
 ### Status (Semantic Colors)
+
 ```json
 "status": {
   "success": {
@@ -145,6 +150,7 @@ Primitive (raw values)
 ## Semantic Spacing Tokens
 
 ### Component Spacing (UI element internal)
+
 ```json
 "spacing": {
   "semantic": {
@@ -165,6 +171,7 @@ Primitive (raw values)
 ```
 
 ## Semantic Border Radius Tokens
+
 ```json
 "border": {
   "semantic": {
@@ -181,6 +188,7 @@ Primitive (raw values)
 ```
 
 ## Semantic Shadow Tokens
+
 ```json
 "shadow": {
   "semantic": {
@@ -199,6 +207,7 @@ Primitive (raw values)
 ```
 
 ## Semantic Typography Tokens
+
 ```json
 "typography": {
   "semantic": {
@@ -260,6 +269,7 @@ Primitive (raw values)
 ```
 
 ## Semantic Motion Tokens
+
 ```json
 "motion": {
   "semantic": {
@@ -279,6 +289,7 @@ Primitive (raw values)
 ```
 
 ## Semantic Breakpoint Tokens
+
 ```json
 "breakpoints": {
   "semantic": {
@@ -291,6 +302,7 @@ Primitive (raw values)
 ```
 
 ## Semantic Z-Index Tokens
+
 ```json
 "zIndex": {
   "semantic": {
@@ -306,6 +318,7 @@ Primitive (raw values)
 ```
 
 ## Semantic Max Width Tokens
+
 ```json
 "maxWidth": {
   "semantic": {
@@ -326,6 +339,7 @@ Primitive (raw values)
 5. **Complete coverage** — All component needs met at semantic level
 
 ## File Structure
+
 ```
 tokens/semantic/
 ├── color.dtcg.json

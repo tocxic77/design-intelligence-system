@@ -1,205 +1,205 @@
-name: "Optimize and Package Assets"
-version: "1.0.0"
-description: "Transform selected assets into optimized, responsive, multi-format deliverables"
-category: "image-research"
-phase: "design"
-estimatedTime: "30-60 minutes"
+name: 'Optimize and Package Assets'
+version: '1.0.0'
+description: 'Transform selected assets into optimized, responsive, multi-format deliverables'
+category: 'image-research'
+phase: 'design'
+estimatedTime: '30-60 minutes'
 prerequisites:
-  - "Asset selection complete (source-assets workflow)"
-  - "Metadata files exist in assets/metadata/"
-  - "Source files downloaded to assets/raw/"
-  - "Optimization tools installed (cwebp, avifenc, cjpeg, exiftool, imagemagick, svgo)"
+  - 'Asset selection complete (source-assets workflow)'
+  - 'Metadata files exist in assets/metadata/'
+  - 'Source files downloaded to assets/raw/'
+  - 'Optimization tools installed (cwebp, avifenc, cjpeg, exiftool, imagemagick, svgo)'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "assets"
-    type: "array"
+  - name: 'assets'
+    type: 'array'
     items:
-      type: "object"
+      type: 'object'
       properties:
-        id: { type: "string" }
-        sourcePath: { type: "string" }
-        metadataPath: { type: "string" }
+        id: { type: 'string' }
+        sourcePath: { type: 'string' }
+        metadataPath: { type: 'string' }
     required: true
 
 steps:
-  - id: "1"
-    name: "Environment Validation"
-    description: "Verify all optimization tools available"
-    type: "validation"
+  - id: '1'
+    name: 'Environment Validation'
+    description: 'Verify all optimization tools available'
+    type: 'validation'
     instructions:
-      - "Check each required tool: cwebp, avifenc, cjpeg, exiftool, convert, svgo"
-      - "Verify versions support needed features"
-      - "Fail fast if any tool missing"
+      - 'Check each required tool: cwebp, avifenc, cjpeg, exiftool, convert, svgo'
+      - 'Verify versions support needed features'
+      - 'Fail fast if any tool missing'
     output:
       tools:
-        type: "object"
+        type: 'object'
         properties:
-          cwebp: { type: "string" }
-          avifenc: { type: "string" }
-          cjpeg: { type: "string" }
-          exiftool: { type: "string" }
-          convert: { type: "string" }
-          svgo: { type: "string" }
+          cwebp: { type: 'string' }
+          avifenc: { type: 'string' }
+          cjpeg: { type: 'string' }
+          exiftool: { type: 'string' }
+          convert: { type: 'string' }
+          svgo: { type: 'string' }
 
-  - id: "2"
-    name: "Source Integrity Check"
-    description: "Verify source files exist and are valid"
-    type: "validation"
+  - id: '2'
+    name: 'Source Integrity Check'
+    description: 'Verify source files exist and are valid'
+    type: 'validation'
     instructions:
-      - "For each asset, verify source file exists"
-      - "Check file is valid image (identify, file)"
-      - "Verify dimensions meet minimums (1920px wide for hero)"
-      - "Check color space (warn if not sRGB)"
+      - 'For each asset, verify source file exists'
+      - 'Check file is valid image (identify, file)'
+      - 'Verify dimensions meet minimums (1920px wide for hero)'
+      - 'Check color space (warn if not sRGB)'
     output:
       integrity:
-        type: "array"
+        type: 'array'
         items:
-          type: "object"
+          type: 'object'
           properties:
-            assetId: { type: "string" }
-            valid: { type: "boolean" }
-            width: { type: "number" }
-            height: { type: "number" }
-            format: { type: "string" }
-            colorSpace: { type: "string" }
-            issues: { type: "array" }
+            assetId: { type: 'string' }
+            valid: { type: 'boolean' }
+            width: { type: 'number' }
+            height: { type: 'number' }
+            format: { type: 'string' }
+            colorSpace: { type: 'string' }
+            issues: { type: 'array' }
 
-  - id: "3"
-    name: "Color Profile Normalization"
-    description: "Convert all sources to sRGB, strip metadata"
-    type: "processing"
+  - id: '3'
+    name: 'Color Profile Normalization'
+    description: 'Convert all sources to sRGB, strip metadata'
+    type: 'processing'
     instructions:
-      - "For each asset:"
-      - "  convert source -colorspace sRGB -strip normalized.jpg"
-      - "  Verify output is sRGB"
-      - "  Save normalized version for encoding"
+      - 'For each asset:'
+      - '  convert source -colorspace sRGB -strip normalized.jpg'
+      - '  Verify output is sRGB'
+      - '  Save normalized version for encoding'
     output:
       normalized:
-        type: "array"
+        type: 'array'
         items:
-          type: "object"
+          type: 'object'
           properties:
-            assetId: { type: "string" }
-            path: { type: "string" }
-            verified: { type: "boolean" }
+            assetId: { type: 'string' }
+            path: { type: 'string' }
+            verified: { type: 'boolean' }
 
-  - id: "4"
-    name: "Responsive Multi-Format Encoding"
-    description: "Generate WebP, AVIF, JPEG at all breakpoints"
-    type: "processing"
+  - id: '4'
+    name: 'Responsive Multi-Format Encoding'
+    description: 'Generate WebP, AVIF, JPEG at all breakpoints'
+    type: 'processing'
     instructions:
-      - "For each normalized asset, encode at widths: 640, 1024, 1920, 2560"
-      - "WebP (primary): cwebp -q 80 -mt -sharp_yuv -resize W 0"
-      - "AVIF (modern): avifenc --quality 50 --speed 6"
-      - "JPEG (fallback): cjpeg -quality 80 -optimize -progressive"
-      - "SVG assets: svgo optimize only (no rasterization)"
-      - "Name format: {asset-id}-{width}.{ext}"
-      - "Output to assets/optimized/"
+      - 'For each normalized asset, encode at widths: 640, 1024, 1920, 2560'
+      - 'WebP (primary): cwebp -q 80 -mt -sharp_yuv -resize W 0'
+      - 'AVIF (modern): avifenc --quality 50 --speed 6'
+      - 'JPEG (fallback): cjpeg -quality 80 -optimize -progressive'
+      - 'SVG assets: svgo optimize only (no rasterization)'
+      - 'Name format: {asset-id}-{width}.{ext}'
+      - 'Output to assets/optimized/'
     output:
       encoded:
-        type: "array"
+        type: 'array'
         items:
-          type: "object"
+          type: 'object'
           properties:
-            assetId: { type: "string" }
+            assetId: { type: 'string' }
             formats:
-              type: "object"
+              type: 'object'
               properties:
-                webp: { type: "array", items: { type: "string" } }
-                avif: { type: "array", items: { type: "string" } }
-                jpeg: { type: "array", items: { type: "string" } }
-                svg: { type: "string" }
+                webp: { type: 'array', items: { type: 'string' } }
+                avif: { type: 'array', items: { type: 'string' } }
+                jpeg: { type: 'array', items: { type: 'string' } }
+                svg: { type: 'string' }
 
-  - id: "5"
-    name: "Metadata Injection"
-    description: "Embed attribution and project metadata in files"
-    type: "processing"
+  - id: '5'
+    name: 'Metadata Injection'
+    description: 'Embed attribution and project metadata in files'
+    type: 'processing'
     instructions:
-      - "For each encoded file (WebP/JPEG):"
-      - "  exiftool -Artist=\"{creator}\" -Copyright=\"{attribution}\""
-      - "  -XMP-dc:Source=\"{sourceUrl}\" -XMP-dc:Rights=\"{license}\""
-      - "  -XMP-xmpRights:WebStatement=\"{licenseUrl}\""
-      - "  -XMP-dc:Subject=\"{moment}\" -XMP-dc:Description=\"{evaluation.notes}\""
-      - "Preserve in all formats where supported"
+      - 'For each encoded file (WebP/JPEG):'
+      - '  exiftool -Artist="{creator}" -Copyright="{attribution}"'
+      - '  -XMP-dc:Source="{sourceUrl}" -XMP-dc:Rights="{license}"'
+      - '  -XMP-xmpRights:WebStatement="{licenseUrl}"'
+      - '  -XMP-dc:Subject="{moment}" -XMP-dc:Description="{evaluation.notes}"'
+      - 'Preserve in all formats where supported'
     output:
       metadataInjected:
-        type: "array"
+        type: 'array'
         items:
-          type: "object"
+          type: 'object'
           properties:
-            assetId: { type: "string" }
-            formats: { type: "array", items: { type: "string" } }
+            assetId: { type: 'string' }
+            formats: { type: 'array', items: { type: 'string' } }
 
-  - id: "6"
-    name: "Manifest Generation"
-    description: "Create manifest.json with srcset entries"
-    type: "generation"
+  - id: '6'
+    name: 'Manifest Generation'
+    description: 'Create manifest.json with srcset entries'
+    type: 'generation'
     instructions:
-      - "Build manifest.json with structure:"
-      - "  { version, generated, images: { assetId: { webp, avif, jpeg, alt, license, attribution } } }"
-      - "Generate srcset strings per format per asset"
-      - "Include alt text from evaluation notes"
-      - "Save to assets/manifest.json"
+      - 'Build manifest.json with structure:'
+      - '  { version, generated, images: { assetId: { webp, avif, jpeg, alt, license, attribution } } }'
+      - 'Generate srcset strings per format per asset'
+      - 'Include alt text from evaluation notes'
+      - 'Save to assets/manifest.json'
     output:
-      manifestPath: { type: "string" }
+      manifestPath: { type: 'string' }
 
-  - id: "7"
-    name: "Attribution & License Documentation"
-    description: "Update ATTRIBUTIONS.md and LICENSES.md"
-    type: "documentation"
+  - id: '7'
+    name: 'Attribution & License Documentation'
+    description: 'Update ATTRIBUTIONS.md and LICENSES.md'
+    type: 'documentation'
     instructions:
-      - "Append to ATTRIBUTIONS.md:"
-      - "  - {asset-id}: {attribution.text} ({attribution.url})"
-      - "Update LICENSES.md table with new assets"
-      - "Verify no NC/ND/viral licenses added"
-      - "Flag any CC BY-SA assets (share-alike requirement)"
+      - 'Append to ATTRIBUTIONS.md:'
+      - '  - {asset-id}: {attribution.text} ({attribution.url})'
+      - 'Update LICENSES.md table with new assets'
+      - 'Verify no NC/ND/viral licenses added'
+      - 'Flag any CC BY-SA assets (share-alike requirement)'
     output:
-      attributionsUpdated: { type: "boolean" }
-      licensesUpdated: { type: "boolean" }
+      attributionsUpdated: { type: 'boolean' }
+      licensesUpdated: { type: 'boolean' }
 
-  - id: "8"
-    name: "Quality Validation"
-    description: "Verify output quality and compliance"
-    type: "validation"
+  - id: '8'
+    name: 'Quality Validation'
+    description: 'Verify output quality and compliance'
+    type: 'validation'
     instructions:
-      - "Check file sizes:"
-      - "  Hero WebP 1920: < 500KB"
-      - "  UI WebP 1024: < 100KB"
-      - "  Icons SVG: < 20KB"
-      - "Verify dimensions match breakpoints"
-      - "Verify color space is sRGB"
-      - "Visual spot-check: no visible artifacts"
-      - "Verify manifest.json valid JSON"
-      - "Verify all assets in manifest have files on disk"
+      - 'Check file sizes:'
+      - '  Hero WebP 1920: < 500KB'
+      - '  UI WebP 1024: < 100KB'
+      - '  Icons SVG: < 20KB'
+      - 'Verify dimensions match breakpoints'
+      - 'Verify color space is sRGB'
+      - 'Visual spot-check: no visible artifacts'
+      - 'Verify manifest.json valid JSON'
+      - 'Verify all assets in manifest have files on disk'
     output:
       validation:
-        type: "object"
+        type: 'object'
         properties:
-          passed: { type: "boolean" }
-          issues: { type: "array" }
+          passed: { type: 'boolean' }
+          issues: { type: 'array' }
 
 outputs:
-  - name: "optimizedAssets"
-    type: "object"
+  - name: 'optimizedAssets'
+    type: 'object'
     properties:
-      manifest: { type: "string" }
-      files: { type: "array" }
-      attributions: { type: "string" }
-      validation: { type: "object" }
+      manifest: { type: 'string' }
+      files: { type: 'array' }
+      attributions: { type: 'string' }
+      validation: { type: 'object' }
 
 acceptanceCriteria:
-  - "All assets encoded in WebP, AVIF, JPEG at 4+ breakpoints"
-  - "Manifest.json valid with complete srcset entries"
-  - "File sizes within limits"
-  - "Color space sRGB verified"
-  - "Attribution metadata injected"
-  - "ATTRIBUTIONS.md and LICENSES.md updated"
-  - "No NC/ND/viral licenses in deliverables"
-  - "SVG assets optimized with svgo"
+  - 'All assets encoded in WebP, AVIF, JPEG at 4+ breakpoints'
+  - 'Manifest.json valid with complete srcset entries'
+  - 'File sizes within limits'
+  - 'Color space sRGB verified'
+  - 'Attribution metadata injected'
+  - 'ATTRIBUTIONS.md and LICENSES.md updated'
+  - 'No NC/ND/viral licenses in deliverables'
+  - 'SVG assets optimized with svgo'
 
 references:
-  - "SKILLS/image-research/references/optimization-pipeline.md"
-  - "SKILLS/laravel-design-implementation/references/asset-pipeline.md"
+  - 'SKILLS/image-research/references/optimization-pipeline.md'
+  - 'SKILLS/laravel-design-implementation/references/asset-pipeline.md'

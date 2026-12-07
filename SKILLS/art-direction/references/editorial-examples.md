@@ -2,53 +2,59 @@
 
 ## Overview
 
-Editorial products prioritize **reading, comprehension, and narrative**. Character is **Calm + Warm** or **Fluid + Editorial**. The interface recedes; content advances. Differentiation comes from *typographic excellence and generous whitespace*.
+Editorial products prioritize **reading, comprehension, and narrative**. Character is **Calm + Warm** or **Fluid + Editorial**. The interface recedes; content advances. Differentiation comes from _typographic excellence and generous whitespace_.
 
 ## Character Profile
 
-| Axis | Position | Rationale |
-|------|----------|-----------|
-| Temperature | **Warm → Calm** | Long-form reading needs comfort, not clinical |
-| Energy | **Calm** | Low arousal supports sustained attention |
-| Tone | **Serious → Playful** | Authority with moments of delight |
-| Structure | **Fluid → Structured** | Content-driven layout, not grid-forced |
+| Axis        | Position               | Rationale                                     |
+| ----------- | ---------------------- | --------------------------------------------- |
+| Temperature | **Warm → Calm**        | Long-form reading needs comfort, not clinical |
+| Energy      | **Calm**               | Low arousal supports sustained attention      |
+| Tone        | **Serious → Playful**  | Authority with moments of delight             |
+| Structure   | **Fluid → Structured** | Content-driven layout, not grid-forced        |
 
 ## Visual World
 
-| Aspect | Treatment |
-|--------|-----------|
-| **Metaphor** | Book / Magazine / Library / Study / Journal |
-| **Materials** | Paper (cream, texture), ink, cloth binding, marginalia |
-| **Atmosphere** | Natural light, soft shadows, golden hour warmth |
-| **Physics** | Page-turn, smooth scroll, gentle transitions |
+| Aspect         | Treatment                                              |
+| -------------- | ------------------------------------------------------ |
+| **Metaphor**   | Book / Magazine / Library / Study / Journal            |
+| **Materials**  | Paper (cream, texture), ink, cloth binding, marginalia |
+| **Atmosphere** | Natural light, soft shadows, golden hour warmth        |
+| **Physics**    | Page-turn, smooth scroll, gentle transitions           |
 
 ## Token Manifest
 
 ### Neutral Ramp: Warm (Cream → Umber)
+
 ```
 50:  #f7f4ee   100: #efe9e0   200: #dfd8c9
 300: #cfc7b2   400: #bdb49a   500: #ada383
 600: #8d8469   700: #6e6650   800: #524d3b
 900: #3a3528   950: #1f1c16
 ```
-*Rationale: Paper-like warmth reduces eye strain. Cream-50 for light, umber-950 for dark.*
+
+_Rationale: Paper-like warmth reduces eye strain. Cream-50 for light, umber-950 for dark._
 
 ### Alternative: Neutral (True Gray)
+
 ```
 50:  #fafafa   100: #f5f5f5   200: #e5e5e5
 300: #d4d4d4   400: #a3a3a3   500: #737373
 600: #525252   700: #404040   800: #262626
 900: #171717   950: #0a0a0a
 ```
-*For more serious/academic editorial. No color cast.*
+
+_For more serious/academic editorial. No color cast._
 
 ### Accent: Whisper Accent (5-10% saturation)
+
 - **Primary:** Deep hue at low saturation (e.g., #5c4d3d warm brown, #3d4d5c cool slate)
 - **Usage:** Links only, occasional pull-quote rule
 - **Never:** Buttons, backgrounds, UI chrome
 - **Hover:** Slightly more saturated (15%), never full
 
 ### Typography
+
 ```
 Display/Headline:  Editorial serif (Fraunces, Canela, Tiempos, GT America)
                    Optical sizing ON, variable font
@@ -63,6 +69,7 @@ Measure:           65-75ch (ideal reading)
 ```
 
 ### Spacing & Layout
+
 ```
 Base unit: 4px (baseline grid)
 Single column: 640-720px max (measure-driven)
@@ -72,31 +79,33 @@ Margins:       48px mobile, 96px desktop
 ```
 
 ### Signature Elements
-| Element | Specification |
-|---------|---------------|
-| **Corners** | 0px (images), 4px (UI), 8px (cards) — minimal |
-| **Dividers** | Invisible (space) or 0.5px hairline warm-300/700 |
-| **Shadows** | None (flat) or paper curl (subtle) on cards |
-| **Motion** | 300-400ms, ease-in-out, page-turn feel |
-| **Icons** | Minimal, 1px stroke, 20×20, only functional |
-| **Focus** | Underline (2px) or subtle background, no ring |
-| **Pull quotes** | Large serif, accent rule left, 1.5× body size |
+
+| Element         | Specification                                    |
+| --------------- | ------------------------------------------------ |
+| **Corners**     | 0px (images), 4px (UI), 8px (cards) — minimal    |
+| **Dividers**    | Invisible (space) or 0.5px hairline warm-300/700 |
+| **Shadows**     | None (flat) or paper curl (subtle) on cards      |
+| **Motion**      | 300-400ms, ease-in-out, page-turn feel           |
+| **Icons**       | Minimal, 1px stroke, 20×20, only functional      |
+| **Focus**       | Underline (2px) or subtle background, no ring    |
+| **Pull quotes** | Large serif, accent rule left, 1.5× body size    |
 
 ## Differentiation Vectors
 
-| Convention | Our Deviation | Why |
-|------------|---------------|-----|
-| Dashboard density | **Single column, maximal whitespace** | Reading focus |
-| Multiple CTAs | **One action per screen (continue reading)** | Decision fatigue |
-| Bright accents | **Whisper accent (links only)** | No distraction |
-| Card grids | **Inline flow, no cards** | Continuous reading |
-| Standard motion | **Slow (300ms+), ease-in-out** | Calm pace |
-| Sidebar nav | **Table of contents / progress** | Contextual |
-| Data tables | **Narrative + annotated, not raw** | Comprehension |
+| Convention        | Our Deviation                                | Why                |
+| ----------------- | -------------------------------------------- | ------------------ |
+| Dashboard density | **Single column, maximal whitespace**        | Reading focus      |
+| Multiple CTAs     | **One action per screen (continue reading)** | Decision fatigue   |
+| Bright accents    | **Whisper accent (links only)**              | No distraction     |
+| Card grids        | **Inline flow, no cards**                    | Continuous reading |
+| Standard motion   | **Slow (300ms+), ease-in-out**               | Calm pace          |
+| Sidebar nav       | **Table of contents / progress**             | Contextual         |
+| Data tables       | **Narrative + annotated, not raw**           | Comprehension      |
 
 ## Component Patterns
 
 ### Article Layout
+
 ```blade
 <article class="article">
   <header class="article-header">
@@ -109,29 +118,29 @@ Margins:       48px mobile, 96px desktop
       <span class="article-read-time">12 min read</span>
     </div>
   </header>
-  
+
   <figure class="article-hero">
     <img src="..." alt="..." loading="eager">
     <figcaption>Caption in muted, small type</figcaption>
   </figure>
-  
+
   <div class="article-body">
     <p class="article-lead">Lead paragraph in slightly larger type...</p>
     <p>Body paragraphs at 1.8 line-height, 70ch measure...</p>
-    
+
     <aside class="pull-quote">
       <blockquote>
         "The interface is not the product. The attention is."
       </blockquote>
       <cite>— Someone Smart</cite>
     </aside>
-    
+
     <figure class="figure-full">
       <img src="..." alt="...">
       <figcaption>Full-bleed figure, caption below</figcaption>
     </figure>
   </div>
-  
+
   <footer class="article-footer">
     <nav class="article-toc">Table of contents</nav>
     <div class="article-tags">Tags</div>
@@ -141,6 +150,7 @@ Margins:       48px mobile, 96px desktop
 ```
 
 ### Table of Contents (Sticky)
+
 ```blade
 <nav class="toc" aria-label="Table of contents">
   <ol class="toc-list">
@@ -154,11 +164,13 @@ Margins:       48px mobile, 96px desktop
   <div class="toc-progress" role="progressbar" aria-valuenow="35"></div>
 </nav>
 ```
+
 - Sticky on desktop, collapsible on mobile
 - Active section highlighted
 - Progress indicator (reading position)
 
 ### Footnotes / Sidenotes
+
 ```blade
 <p>Text with a reference<sup id="fnref-1"><a href="#fn-1" class="footnote-ref">1</a></sup> inline.</p>
 
@@ -171,44 +183,47 @@ Margins:       48px mobile, 96px desktop
   </ol>
 </aside>
 ```
+
 - Desktop: Sidenotes in right margin
 - Mobile: Footnotes at bottom, back-link returns
 
 ### Reading Progress
+
 ```blade
 <div class="reading-progress" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100">
   <div class="reading-progress-bar" style="width: 42%"></div>
 </div>
 ```
+
 - Top of viewport, 2px height
 - Accent color (whisper)
 - Updates on scroll
 
 ## Anti-Patterns for Editorial
 
-| Anti-Pattern | Why It Fails Here | Correction |
-|--------------|-------------------|------------|
-| Dashboard layout | Fragments attention | Single column flow |
-| Sticky CTAs | Interrupts reading | End-of-article only |
-| Pop-ups/modals | Breaks immersion | Inline, contextual |
-| Infinite scroll | No closure, no pacing | Paginated or chaptered |
-| Bright UI chrome | Competes with content | Receding, minimal |
-| Sans-serif body | Fatigue at length | Humanist serif or high-quality sans |
-| Tight line height | Reading strain | 1.7-1.85 |
-| Wide measure | Lost lines | 65-75ch max |
+| Anti-Pattern      | Why It Fails Here     | Correction                          |
+| ----------------- | --------------------- | ----------------------------------- |
+| Dashboard layout  | Fragments attention   | Single column flow                  |
+| Sticky CTAs       | Interrupts reading    | End-of-article only                 |
+| Pop-ups/modals    | Breaks immersion      | Inline, contextual                  |
+| Infinite scroll   | No closure, no pacing | Paginated or chaptered              |
+| Bright UI chrome  | Competes with content | Receding, minimal                   |
+| Sans-serif body   | Fatigue at length     | Humanist serif or high-quality sans |
+| Tight line height | Reading strain        | 1.7-1.85                            |
+| Wide measure      | Lost lines            | 65-75ch max                         |
 
 ## Reference Implementations
 
-| Product | Character | Notable Choices |
-|---------|-----------|-----------------|
-| **Medium** | Calm + Warm | Single column, generous whitespace, TOC |
-| **Substack** | Calm + Warm | Email-first, minimal chrome, serif option |
-| **Notion (docs)** | Calm + Structured | Nested pages, clean typography, slash commands |
-| **Readwise Reader** | Calm + Structured | Highlights, TOC, keyboard nav, TTS |
-| **Kindle / Apple Books** | Calm + Warm | Page-turn, margins, font controls, themes |
-| **The Browser / Longreads** | Calm + Editorial | Curated, minimal, link blog format |
-| **Obsidian / Logseq** | Calm + Structured | Graph view, backlinks, markdown native |
-| **Tldraw / Excalidraw** | Fluid + Playful | Infinite canvas, hand-drawn feel |
+| Product                     | Character         | Notable Choices                                |
+| --------------------------- | ----------------- | ---------------------------------------------- |
+| **Medium**                  | Calm + Warm       | Single column, generous whitespace, TOC        |
+| **Substack**                | Calm + Warm       | Email-first, minimal chrome, serif option      |
+| **Notion (docs)**           | Calm + Structured | Nested pages, clean typography, slash commands |
+| **Readwise Reader**         | Calm + Structured | Highlights, TOC, keyboard nav, TTS             |
+| **Kindle / Apple Books**    | Calm + Warm       | Page-turn, margins, font controls, themes      |
+| **The Browser / Longreads** | Calm + Editorial  | Curated, minimal, link blog format             |
+| **Obsidian / Logseq**       | Calm + Structured | Graph view, backlinks, markdown native         |
+| **Tldraw / Excalidraw**     | Fluid + Playful   | Infinite canvas, hand-drawn feel               |
 
 ## Validation Checklist for Editorial
 

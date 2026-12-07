@@ -1,6 +1,6 @@
 /**
  * Design System Architect Skill - Programmatic API
- * 
+ *
  * Build and manage design tokens at 3 levels with multi-platform adapters
  */
 
@@ -15,30 +15,58 @@ const __dirname = dirname(__filename);
  * Primitive token categories
  */
 export const PRIMITIVE_CATEGORIES = [
-  'color', 'typography', 'spacing', 'border', 'shadow', 'motion', 'breakpoints', 'zIndex'
+  'color',
+  'typography',
+  'spacing',
+  'border',
+  'shadow',
+  'motion',
+  'breakpoints',
+  'zIndex',
 ];
 
 /**
  * Semantic token categories
  */
 export const SEMANTIC_CATEGORIES = [
-  'color', 'spacing', 'border', 'shadow', 'typography', 'motion', 'breakpoints', 'zIndex', 'maxWidth'
+  'color',
+  'spacing',
+  'border',
+  'shadow',
+  'typography',
+  'motion',
+  'breakpoints',
+  'zIndex',
+  'maxWidth',
 ];
 
 /**
  * Component token list
  */
 export const COMPONENT_TOKENS = [
-  'button', 'input', 'badge', 'avatar', 'card', 'container', 'grid', 'stack',
-  'modal', 'toast', 'navigation', 'data-table', 'form-field', 'select', 'checkbox', 'radio', 'textarea'
+  'button',
+  'input',
+  'badge',
+  'avatar',
+  'card',
+  'container',
+  'grid',
+  'stack',
+  'modal',
+  'toast',
+  'navigation',
+  'data-table',
+  'form-field',
+  'select',
+  'checkbox',
+  'radio',
+  'textarea',
 ];
 
 /**
  * Platform adapters
  */
-export const PLATFORM_ADAPTERS = [
-  'css', 'tailwind-v3', 'tailwind-v4', 'js', 'json', 'scss'
-];
+export const PLATFORM_ADAPTERS = ['css', 'tailwind-v3', 'tailwind-v4', 'js', 'json', 'scss'];
 
 /**
  * Validate primitive tokens
@@ -46,14 +74,14 @@ export const PLATFORM_ADAPTERS = [
 export function validatePrimitiveTokens(tokens) {
   const errors = [];
   const warnings = [];
-  
+
   // Check all 8 categories present
   for (const cat of PRIMITIVE_CATEGORIES) {
     if (!tokens[cat]) {
       errors.push(`Missing primitive category: ${cat}`);
     }
   }
-  
+
   // Check no references in primitive tokens
   function checkNoRefs(obj, path = '') {
     for (const [key, value] of Object.entries(obj)) {
@@ -67,19 +95,33 @@ export function validatePrimitiveTokens(tokens) {
     }
   }
   checkNoRefs(tokens);
-  
+
   // Check color ramps have 10 steps
   if (tokens.color) {
     for (const [rampName, ramp] of Object.entries(tokens.color)) {
       if (ramp && typeof ramp === 'object') {
-        const steps = Object.keys(ramp).filter(k => !isNaN(k) || k === '50' || k === '100' || k === '200' || k === '300' || k === '400' || k === '500' || k === '600' || k === '700' || k === '800' || k === '900' || k === '950');
+        const steps = Object.keys(ramp).filter(
+          k =>
+            !isNaN(k) ||
+            k === '50' ||
+            k === '100' ||
+            k === '200' ||
+            k === '300' ||
+            k === '400' ||
+            k === '500' ||
+            k === '600' ||
+            k === '700' ||
+            k === '800' ||
+            k === '900' ||
+            k === '950'
+        );
         if (steps.length < 10 && rampName !== 'accent') {
           warnings.push(`Color ramp ${rampName} has ${steps.length} steps (expected 10)`);
         }
       }
     }
   }
-  
+
   return { errors, warnings, passed: errors.length === 0 };
 }
 
@@ -89,14 +131,14 @@ export function validatePrimitiveTokens(tokens) {
 export function validateSemanticTokens(tokens, primitiveTokens) {
   const errors = [];
   const warnings = [];
-  
+
   // Check all 10 categories present
   for (const cat of SEMANTIC_CATEGORIES) {
     if (!tokens[cat]) {
       errors.push(`Missing semantic category: ${cat}`);
     }
   }
-  
+
   // Check only primitive references
   function checkOnlyPrimitiveRefs(obj, path = '') {
     for (const [key, value] of Object.entries(obj)) {
@@ -128,10 +170,10 @@ export function validateSemanticTokens(tokens, primitiveTokens) {
     }
   }
   checkOnlyPrimitiveRefs(tokens);
-  
+
   // Check dark/light for colors
   if (tokens.color) {
-    for(const [catName, cat] of Object.entries(tokens.color)) {
+    for (const [catName, cat] of Object.entries(tokens.color)) {
       if (cat && typeof cat === 'object') {
         for (const [tokenName, token] of Object.entries(cat)) {
           if (token && typeof token === 'object' && token.$type === 'color') {
@@ -143,7 +185,7 @@ export function validateSemanticTokens(tokens, primitiveTokens) {
       }
     }
   }
-  
+
   return { errors, warnings, passed: errors.length === 0 };
 }
 
@@ -153,14 +195,14 @@ export function validateSemanticTokens(tokens, primitiveTokens) {
 export function validateComponentTokens(tokens, semanticTokens) {
   const errors = [];
   const warnings = [];
-  
+
   // Check all 16 components present
   for (const comp of COMPONENT_TOKENS) {
     if (!tokens[comp]) {
       warnings.push(`Missing component token: ${comp}`);
     }
   }
-  
+
   // Check only semantic references
   function checkOnlySemanticRefs(obj, path = '') {
     for (const [key, value] of Object.entries(obj)) {
@@ -191,7 +233,7 @@ export function validateComponentTokens(tokens, semanticTokens) {
     }
   }
   checkOnlySemanticRefs(tokens);
-  
+
   // Check variant/size/state completeness for each component
   for (const [compName, comp] of Object.entries(tokens)) {
     if (comp && typeof comp === 'object') {
@@ -206,7 +248,7 @@ export function validateComponentTokens(tokens, semanticTokens) {
       }
     }
   }
-  
+
   return { errors, warnings, passed: errors.length === 0 };
 }
 
@@ -216,12 +258,12 @@ export function validateComponentTokens(tokens, semanticTokens) {
 export function validateCrossLevel(primitive, semantic, component) {
   const errors = [];
   const warnings = [];
-  
+
   // Check orphan primitives (not referenced by semantic)
   // This would require full reference graph analysis
-  
+
   // Check orphan semantics (not referenced by component)
-  
+
   return { errors, warnings, passed: errors.length === 0 };
 }
 
@@ -230,7 +272,7 @@ export function validateCrossLevel(primitive, semantic, component) {
  */
 export function generateCSSVariables(tokens) {
   let css = ':root {\n';
-  
+
   function flattenTokens(obj, prefix = '') {
     let result = '';
     for (const [key, value] of Object.entries(obj)) {
@@ -249,16 +291,21 @@ export function generateCSSVariables(tokens) {
     }
     return result;
   }
-  
+
   css += flattenTokens(tokens);
   css += '}\n\n.dark {\n';
-  
+
   // Dark mode overrides for colors
   function flattenDarkTokens(obj, prefix = '') {
     let result = '';
     for (const [key, value] of Object.entries(obj)) {
       const newPrefix = prefix ? `${prefix}-${key}` : key;
-      if (value && typeof value === 'object' && value.dark !== undefined && value.light !== undefined) {
+      if (
+        value &&
+        typeof value === 'object' &&
+        value.dark !== undefined &&
+        value.light !== undefined
+      ) {
         result += `  --${newPrefix}: var(--${newPrefix}-dark);\n`;
       } else if (value && typeof value === 'object') {
         result += flattenDarkTokens(value, newPrefix);
@@ -266,10 +313,10 @@ export function generateCSSVariables(tokens) {
     }
     return result;
   }
-  
+
   css += flattenDarkTokens(tokens);
   css += '}\n';
-  
+
   return css;
 }
 
@@ -278,7 +325,7 @@ export function generateCSSVariables(tokens) {
  */
 export function resolveTokens(tokens, allTokens = {}) {
   const resolved = {};
-  
+
   function resolveValue(value, context) {
     if (typeof value === 'string' && value.startsWith('{') && value.endsWith('}')) {
       const path = value.slice(1, -1).split('.');
@@ -297,7 +344,7 @@ export function resolveTokens(tokens, allTokens = {}) {
     }
     return value;
   }
-  
+
   function resolveObj(obj, context) {
     const result = {};
     for (const [key, value] of Object.entries(obj)) {
@@ -311,7 +358,7 @@ export function resolveTokens(tokens, allTokens = {}) {
     }
     return result;
   }
-  
+
   return resolveObj(tokens, allTokens);
 }
 
@@ -325,5 +372,5 @@ export default {
   validateComponentTokens,
   validateCrossLevel,
   generateCSSVariables,
-  resolveTokens
+  resolveTokens,
 };

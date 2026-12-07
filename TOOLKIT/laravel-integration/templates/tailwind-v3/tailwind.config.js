@@ -72,22 +72,99 @@ module.exports = {
         heading: ['var(--font-family-heading)', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'display-xl': ['var(--font-size-display-xl)', { lineHeight: 'var(--line-height-display-xl)', letterSpacing: 'var(--letter-spacing-display-xl)', fontWeight: 'var(--font-weight-display-xl)' }],
-        'display-lg': ['var(--font-size-display-lg)', { lineHeight: 'var(--line-height-display-lg)', letterSpacing: 'var(--letter-spacing-display-lg)', fontWeight: 'var(--font-weight-display-lg)' }],
-        'display-md': ['var(--font-size-display-md)', { lineHeight: 'var(--line-height-display-md)', letterSpacing: 'var(--letter-spacing-display-md)', fontWeight: 'var(--font-weight-display-md)' }],
-        'heading-xl': ['var(--font-size-heading-xl)', { lineHeight: 'var(--line-height-heading-xl)', letterSpacing: 'var(--letter-spacing-heading-xl)', fontWeight: 'var(--font-weight-heading-xl)' }],
-        'heading-lg': ['var(--font-size-heading-lg)', { lineHeight: 'var(--line-height-heading-lg)', letterSpacing: 'var(--letter-spacing-heading-lg)', fontWeight: 'var(--font-weight-heading-lg)' }],
-        'heading-md': ['var(--font-size-heading-md)', { lineHeight: 'var(--line-height-heading-md)', letterSpacing: 'var(--letter-spacing-heading-md)', fontWeight: 'var(--font-weight-heading-md)' }],
-        'heading-sm': ['var(--font-size-heading-sm)', { lineHeight: 'var(--line-height-heading-sm)', letterSpacing: 'var(--letter-spacing-heading-sm)', fontWeight: 'var(--font-weight-heading-sm)' }],
-        'body-lg': ['var(--font-size-body-lg)', { lineHeight: 'var(--line-height-body-lg)', letterSpacing: 'var(--letter-spacing-body-lg)', fontWeight: 'var(--font-weight-body-lg)' }],
-        'body-md': ['var(--font-size-body-md)', { lineHeight: 'var(--line-height-body-md)', letterSpacing: 'var(--letter-spacing-body-md)', fontWeight: 'var(--font-weight-body-md)' }],
-        'body-sm': ['var(--font-size-body-sm)', { lineHeight: 'var(--line-height-body-sm)', letterSpacing: 'var(--letter-spacing-body-sm)', fontWeight: 'var(--font-weight-body-sm)' }],
-        'caption': ['var(--font-size-caption)', { lineHeight: 'var(--line-height-caption)', letterSpacing: 'var(--letter-spacing-caption)', fontWeight: 'var(--font-weight-caption)' }],
+        'display-xl': [
+          'var(--font-size-display-xl)',
+          {
+            lineHeight: 'var(--line-height-display-xl)',
+            letterSpacing: 'var(--letter-spacing-display-xl)',
+            fontWeight: 'var(--font-weight-display-xl)',
+          },
+        ],
+        'display-lg': [
+          'var(--font-size-display-lg)',
+          {
+            lineHeight: 'var(--line-height-display-lg)',
+            letterSpacing: 'var(--letter-spacing-display-lg)',
+            fontWeight: 'var(--font-weight-display-lg)',
+          },
+        ],
+        'display-md': [
+          'var(--font-size-display-md)',
+          {
+            lineHeight: 'var(--line-height-display-md)',
+            letterSpacing: 'var(--letter-spacing-display-md)',
+            fontWeight: 'var(--font-weight-display-md)',
+          },
+        ],
+        'heading-xl': [
+          'var(--font-size-heading-xl)',
+          {
+            lineHeight: 'var(--line-height-heading-xl)',
+            letterSpacing: 'var(--letter-spacing-heading-xl)',
+            fontWeight: 'var(--font-weight-heading-xl)',
+          },
+        ],
+        'heading-lg': [
+          'var(--font-size-heading-lg)',
+          {
+            lineHeight: 'var(--line-height-heading-lg)',
+            letterSpacing: 'var(--letter-spacing-heading-lg)',
+            fontWeight: 'var(--font-weight-heading-lg)',
+          },
+        ],
+        'heading-md': [
+          'var(--font-size-heading-md)',
+          {
+            lineHeight: 'var(--line-height-heading-md)',
+            letterSpacing: 'var(--letter-spacing-heading-md)',
+            fontWeight: 'var(--font-weight-heading-md)',
+          },
+        ],
+        'heading-sm': [
+          'var(--font-size-heading-sm)',
+          {
+            lineHeight: 'var(--line-height-heading-sm)',
+            letterSpacing: 'var(--letter-spacing-heading-sm)',
+            fontWeight: 'var(--font-weight-heading-sm)',
+          },
+        ],
+        'body-lg': [
+          'var(--font-size-body-lg)',
+          {
+            lineHeight: 'var(--line-height-body-lg)',
+            letterSpacing: 'var(--letter-spacing-body-lg)',
+            fontWeight: 'var(--font-weight-body-lg)',
+          },
+        ],
+        'body-md': [
+          'var(--font-size-body-md)',
+          {
+            lineHeight: 'var(--line-height-body-md)',
+            letterSpacing: 'var(--letter-spacing-body-md)',
+            fontWeight: 'var(--font-weight-body-md)',
+          },
+        ],
+        'body-sm': [
+          'var(--font-size-body-sm)',
+          {
+            lineHeight: 'var(--line-height-body-sm)',
+            letterSpacing: 'var(--letter-spacing-body-sm)',
+            fontWeight: 'var(--font-weight-body-sm)',
+          },
+        ],
+        caption: [
+          'var(--font-size-caption)',
+          {
+            lineHeight: 'var(--line-height-caption)',
+            letterSpacing: 'var(--letter-spacing-caption)',
+            fontWeight: 'var(--font-weight-caption)',
+          },
+        ],
       },
       transitionDuration: {
-        'fast': 'var(--duration-fast)',
-        'normal': 'var(--duration-normal)',
-        'slow': 'var(--duration-slow)',
+        fast: 'var(--duration-fast)',
+        normal: 'var(--duration-normal)',
+        slow: 'var(--duration-slow)',
       },
       transitionTimingFunction: {
         'ease-in': 'var(--ease-in)',
@@ -95,21 +172,21 @@ module.exports = {
         'ease-in-out': 'var(--ease-in-out)',
       },
       zIndex: {
-        'dropdown': 'var(--z-index-dropdown)',
-        'sticky': 'var(--z-index-sticky)',
-        'modal': 'var(--z-index-modal)',
-        'popover': 'var(--z-index-popover)',
-        'tooltip': 'var(--z-index-tooltip)',
-        'toast': 'var(--z-index-toast)',
+        dropdown: 'var(--z-index-dropdown)',
+        sticky: 'var(--z-index-sticky)',
+        modal: 'var(--z-index-modal)',
+        popover: 'var(--z-index-popover)',
+        tooltip: 'var(--z-index-tooltip)',
+        toast: 'var(--z-index-toast)',
       },
       maxWidth: {
-        'narrow': 'var(--max-width-narrow)',
-        'read': 'var(--max-width-read)',
-        'standard': 'var(--max-width-standard)',
-        'wide': 'var(--max-width-wide)',
-        'full': 'var(--max-width-full)',
+        narrow: 'var(--max-width-narrow)',
+        read: 'var(--max-width-read)',
+        standard: 'var(--max-width-standard)',
+        wide: 'var(--max-width-wide)',
+        full: 'var(--max-width-full)',
       },
     },
   },
   plugins: [],
-}
+};

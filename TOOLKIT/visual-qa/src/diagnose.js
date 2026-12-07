@@ -13,45 +13,47 @@ import { generateReport } from './report.js';
 
 export async function diagnose(options) {
   const { url, project, outputDir } = options;
-  
+
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
   const runDir = path.join(outputDir, project, `diagnosis-${timestamp}`);
   await fs.ensureDir(runDir);
   await fs.ensureDir(path.join(runDir, 'screenshots'));
-  
+
   const allFindings = [];
   const runInfo = { url, project, timestamp };
-  let critical = 0, serious = 0, violations = 0;
-  
+  let critical = 0,
+    serious = 0,
+    violations = 0;
+
   const browser = await chromium.launch({ headless: true });
-  
+
   for (const bpName of ['mobile', 'tablet', 'desktop', 'wide']) {
     const bp = BREAKPOINTS[bpName];
     if (!bp) continue;
-    
+
     const context = await browser.newContext({
       viewport: { width: bp.width, height: bp.height },
       deviceScaleFactor: 1,
-      colorScheme: 'light'
+      colorScheme: 'light',
     });
-    
+
     const page = await context.newPage();
-    
+
     try {
       await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
       await page.waitForLoadState('domcontentloaded');
       await waitForFonts(page);
-      
+
       // Run axe-core accessibility audit
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2aa', 'wcag21aa', 'best-practice'])
         .analyze();
-      
+
       for (const violation of results.violations) {
         violations++;
         if (violation.impact === 'critical') critical++;
         if (violation.impact === 'serious') serious++;
-        
+
         for (const node of violation.nodes) {
           allFindings.push({
             id: `A11Y-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
@@ -63,69 +65,73 @@ export async function diagnose(options) {
             classification: 'defect',
             confidence: 0.95,
             element: { selector: node.target.join(' '), html: node.html },
-            evidence: { 
-              rule: violation.id, 
-              description: violation.description, 
+            evidence: {
+              rule: violation.id,
+              description: violation.description,
               help: violation.help,
               helpUrl: violation.helpUrl,
               impact: violation.impact,
               tags: violation.tags,
-              wcag: violation.tags.filter(t => t.startsWith('wcag'))
+              wcag: violation.tags.filter(t => t.startsWith('wcag')),
             },
             diagnosis: {
               probableCause: violation.description,
               rootCause: `Missing ${violation.id} implementation`,
-              tokenGap: getTokenGap(violation.id)
+              tokenGap: getTokenGap(violation.id),
             },
             recommendation: {
               action: `Fix ${violation.id}: ${violation.help}`,
               tokens: getTokensForViolation(violation.id),
-              effort: violation.impact === 'critical' ? 'high' : violation.impact === 'serious' ? 'medium' : 'low'
+              effort:
+                violation.impact === 'critical'
+                  ? 'high'
+                  : violation.impact === 'serious'
+                    ? 'medium'
+                    : 'low',
             },
-            timestamp: new Date().toISOString()
+            timestamp: new Date().toISOString(),
           });
         }
       }
-      
+
       // Additional diagnostics
-      allFindings.push(...await runAdditionalDiagnostics(page, { project, breakpoint: bpName }));
-      
+      allFindings.push(...(await runAdditionalDiagnostics(page, { project, breakpoint: bpName })));
+
       const screenshotPath = path.join(runDir, 'screenshots', `${project}-diagnosis-${bpName}.png`);
       await page.screenshot({ path: screenshotPath, fullPage: true });
-      
     } catch (error) {
       console.error(`Diagnosis error ${bpName}:`, error.message);
     } finally {
       await context.close();
     }
   }
-  
+
   await browser.close();
-  
+
   const report = await generateReport(allFindings, runInfo, runDir);
-  
+
   return {
     reportPath: report.path,
     findings: allFindings,
-    summary: { 
+    summary: {
       total: allFindings.length,
-      violations, 
-      critical, 
+      violations,
+      critical,
       serious,
-      ...report.summary 
+      ...report.summary,
     },
-    runDir
+    runDir,
   };
 }
 
 async function runAdditionalDiagnostics(page, context) {
   const findings = [];
-  
+
   // Check for console errors
   const consoleErrors = await page.evaluate(() => {
     return window.__consoleErrors || [];
   });
-  
+
   if (consoleErrors.length > 0) {
     findings.push({
       id: `DIAG-${Date.now()}`,
@@ -139,17 +145,17 @@ async function runAdditionalDiagnostics(page, context) {
       diagnosis: {
         probableCause: 'JavaScript errors in console',
         rootCause: 'Unhandled exceptions or failed resources',
-        tokenGap: 'N/A'
+        tokenGap: 'N/A',
       },
       recommendation: {
         action: 'Fix JavaScript errors',
         tokens: [],
-        effort: 'high'
+        effort: 'high',
       },
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     });
   }
-  
+
   // Check for missing fonts
   const fontIssues = await page.evaluate(() => {
     const issues = [];
@@ -161,7 +167,7 @@ async function runAdditionalDiagnostics(page, context) {
     }
     return issues;
   });
-  
+
   for (const issue of fontIssues) {
     findings.push({
       id: `DIAG-${Date.now()}`,
@@ -175,17 +181,17 @@ async function runAdditionalDiagnostics(page, context) {
       diagnosis: {
         probableCause: 'Font still loading',
         rootCause: 'Font loading timeout or network issue',
-        tokenGap: 'typography.primitive.fontFamilies'
+        tokenGap: 'typography.primitive.fontFamilies',
       },
       recommendation: {
         action: 'Ensure fonts are preloaded and subset',
         tokens: ['typography.primitive.fontFamilies'],
-        effort: 'medium'
+        effort: 'medium',
       },
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     });
   }
-  
+
   // Check for layout shift indicators
   const layoutShifts = await page.evaluate(() => {
     return new Promise(resolve => {
@@ -197,10 +203,13 @@ async function runAdditionalDiagnostics(page, context) {
         }
       });
       observer.observe({ type: 'layout-shift', buffered: true });
-      setTimeout(() => { observer.disconnect(); resolve(cls); }, 2000);
+      setTimeout(() => {
+        observer.disconnect();
+        resolve(cls);
+      }, 2000);
     });
   });
-  
+
   if (layoutShifts > 0.1) {
     findings.push({
       id: `DIAG-${Date.now()}`,
@@ -214,27 +223,32 @@ async function runAdditionalDiagnostics(page, context) {
       diagnosis: {
         probableCause: `Cumulative Layout Shift: ${layoutShifts.toFixed(3)}`,
         rootCause: 'Elements shifting without reserved space',
-        tokenGap: 'spacing.semantic, typography.semantic'
+        tokenGap: 'spacing.semantic, typography.semantic',
       },
       recommendation: {
         action: 'Reserve space for dynamic content, use aspect-ratio, font-display: swap',
         tokens: ['spacing.semantic', 'typography.semantic'],
-        effort: 'medium'
+        effort: 'medium',
       },
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     });
   }
-  
+
   return findings;
 }
 
 function mapImpact(impact) {
   switch (impact) {
-    case 'critical': return 'critical';
-    case 'serious': return 'high';
-    case 'moderate': return 'medium';
-    case 'minor': return 'low';
-    default: return 'low';
+    case 'critical':
+      return 'critical';
+    case 'serious':
+      return 'high';
+    case 'moderate':
+      return 'medium';
+    case 'minor':
+      return 'low';
+    default:
+      return 'low';
   }
 }
 

@@ -1,119 +1,119 @@
-name: "Migrate Tokens"
-version: "1.0.0"
-description: "Runs versioned migrations between token versions with backup and rollback"
-category: "design-system-architect"
-phase: "maintain"
-estimatedTime: "5 minutes"
+name: 'Migrate Tokens'
+version: '1.0.0'
+description: 'Runs versioned migrations between token versions with backup and rollback'
+category: 'design-system-architect'
+phase: 'maintain'
+estimatedTime: '5 minutes'
 prerequisites:
-  - "Migration scripts exist in migrations/{version}/"
-  - "Current tokens backed up"
+  - 'Migration scripts exist in migrations/{version}/'
+  - 'Current tokens backed up'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "from"
-    type: "string"
+  - name: 'from'
+    type: 'string'
     required: true
-  - name: "to"
-    type: "string"
+  - name: 'to'
+    type: 'string'
     required: true
-  - name: "dryRun"
-    type: "boolean"
+  - name: 'dryRun'
+    type: 'boolean'
     default: false
-  - name: "backup"
-    type: "boolean"
+  - name: 'backup'
+    type: 'boolean'
     default: true
 
 steps:
-  - id: "1"
-    name: "Validate Migration Path"
-    description: "Check migration exists and is valid"
-    type: "validation"
+  - id: '1'
+    name: 'Validate Migration Path'
+    description: 'Check migration exists and is valid'
+    type: 'validation'
     instructions:
-      - "Verify migrations/{from}-to-{to}/ exists"
-      - "Check migration scripts are valid JavaScript"
-      - "Verify from version matches current project version"
-      - "List migrations to apply in order"
+      - 'Verify migrations/{from}-to-{to}/ exists'
+      - 'Check migration scripts are valid JavaScript'
+      - 'Verify from version matches current project version'
+      - 'List migrations to apply in order'
 
-  - id: "2"
-    name: "Create Backup"
-    description: "Backup current tokens before migration"
-    type: "backup"
-    condition: "backup == true"
+  - id: '2'
+    name: 'Create Backup'
+    description: 'Backup current tokens before migration'
+    type: 'backup'
+    condition: 'backup == true'
     instructions:
-      - "Create timestamped backup directory"
-      - "Copy all token files (primitive, semantic, component)"
-      - "Copy version.json"
-      - "Record backup path for rollback"
+      - 'Create timestamped backup directory'
+      - 'Copy all token files (primitive, semantic, component)'
+      - 'Copy version.json'
+      - 'Record backup path for rollback'
 
-  - id: "3"
-    name: "Run Migrations"
-    description: "Execute migration scripts in order"
-    type: "migration"
+  - id: '3'
+    name: 'Run Migrations'
+    description: 'Execute migration scripts in order'
+    type: 'migration'
     instructions:
-      - "For each migration script in order:"
-      - "  Load current tokens"
-      - "  Apply migration transform"
-      - "  Validate intermediate result"
-      - "  Save transformed tokens"
-      - "Migration types:"
-      - "  - Token renames (path mapping)"
-      - "  - Structure changes (restructure objects)"
-      - "  - Add missing tokens (with defaults)"
-      - "  - Value transformations (unit conversions)"
-      - "  - Platform adapter updates"
+      - 'For each migration script in order:'
+      - '  Load current tokens'
+      - '  Apply migration transform'
+      - '  Validate intermediate result'
+      - '  Save transformed tokens'
+      - 'Migration types:'
+      - '  - Token renames (path mapping)'
+      - '  - Structure changes (restructure objects)'
+      - '  - Add missing tokens (with defaults)'
+      - '  - Value transformations (unit conversions)'
+      - '  - Platform adapter updates'
 
-  - id: "4"
-    name: "Validate Post-Migration"
-    description: "Run full validation on migrated tokens"
-    type: "validation"
+  - id: '4'
+    name: 'Validate Post-Migration'
+    description: 'Run full validation on migrated tokens'
+    type: 'validation'
     instructions:
-      - "Run validate-tokens workflow (all levels)"
-      - "Verify all references resolve"
-      - "Check no regressions introduced"
+      - 'Run validate-tokens workflow (all levels)'
+      - 'Verify all references resolve'
+      - 'Check no regressions introduced'
 
-  - id: "5"
-    name: "Update Version & Changelog"
-    description: "Update version.json and CHANGELOG.md"
-    type: "documentation"
+  - id: '5'
+    name: 'Update Version & Changelog'
+    description: 'Update version.json and CHANGELOG.md'
+    type: 'documentation'
     instructions:
-      - "Set version.json version to target version"
-      - "Update systemVersion, token versions, adapter versions"
-      - "Append CHANGELOG.md with migration details"
-      - "List: breaking changes, added, fixed, deprecated"
+      - 'Set version.json version to target version'
+      - 'Update systemVersion, token versions, adapter versions'
+      - 'Append CHANGELOG.md with migration details'
+      - 'List: breaking changes, added, fixed, deprecated'
 
-  - id: "6"
-    name: "Rollback on Failure"
-    description: "Restore backup if validation fails"
-    type: "rollback"
-    condition: "validation failed"
+  - id: '6'
+    name: 'Rollback on Failure'
+    description: 'Restore backup if validation fails'
+    type: 'rollback'
+    condition: 'validation failed'
     instructions:
-      - "Restore tokens from backup"
-      - "Restore version.json"
-      - "Report failure with details"
+      - 'Restore tokens from backup'
+      - 'Restore version.json'
+      - 'Report failure with details'
 
 outputs:
-  - name: "migrationResult"
-    type: "object"
+  - name: 'migrationResult'
+    type: 'object'
     properties:
-      applied: { type: "array" }
-      skipped: { type: "array" }
-      errors: { type: "array" }
-      backupPath: { type: "string" }
-      version: { type: "string" }
-      passed: { type: "boolean" }
+      applied: { type: 'array' }
+      skipped: { type: 'array' }
+      errors: { type: 'array' }
+      backupPath: { type: 'string' }
+      version: { type: 'string' }
+      passed: { type: 'boolean' }
 
 acceptanceCriteria:
-  - "Migration path validated"
-  - "Backup created (if enabled)"
-  - "All migrations applied in order"
-  - "Post-migration validation passes"
-  - "Version and changelog updated"
-  - "Rollback works if validation fails"
-  - "Idempotent (safe to run twice)"
+  - 'Migration path validated'
+  - 'Backup created (if enabled)'
+  - 'All migrations applied in order'
+  - 'Post-migration validation passes'
+  - 'Version and changelog updated'
+  - 'Rollback works if validation fails'
+  - 'Idempotent (safe to run twice)'
 
 references:
-  - "references/migration-guides.md"
-  - "references/versioning.md"
-  - "STANDARDS/token-levels-and-structure.md"
+  - 'references/migration-guides.md'
+  - 'references/versioning.md'
+  - 'STANDARDS/token-levels-and-structure.md'

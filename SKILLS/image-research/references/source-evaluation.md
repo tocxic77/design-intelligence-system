@@ -7,93 +7,100 @@ Image research evaluates **6 free image sources** for licensing, quality, releva
 ## 6 Approved Free Sources
 
 ### 1. Unsplash (unsplash.com)
-| Aspect | Details |
-|--------|---------|
-| **License** | Unsplash License (free commercial, no attribution required) |
-| **API** | Yes (50 req/hour free) |
-| **Quality** | High (professional photography) |
-| **Categories** | Broad (nature, tech, people, architecture) |
-| **Search** | Keywords, collections, colors, orientation |
-| **Attribution** | Appreciated but not required |
-| **Hotlinking** | Allowed via API URLs |
-| **Best For** | Hero images, backgrounds, editorial photography |
+
+| Aspect          | Details                                                     |
+| --------------- | ----------------------------------------------------------- |
+| **License**     | Unsplash License (free commercial, no attribution required) |
+| **API**         | Yes (50 req/hour free)                                      |
+| **Quality**     | High (professional photography)                             |
+| **Categories**  | Broad (nature, tech, people, architecture)                  |
+| **Search**      | Keywords, collections, colors, orientation                  |
+| **Attribution** | Appreciated but not required                                |
+| **Hotlinking**  | Allowed via API URLs                                        |
+| **Best For**    | Hero images, backgrounds, editorial photography             |
 
 ### 2. Pexels (pexels.com)
-| Aspect | Details |
-|--------|---------|
-| **License** | Pexels License (free commercial, no attribution required) |
-| **API** | Yes (200 req/hour free) |
-| **Quality** | High (curated community) |
-| **Categories** | Broad, strong in lifestyle/business |
-| **Search** | Keywords, colors, orientation, size |
-| **Attribution** | Appreciated but not required |
-| **Hotlinking** | Allowed via API URLs |
-| **Best For** | Business, lifestyle, team photos |
+
+| Aspect          | Details                                                   |
+| --------------- | --------------------------------------------------------- |
+| **License**     | Pexels License (free commercial, no attribution required) |
+| **API**         | Yes (200 req/hour free)                                   |
+| **Quality**     | High (curated community)                                  |
+| **Categories**  | Broad, strong in lifestyle/business                       |
+| **Search**      | Keywords, colors, orientation, size                       |
+| **Attribution** | Appreciated but not required                              |
+| **Hotlinking**  | Allowed via API URLs                                      |
+| **Best For**    | Business, lifestyle, team photos                          |
 
 ### 3. Pixabay (pixabay.com)
-| Aspect | Details |
-|--------|---------|
-| **License** | Pixabay License (free commercial, no attribution required) |
-| **API** | Yes (no rate limit published) |
-| **Quality** | Variable (community uploads) |
-| **Categories** | Very broad (illustrations, vectors, video) |
-| **Search** | Keywords, category, colors, orientation, type |
-| **Attribution** | Not required |
-| **Hotlinking** | Allowed |
-| **Best For** | Illustrations, vectors, icons, diverse styles |
+
+| Aspect          | Details                                                    |
+| --------------- | ---------------------------------------------------------- |
+| **License**     | Pixabay License (free commercial, no attribution required) |
+| **API**         | Yes (no rate limit published)                              |
+| **Quality**     | Variable (community uploads)                               |
+| **Categories**  | Very broad (illustrations, vectors, video)                 |
+| **Search**      | Keywords, category, colors, orientation, type              |
+| **Attribution** | Not required                                               |
+| **Hotlinking**  | Allowed                                                    |
+| **Best For**    | Illustrations, vectors, icons, diverse styles              |
 
 ### 4. Openverse (openverse.org) — Creative Commons
-| Aspect | Details |
-|--------|---------|
-| **License** | CC0, CC BY, CC BY-SA (varies per asset) |
-| **API** | Yes (open, no key required) |
-| **Quality** | Variable (museums, archives, creators) |
-| **Categories** | Cultural, historical, scientific, artistic |
-| **Search** | Keywords, license filter, source, aspect ratio |
-| **Attribution** | **Required for CC BY/CC BY-SA** |
-| **Hotlinking** | Varies by provider |
-| **Best For** | Unique, archival, cultural, scientific imagery |
+
+| Aspect          | Details                                        |
+| --------------- | ---------------------------------------------- |
+| **License**     | CC0, CC BY, CC BY-SA (varies per asset)        |
+| **API**         | Yes (open, no key required)                    |
+| **Quality**     | Variable (museums, archives, creators)         |
+| **Categories**  | Cultural, historical, scientific, artistic     |
+| **Search**      | Keywords, license filter, source, aspect ratio |
+| **Attribution** | **Required for CC BY/CC BY-SA**                |
+| **Hotlinking**  | Varies by provider                             |
+| **Best For**    | Unique, archival, cultural, scientific imagery |
 
 ### 5. Wikimedia Commons (commons.wikimedia.org)
-| Aspect | Details |
-|--------|---------|
-| **License** | CC0, CC BY, CC BY-SA, GFDL, Public Domain |
-| **API** | Yes (MediaWiki API) |
-| **Quality** | High (curated, educational) |
-| **Categories** | Encyclopedic (diagrams, maps, scientific, historical) |
-| **Search** | Categories, keywords, license, quality |
-| **Attribution** | **Required for most licenses** |
-| **Hotlinking** | Allowed (with attribution) |
-| **Best For** | Diagrams, maps, technical illustrations, educational |
+
+| Aspect          | Details                                               |
+| --------------- | ----------------------------------------------------- |
+| **License**     | CC0, CC BY, CC BY-SA, GFDL, Public Domain             |
+| **API**         | Yes (MediaWiki API)                                   |
+| **Quality**     | High (curated, educational)                           |
+| **Categories**  | Encyclopedic (diagrams, maps, scientific, historical) |
+| **Search**      | Categories, keywords, license, quality                |
+| **Attribution** | **Required for most licenses**                        |
+| **Hotlinking**  | Allowed (with attribution)                            |
+| **Best For**    | Diagrams, maps, technical illustrations, educational  |
 
 ### 6. GitHub / Code-hosted (raw.githubusercontent.com, etc.)
-| Aspect | Details |
-|--------|---------|
-| **License** | Per repository (MIT, Apache, CC0, custom) |
-| **API** | GitHub API |
-| **Quality** | Project-specific |
-| **Categories** | Illustrations, diagrams, UI kits, icons |
-| **Search** | Repository search, topic tags |
-| **Attribution** | Per license |
-| **Hotlinking** | Allowed via raw URLs |
-| **Best For** | Open-source illustrations, diagram libraries, icon sets |
+
+| Aspect          | Details                                                 |
+| --------------- | ------------------------------------------------------- |
+| **License**     | Per repository (MIT, Apache, CC0, custom)               |
+| **API**         | GitHub API                                              |
+| **Quality**     | Project-specific                                        |
+| **Categories**  | Illustrations, diagrams, UI kits, icons                 |
+| **Search**      | Repository search, topic tags                           |
+| **Attribution** | Per license                                             |
+| **Hotlinking**  | Allowed via raw URLs                                    |
+| **Best For**    | Open-source illustrations, diagram libraries, icon sets |
 
 ## License Verification Matrix
 
-| License | Commercial Use | Attribution Required | Modification | Share Alike | Risk Level |
-|---------|---------------|---------------------|--------------|-------------|------------|
-| **Unsplash** | ✅ | ❌ | ✅ | ❌ | Low |
-| **Pexels** | ✅ | ❌ | ✅ | ❌ | Low |
-| **Pixabay** | ✅ | ❌ | ✅ | ❌ | Low |
-| **CC0** | ✅ | ❌ | ✅ | ❌ | Low |
-| **CC BY** | ✅ | ✅ | ✅ | ❌ | Medium |
-| **CC BY-SA** | ✅ | ✅ | ✅ | ✅ | Medium |
-| **CC BY-NC** | ❌ | ✅ | ✅ | ❌ | **HIGH** (no commercial) |
-| **CC BY-ND** | ✅ | ✅ | ❌ | ❌ | Medium |
-| **GPL** | ✅ | ✅ | ✅ | ✅ | High (viral) |
-| **Custom** | ❓ | ❓ | ❓ | ❓ | **Verify per asset** |
+| License      | Commercial Use | Attribution Required | Modification | Share Alike | Risk Level               |
+| ------------ | -------------- | -------------------- | ------------ | ----------- | ------------------------ |
+| **Unsplash** | ✅             | ❌                   | ✅           | ❌          | Low                      |
+| **Pexels**   | ✅             | ❌                   | ✅           | ❌          | Low                      |
+| **Pixabay**  | ✅             | ❌                   | ✅           | ❌          | Low                      |
+| **CC0**      | ✅             | ❌                   | ✅           | ❌          | Low                      |
+| **CC BY**    | ✅             | ✅                   | ✅           | ❌          | Medium                   |
+| **CC BY-SA** | ✅             | ✅                   | ✅           | ✅          | Medium                   |
+| **CC BY-NC** | ❌             | ✅                   | ✅           | ❌          | **HIGH** (no commercial) |
+| **CC BY-ND** | ✅             | ✅                   | ❌           | ❌          | Medium                   |
+| **GPL**      | ✅             | ✅                   | ✅           | ✅          | High (viral)             |
+| **Custom**   | ❓             | ❓                   | ❓           | ❓          | **Verify per asset**     |
 
 **Red Flags:**
+
 - ❌ **Non-commercial (NC)** — Cannot use in commercial products
 - ❌ **No derivatives (ND)** — Cannot crop, color-correct, compose
 - ❌ **Viral copyleft (GPL, CC BY-SA)** — May require open-sourcing derivatives
@@ -103,45 +110,51 @@ Image research evaluates **6 free image sources** for licensing, quality, releva
 ## Quality Evaluation Criteria
 
 ### Technical Quality
-| Criterion | Minimum | Preferred |
-|-----------|---------|-----------|
-| **Resolution** | 1920px wide | 3000px+ for hero |
-| **Format** | JPEG/PNG | WebP/AVIF source |
-| **Color Space** | sRGB | sRGB |
-| **Compression** | <10% artifacts | Visually lossless |
-| **Sharpness** | In-focus subject | Tack sharp |
+
+| Criterion       | Minimum          | Preferred         |
+| --------------- | ---------------- | ----------------- |
+| **Resolution**  | 1920px wide      | 3000px+ for hero  |
+| **Format**      | JPEG/PNG         | WebP/AVIF source  |
+| **Color Space** | sRGB             | sRGB              |
+| **Compression** | <10% artifacts   | Visually lossless |
+| **Sharpness**   | In-focus subject | Tack sharp        |
 
 ### Composition Quality
-| Criterion | Evaluation |
-|-----------|------------|
-| **Rule of Thirds** | Subject positioned well |
-| **Negative Space** | Room for text overlay |
-| **Color Harmony** | Matches project palette |
-| **Depth of Field** | Appropriate for context |
-| **Lighting** | Consistent with visual world |
+
+| Criterion          | Evaluation                   |
+| ------------------ | ---------------------------- |
+| **Rule of Thirds** | Subject positioned well      |
+| **Negative Space** | Room for text overlay        |
+| **Color Harmony**  | Matches project palette      |
+| **Depth of Field** | Appropriate for context      |
+| **Lighting**       | Consistent with visual world |
 
 ### Relevance Scoring (1-5)
-| Score | Criteria |
-|-------|----------|
-| 5 | Perfect match for moment, metaphor, palette |
-| 4 | Strong match, minor adjustments needed |
-| 3 | Acceptable, requires significant editing |
-| 2 | Weak match, major editing required |
-| 1 | Mismatch, do not use |
+
+| Score | Criteria                                    |
+| ----- | ------------------------------------------- |
+| 5     | Perfect match for moment, metaphor, palette |
+| 4     | Strong match, minor adjustments needed      |
+| 3     | Acceptable, requires significant editing    |
+| 2     | Weak match, major editing required          |
+| 1     | Mismatch, do not use                        |
 
 ## Search Strategy
 
 ### Keyword Formulation
+
 ```
 [Subject] + [Style] + [Mood] + [Technical]
 ```
 
 Examples:
+
 - `"minimal desk setup" + "clean" + "calm" + "horizontal"`
 - `"data visualization" + "isometric" + "futuristic" + "4k"`
 - `"team collaboration" + "documentary" + "warm" + "natural light"`
 
 ### Filter Combination
+
 ```
 Source: Unsplash
 Orientation: Landscape
@@ -151,6 +164,7 @@ License: Free commercial
 ```
 
 ### Batch Search
+
 Search 20-30 candidates per need, score all, select top 3.
 
 ## Asset Metadata Schema
@@ -234,36 +248,42 @@ echo "- img_abc123: Photo by John Doe on Unsplash (https://unsplash.com/photos/a
 ## Attribution Management
 
 ### ATTRIBUTIONS.md Format
+
 ```markdown
 # Image Attributions
 
 ## Project: example-saas
 
 ### Hero Images
+
 - **hero-dashboard-desktop**: Photo by John Doe on Unsplash (https://unsplash.com/photos/abc123)
 - **hero-dashboard-mobile**: Photo by Jane Smith on Pexels (https://pexels.com/photo/456789)
 
 ### Illustrations
+
 - **empty-state-onboarding**: Illustration by Pixabay User (https://pixabay.com/illustrations/xyz789)
 - **error-state**: Vector by OpenClipart (https://openverse.org/image/abc)
 
 ### Diagrams
+
 - **architecture-diagram**: By Wikimedia Contributors, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Architecture.svg)
 
 ---
-*Generated: 2024-01-15*
-*All licenses verified for commercial use.*
+
+_Generated: 2024-01-15_
+_All licenses verified for commercial use._
 ```
 
 ### LICENSES.md Format
+
 ```markdown
 # License Summary
 
-| Asset | Source | License | Commercial | Attribution | ShareAlike |
-|-------|--------|---------|------------|-------------|------------|
-| hero-dashboard-desktop | Unsplash | Unsplash License | ✅ | ❌ | ❌ |
-| empty-state-onboarding | Pixabay | Pixabay License | ✅ | ❌ | ❌ |
-| architecture-diagram | Wikimedia | CC BY-SA 4.0 | ✅ | ✅ | ✅ |
+| Asset                  | Source    | License          | Commercial | Attribution | ShareAlike |
+| ---------------------- | --------- | ---------------- | ---------- | ----------- | ---------- |
+| hero-dashboard-desktop | Unsplash  | Unsplash License | ✅         | ❌          | ❌         |
+| empty-state-onboarding | Pixabay   | Pixabay License  | ✅         | ❌          | ❌         |
+| architecture-diagram   | Wikimedia | CC BY-SA 4.0     | ✅         | ✅          | ✅         |
 
 **No NC (Non-Commercial) licenses used.**
 **No ND (No Derivatives) licenses used.**
@@ -272,13 +292,13 @@ echo "- img_abc123: Photo by John Doe on Unsplash (https://unsplash.com/photos/a
 
 ## Anti-Patterns
 
-| Anti-Pattern | Risk | Correction |
-|--------------|------|------------|
-| Using Google Images | Copyright infringement | Use approved sources only |
-| Skipping license check | Legal liability | Verify every asset |
-| Hotlinking without permission | Bandwidth theft, broken images | Download and self-host |
-| No attribution tracking | Compliance failure | ATTRIBUTIONS.md + LICENSES.md |
-| Using NC-licensed images | Cannot ship commercially | Filter out NC licenses |
-| No optimization | Poor performance | Always optimize (WebP/AVIF) |
-| Single format | Browser compatibility | Multi-format (WebP, AVIF, JPEG) |
-| No responsive sizes | CLS, bandwidth waste | Multiple widths (640, 1024, 1920) |
+| Anti-Pattern                  | Risk                           | Correction                        |
+| ----------------------------- | ------------------------------ | --------------------------------- |
+| Using Google Images           | Copyright infringement         | Use approved sources only         |
+| Skipping license check        | Legal liability                | Verify every asset                |
+| Hotlinking without permission | Bandwidth theft, broken images | Download and self-host            |
+| No attribution tracking       | Compliance failure             | ATTRIBUTIONS.md + LICENSES.md     |
+| Using NC-licensed images      | Cannot ship commercially       | Filter out NC licenses            |
+| No optimization               | Poor performance               | Always optimize (WebP/AVIF)       |
+| Single format                 | Browser compatibility          | Multi-format (WebP, AVIF, JPEG)   |
+| No responsive sizes           | CLS, bandwidth waste           | Multiple widths (640, 1024, 1920) |

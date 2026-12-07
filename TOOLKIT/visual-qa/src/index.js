@@ -13,7 +13,7 @@ export const BREAKPOINTS = {
   mobile: { width: 375, height: 667, name: 'Mobile' },
   tablet: { width: 768, height: 1024, name: 'Tablet' },
   desktop: { width: 1280, height: 720, name: 'Desktop' },
-  wide: { width: 1536, height: 864, name: 'Wide' }
+  wide: { width: 1536, height: 864, name: 'Wide' },
 };
 
 export const BROWSERS = ['chromium', 'firefox', 'webkit'];
@@ -31,18 +31,18 @@ export const INSPECTION_CAPABILITIES = [
   'overlaps',
   'responsive',
   'accessibility',
-  'visual-regression'
+  'visual-regression',
 ];
 
 export const SEVERITY = {
   CRITICAL: 'critical',
   HIGH: 'high',
   MEDIUM: 'medium',
-  LOW: 'low'
+  LOW: 'low',
 };
 
 export const CLASSIFICATION = {
   DEFECT: 'defect',
   INTENTIONAL: 'intentional',
-  WARNING: 'warning'
+  WARNING: 'warning',
 };

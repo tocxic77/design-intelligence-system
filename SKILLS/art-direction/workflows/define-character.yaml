@@ -1,106 +1,106 @@
-name: "Define Character"
-version: "1.0.0"
+name: 'Define Character'
+version: '1.0.0'
 description: "Establish the project's personality archetype, voice, and emotional targets"
-category: "art-direction"
-phase: "define"
-estimatedTime: "45 minutes"
+category: 'art-direction'
+phase: 'define'
+estimatedTime: '45 minutes'
 prerequisites:
-  - "Project brief"
-  - "Stakeholder interviews completed"
-  - "Competitor analysis available"
+  - 'Project brief'
+  - 'Stakeholder interviews completed'
+  - 'Competitor analysis available'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "brief"
-    type: "object"
+  - name: 'brief'
+    type: 'object'
     required: true
-    description: "Project brief with goals, audience, differentiators"
-  - name: "competitors"
-    type: "array"
-    items: { type: "object" }
-    description: "Competitor visual analysis"
+    description: 'Project brief with goals, audience, differentiators'
+  - name: 'competitors'
+    type: 'array'
+    items: { type: 'object' }
+    description: 'Competitor visual analysis'
 
 steps:
-  - id: "1"
-    name: "Select Archetype"
-    description: "Choose primary character archetype"
-    type: "decision"
+  - id: '1'
+    name: 'Select Archetype'
+    description: 'Choose primary character archetype'
+    type: 'decision'
     instructions:
-      - "Review archetype options: The Steward, The Expert, The Partner, The Craftsperson, The Builder, The Explorer, The Rebel, The Sage"
-      - "Match to project goals and audience"
-      - "Document: Archetype name, why selected, 3-5 supporting traits"
+      - 'Review archetype options: The Steward, The Expert, The Partner, The Craftsperson, The Builder, The Explorer, The Rebel, The Sage'
+      - 'Match to project goals and audience'
+      - 'Document: Archetype name, why selected, 3-5 supporting traits'
     outputs:
-      archetype: { type: "object" }
+      archetype: { type: 'object' }
 
-  - id: "2"
-    name: "Define Personality Traits"
-    description: "Extract 5-7 specific personality traits"
-    type: "analysis"
+  - id: '2'
+    name: 'Define Personality Traits'
+    description: 'Extract 5-7 specific personality traits'
+    type: 'analysis'
     instructions:
-      - "From archetype, select specific traits"
-      - "Each trait: name, description, visual implication"
+      - 'From archetype, select specific traits'
+      - 'Each trait: name, description, visual implication'
       - "Example: 'Precise' → clean grids, consistent spacing, minimal decoration"
       - "Avoid generic: 'Modern', 'Clean', 'Simple' — be specific"
     outputs:
-      traits: { type: "array" }
+      traits: { type: 'array' }
 
-  - id: "3"
-    name: "Define Voice Attributes"
-    description: "Establish verbal identity that parallels visual"
-    type: "analysis"
+  - id: '3'
+    name: 'Define Voice Attributes'
+    description: 'Establish verbal identity that parallels visual'
+    type: 'analysis'
     instructions:
-      - "Tone: Formal ↔ Casual, Technical ↔ Accessible, Authoritative ↔ Collaborative"
-      - "Vocabulary: Specific terms to use/avoid"
-      - "Sentence structure: Short/direct vs flowing/explanatory"
-      - "Example phrases for key moments (error, success, empty state)"
+      - 'Tone: Formal ↔ Casual, Technical ↔ Accessible, Authoritative ↔ Collaborative'
+      - 'Vocabulary: Specific terms to use/avoid'
+      - 'Sentence structure: Short/direct vs flowing/explanatory'
+      - 'Example phrases for key moments (error, success, empty state)'
     outputs:
-      voice: { type: "object" }
+      voice: { type: 'object' }
 
-  - id: "4"
-    name: "Set Emotional Targets"
-    description: "Define how users should feel at key moments"
-    type: "analysis"
+  - id: '4'
+    name: 'Set Emotional Targets'
+    description: 'Define how users should feel at key moments'
+    type: 'analysis'
     instructions:
-      - "First impression (0-5 sec): Trust, Curiosity, Confidence, Calm, Energy"
-      - "Task completion: Satisfaction, Relief, Empowerment, Delight"
-      - "Error/Problem: Supported, Not blamed, Clear path forward"
-      - "Long-term: Loyalty, Pride, Mastery, Partnership"
+      - 'First impression (0-5 sec): Trust, Curiosity, Confidence, Calm, Energy'
+      - 'Task completion: Satisfaction, Relief, Empowerment, Delight'
+      - 'Error/Problem: Supported, Not blamed, Clear path forward'
+      - 'Long-term: Loyalty, Pride, Mastery, Partnership'
     outputs:
-      emotionalTargets: { type: "object" }
+      emotionalTargets: { type: 'object' }
 
-  - id: "5"
-    name: "Document Character"
-    description: "Create character specification"
-    type: "documentation"
+  - id: '5'
+    name: 'Document Character'
+    description: 'Create character specification'
+    type: 'documentation'
     instructions:
-      - "Write character.md with all decisions"
-      - "Include: Archetype, Traits, Voice, Emotional Targets"
-      - "Add visual implications per trait"
-      - "Reference competitor differentiation"
+      - 'Write character.md with all decisions'
+      - 'Include: Archetype, Traits, Voice, Emotional Targets'
+      - 'Add visual implications per trait'
+      - 'Reference competitor differentiation'
     outputs:
-      characterDoc: { type: "string" }
+      characterDoc: { type: 'string' }
 
 outputs:
-  - name: "characterResult"
-    type: "object"
+  - name: 'characterResult'
+    type: 'object'
     properties:
-      archetype: { type: "object" }
-      traits: { type: "array" }
-      voice: { type: "object" }
-      emotionalTargets: { type: "object" }
-      characterDoc: { type: "string" }
+      archetype: { type: 'object' }
+      traits: { type: 'array' }
+      voice: { type: 'object' }
+      emotionalTargets: { type: 'object' }
+      characterDoc: { type: 'string' }
 
 acceptanceCriteria:
-  - "Archetype selected with rationale"
-  - "5-7 specific traits with visual implications"
-  - "Voice attributes defined with examples"
-  - "Emotional targets for 4 key moments"
-  - "Character.md created"
+  - 'Archetype selected with rationale'
+  - '5-7 specific traits with visual implications'
+  - 'Voice attributes defined with examples'
+  - 'Emotional targets for 4 key moments'
+  - 'Character.md created'
 
 references:
-  - "references/editorial-examples.md"
-  - "references/saas-examples.md"
-  - "references/corporate-examples.md"
-  - "references/technology-examples.md"
+  - 'references/editorial-examples.md'
+  - 'references/saas-examples.md'
+  - 'references/corporate-examples.md'
+  - 'references/technology-examples.md'

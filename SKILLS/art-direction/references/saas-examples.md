@@ -2,29 +2,30 @@
 
 ## Overview
 
-SaaS products balance **utility, density, and trust**. Character is typically **Precise + Calm** or **Precise + Structured**. The challenge: complex workflows that feel simple. Differentiation comes from *workflow intelligence*, not visual flair.
+SaaS products balance **utility, density, and trust**. Character is typically **Precise + Calm** or **Precise + Structured**. The challenge: complex workflows that feel simple. Differentiation comes from _workflow intelligence_, not visual flair.
 
 ## Character Profile
 
-| Axis | Position | Rationale |
-|------|----------|-----------|
-| Temperature | **Precise** | Professional, competent, reliable |
-| Energy | **Calm → Structured** | Focus support, not excitement |
-| Tone | **Serious → Playful** | Trustworthy with human moments |
-| Structure | **Structured** | Predictable patterns scale |
+| Axis        | Position              | Rationale                         |
+| ----------- | --------------------- | --------------------------------- |
+| Temperature | **Precise**           | Professional, competent, reliable |
+| Energy      | **Calm → Structured** | Focus support, not excitement     |
+| Tone        | **Serious → Playful** | Trustworthy with human moments    |
+| Structure   | **Structured**        | Predictable patterns scale        |
 
 ## Visual World
 
-| Aspect | Treatment |
-|--------|-----------|
-| **Metaphor** | Workspace / Dashboard / Control center / Spreadsheet evolved |
-| **Materials** | Clean surfaces, subtle depth, data-ink, minimal chrome |
-| **Atmosphere** | Cool daylight, even lighting, purposeful shadows |
-| **Physics** | Snappy (120ms), direct manipulation, predictable |
+| Aspect         | Treatment                                                    |
+| -------------- | ------------------------------------------------------------ |
+| **Metaphor**   | Workspace / Dashboard / Control center / Spreadsheet evolved |
+| **Materials**  | Clean surfaces, subtle depth, data-ink, minimal chrome       |
+| **Atmosphere** | Cool daylight, even lighting, purposeful shadows             |
+| **Physics**    | Snappy (120ms), direct manipulation, predictable             |
 
 ## Token Manifest
 
 ### Neutral Ramp: Graphite (Standard) or Slate (Dark-heavy)
+
 ```
 Graphite (default):
 50:  #f0f4f8   100: #d9e2ec   200: #bcccdc
@@ -40,17 +41,19 @@ Slate (dark-native):
 ```
 
 ### Accent: Single Purpose Color
-| Purpose | Color | Usage |
-|---------|-------|-------|
-| **Primary Action** | Cobalt #2563eb | Primary buttons, links, active nav |
-| **Success/Positive** | Emerald #10b981 | Confirmations, completed, growth |
-| **Warning/Attention** | Amber #f59e0b | Pending, review needed, limits |
-| **Error/Destructive** | Red #ef4444 | Errors, deletion, critical |
-| **Info/Neutral** | Blue #3b82f6 | Information, help, neutral actions |
 
-*Rule: One primary accent. Semantic colors for status only.*
+| Purpose               | Color           | Usage                              |
+| --------------------- | --------------- | ---------------------------------- |
+| **Primary Action**    | Cobalt #2563eb  | Primary buttons, links, active nav |
+| **Success/Positive**  | Emerald #10b981 | Confirmations, completed, growth   |
+| **Warning/Attention** | Amber #f59e0b   | Pending, review needed, limits     |
+| **Error/Destructive** | Red #ef4444     | Errors, deletion, critical         |
+| **Info/Neutral**      | Blue #3b82f6    | Information, help, neutral actions |
+
+_Rule: One primary accent. Semantic colors for status only._
 
 ### Typography
+
 ```
 Display/Headline:  Geist / Inter / IBM Plex Sans (geometric)
 Heading:           Same, semibold/bold
@@ -61,6 +64,7 @@ Numerals:          Tabular lining (tnum) for ALL data contexts
 ```
 
 ### Spacing & Layout
+
 ```
 Base unit: 8px (modular)
 Grid: 12-col, 24px gutter
@@ -71,33 +75,35 @@ Density: Compact / Default / Comfortable (user setting)
 ```
 
 ### Signature Elements
-| Element | Specification |
-|---------|---------------|
-| **Corners** | 6px (sm), 8px (md), 12px (lg) — consistent |
-| **Dividers** | 1px graphite-200/700, subtle |
-| **Shadows** | Elevation 1: 0 1px 3px rgba(0,0,0,0.05) |
-| | Elevation 2: 0 4px 12px rgba(0,0,0,0.08) |
-| | Elevation 3: 0 12px 24px rgba(0,0,0,0.12) |
-| **Motion** | 120ms, cubic-bezier(0.2, 0, 0, 1) — snappy |
-| **Icons** | 20×20, 1.5-2px stroke, Lucide/Phosphor style |
-| **Focus** | 2px offset ring: 0 0 0 2px bg, 0 0 0 4px accent |
-| **Loading** | Skeleton matching exact layout (no shift) |
+
+| Element      | Specification                                   |
+| ------------ | ----------------------------------------------- |
+| **Corners**  | 6px (sm), 8px (md), 12px (lg) — consistent      |
+| **Dividers** | 1px graphite-200/700, subtle                    |
+| **Shadows**  | Elevation 1: 0 1px 3px rgba(0,0,0,0.05)         |
+|              | Elevation 2: 0 4px 12px rgba(0,0,0,0.08)        |
+|              | Elevation 3: 0 12px 24px rgba(0,0,0,0.12)       |
+| **Motion**   | 120ms, cubic-bezier(0.2, 0, 0, 1) — snappy      |
+| **Icons**    | 20×20, 1.5-2px stroke, Lucide/Phosphor style    |
+| **Focus**    | 2px offset ring: 0 0 0 2px bg, 0 0 0 4px accent |
+| **Loading**  | Skeleton matching exact layout (no shift)       |
 
 ## Differentiation Vectors
 
-| Convention | Our Deviation | Why |
-|------------|---------------|-----|
-| Dense everything | **Progressive density (compact on hover)** | Scan → Act |
-| Static dashboards | **Configurable widgets + saved views** | User ownership |
-| Sidebar only nav | **Command palette (⌘K) + breadcrumbs** | Power + context |
-| Generic empty states | **Contextual guidance + template start** | Time-to-value |
-| Standard tables | **Inline edit, multi-sort, column pin** | Spreadsheet power |
-| Separate settings | **Contextual settings (⌘,) near feature** | Discoverability |
-| Notification center | **In-context toasts + activity feed** | Relevance |
+| Convention           | Our Deviation                              | Why               |
+| -------------------- | ------------------------------------------ | ----------------- |
+| Dense everything     | **Progressive density (compact on hover)** | Scan → Act        |
+| Static dashboards    | **Configurable widgets + saved views**     | User ownership    |
+| Sidebar only nav     | **Command palette (⌘K) + breadcrumbs**     | Power + context   |
+| Generic empty states | **Contextual guidance + template start**   | Time-to-value     |
+| Standard tables      | **Inline edit, multi-sort, column pin**    | Spreadsheet power |
+| Separate settings    | **Contextual settings (⌘,) near feature**  | Discoverability   |
+| Notification center  | **In-context toasts + activity feed**      | Relevance         |
 
 ## Component Patterns
 
 ### Dashboard Layout
+
 ```blade
 <div class="dashboard">
   <header class="dashboard-header">
@@ -110,7 +116,7 @@ Density: Compact / Default / Comfortable (user setting)
       <button class="btn btn-primary">Create Report</button>
     </div>
   </header>
-  
+
   <div class="dashboard-grid">
     <!-- Metric Row: 4 cards, equal height -->
     <div class="metric-card">
@@ -120,13 +126,13 @@ Density: Compact / Default / Comfortable (user setting)
       <div class="metric-sparkline"><svg>...</svg></div>
     </div>
     <!-- 3 more metric cards -->
-    
+
     <!-- Primary Chart: 2/3 width -->
     <section class="chart-primary" style="grid-column: span 8;">
       <header><h2>Revenue Trend</h2></header>
       <div class="chart-container">...</div>
     </section>
-    
+
     <!-- Secondary: 1/3 width -->
     <aside class="dashboard-sidebar" style="grid-column: span 4;">
       <section class="widget"><h3>Top Customers</h3>...</section>
@@ -137,6 +143,7 @@ Density: Compact / Default / Comfortable (user setting)
 ```
 
 ### Data Table (Advanced)
+
 ```blade
 <div class="data-table-container">
   <div class="data-table-toolbar">
@@ -146,7 +153,7 @@ Density: Compact / Default / Comfortable (user setting)
     </div>
     <div class="density-toggle">...</div>
   </div>
-  
+
   <table class="data-table">
     <thead>
       <tr>
@@ -170,19 +177,21 @@ Density: Compact / Default / Comfortable (user setting)
       </tr>
     </tbody>
   </table>
-  
+
   <div class="data-table-footer">
     <span class="row-count">Showing 1-50 of 1,247</span>
     <nav class="pagination" aria-label="Pages">...</nav>
   </div>
 </div>
 ```
+
 - Column sorting, pinning, resizing
 - Row selection (bulk actions)
 - Inline editing (double-click)
 - Keyboard navigation (arrows, enter, escape)
 
 ### Command Palette
+
 ```blade
 <div class="command-palette" role="dialog" aria-modal="true">
   <div class="command-input-wrapper">
@@ -215,6 +224,7 @@ Density: Compact / Default / Comfortable (user setting)
 ```
 
 ### Empty State (Contextual)
+
 ```blade
 <div class="empty-state">
   <div class="empty-illustration">
@@ -232,31 +242,31 @@ Density: Compact / Default / Comfortable (user setting)
 
 ## Anti-Patterns for SaaS
 
-| Anti-Pattern | Why It Fails Here | Correction |
-|--------------|-------------------|------------|
-| Marketing hero in app | Wasted space, context shift | Functional header, immediate utility |
-| Infinite scroll tables | No pagination, no export | Virtualized + pagination + export |
-| Hidden bulk actions | Power user friction | Visible on selection |
-| Modal for everything | Context loss, mobile pain | Inline, drawer, page |
-| No keyboard shortcuts | Slow power users | ⌘K, ⌘/, ⌘N, ⌘E, arrows |
-| Fixed density | One size fits none | User-controlled density |
-| Generic icons | Cognitive load | Consistent icon system (Lucide) |
-| Color-only status | Accessibility fail | Icon + label + color |
+| Anti-Pattern           | Why It Fails Here           | Correction                           |
+| ---------------------- | --------------------------- | ------------------------------------ |
+| Marketing hero in app  | Wasted space, context shift | Functional header, immediate utility |
+| Infinite scroll tables | No pagination, no export    | Virtualized + pagination + export    |
+| Hidden bulk actions    | Power user friction         | Visible on selection                 |
+| Modal for everything   | Context loss, mobile pain   | Inline, drawer, page                 |
+| No keyboard shortcuts  | Slow power users            | ⌘K, ⌘/, ⌘N, ⌘E, arrows               |
+| Fixed density          | One size fits none          | User-controlled density              |
+| Generic icons          | Cognitive load              | Consistent icon system (Lucide)      |
+| Color-only status      | Accessibility fail          | Icon + label + color                 |
 
 ## Reference Implementations
 
-| Product | Character | Notable Choices |
-|---------|-----------|-----------------|
-| **Linear** | Precise + Calm | ⌘K nav, instant focus, borderless, progressive density |
-| **Notion** | Precise + Calm | Single column, slash commands, nested pages |
-| **Airtable** | Structured + Playful | Spreadsheet+database, views, blocks, color-coded |
-| **Figma** | Bold + Playful | Canvas, multiplayer, plugins, community |
-| **GitHub** | Precise + Serious | Dense, command palette, code-first, actions |
-| **Vercel** | Precise + Structured | Dark native, instant deploy, analytics |
-| **Superhuman** | Precise + Calm | Keyboard-first, 100ms, command bar, split inbox |
-| **Raycast** | Bold + Structured | Extensible, ⌘K everything, snippets |
-| **Height** | Precise + Playful | Game-like, keyboard, customizable |
-| **Attio** | Precise + Warm | CRM as spreadsheet, flexible views |
+| Product        | Character            | Notable Choices                                        |
+| -------------- | -------------------- | ------------------------------------------------------ |
+| **Linear**     | Precise + Calm       | ⌘K nav, instant focus, borderless, progressive density |
+| **Notion**     | Precise + Calm       | Single column, slash commands, nested pages            |
+| **Airtable**   | Structured + Playful | Spreadsheet+database, views, blocks, color-coded       |
+| **Figma**      | Bold + Playful       | Canvas, multiplayer, plugins, community                |
+| **GitHub**     | Precise + Serious    | Dense, command palette, code-first, actions            |
+| **Vercel**     | Precise + Structured | Dark native, instant deploy, analytics                 |
+| **Superhuman** | Precise + Calm       | Keyboard-first, 100ms, command bar, split inbox        |
+| **Raycast**    | Bold + Structured    | Extensible, ⌘K everything, snippets                    |
+| **Height**     | Precise + Playful    | Game-like, keyboard, customizable                      |
+| **Attio**      | Precise + Warm       | CRM as spreadsheet, flexible views                     |
 
 ## Validation Checklist for SaaS
 

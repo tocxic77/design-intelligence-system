@@ -1,124 +1,124 @@
-name: "Build All Tokens"
-version: "1.0.0"
-description: "Orchestrates complete token build: primitive → semantic → component → platform adapters"
-category: "design-system-architect"
-phase: "build"
-estimatedTime: "5-10 minutes"
+name: 'Build All Tokens'
+version: '1.0.0'
+description: 'Orchestrates complete token build: primitive → semantic → component → platform adapters'
+category: 'design-system-architect'
+phase: 'build'
+estimatedTime: '5-10 minutes'
 prerequisites:
-  - "Art direction complete (direction.md)"
-  - "Project token overrides exist (tokens.dtcg.json)"
-  - "Style Dictionary v4 installed"
+  - 'Art direction complete (direction.md)'
+  - 'Project token overrides exist (tokens.dtcg.json)'
+  - 'Style Dictionary v4 installed'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
 
 steps:
-  - id: "1"
-    name: "Load Project Configuration"
-    description: "Load project token overrides and art direction"
-    type: "setup"
+  - id: '1'
+    name: 'Load Project Configuration'
+    description: 'Load project token overrides and art direction'
+    type: 'setup'
     instructions:
-      - "Read tokens.dtcg.json (project overrides)"
-      - "Read direction.md for signature elements (corners, shadows, motion, focus)"
-      - "Verify required fields: neutralRamp, accent, typography"
+      - 'Read tokens.dtcg.json (project overrides)'
+      - 'Read direction.md for signature elements (corners, shadows, motion, focus)'
+      - 'Verify required fields: neutralRamp, accent, typography'
 
-  - id: "2"
-    name: "Build Primitive Tokens"
-    description: "Generate primitive tokens from art direction or defaults"
-    type: "generation"
+  - id: '2'
+    name: 'Build Primitive Tokens'
+    description: 'Generate primitive tokens from art direction or defaults'
+    type: 'generation'
     instructions:
-      - "Load neutral ramp selection (graphite, slate, zinc, neutral, stone)"
-      - "Load accent hue from art direction"
-      - "Load font selections (heading, body, mono)"
-      - "Generate 8 primitive token files in tokens/primitive/"
-      - "Validate: no references, complete scales"
+      - 'Load neutral ramp selection (graphite, slate, zinc, neutral, stone)'
+      - 'Load accent hue from art direction'
+      - 'Load font selections (heading, body, mono)'
+      - 'Generate 8 primitive token files in tokens/primitive/'
+      - 'Validate: no references, complete scales'
 
-  - id: "3"
-    name: "Build Semantic Tokens"
-    description: "Generate semantic tokens from primitives + project overrides"
-    type: "generation"
+  - id: '3'
+    name: 'Build Semantic Tokens'
+    description: 'Generate semantic tokens from primitives + project overrides'
+    type: 'generation'
     instructions:
-      - "Load primitive tokens"
-      - "Apply project overrides from tokens.dtcg.json (deep merge)"
-      - "Generate dark/light for all color tokens"
-      - "Generate 10 semantic token files in tokens/semantic/"
-      - "Validate: only primitive refs, dark/light complete"
+      - 'Load primitive tokens'
+      - 'Apply project overrides from tokens.dtcg.json (deep merge)'
+      - 'Generate dark/light for all color tokens'
+      - 'Generate 10 semantic token files in tokens/semantic/'
+      - 'Validate: only primitive refs, dark/light complete'
 
-  - id: "4"
-    name: "Build Component Tokens"
-    description: "Generate component token APIs from semantic + signature elements"
-    type: "generation"
+  - id: '4'
+    name: 'Build Component Tokens'
+    description: 'Generate component token APIs from semantic + signature elements'
+    type: 'generation'
     instructions:
-      - "Load semantic tokens"
-      - "Read signature elements from direction.md (corners, shadows, motion, focus)"
-      - "Read character from direction.md (affects variant styling)"
-      - "Generate component token APIs for all 16 components"
-      - "Validate: only semantic refs, variant/size/state complete"
+      - 'Load semantic tokens'
+      - 'Read signature elements from direction.md (corners, shadows, motion, focus)'
+      - 'Read character from direction.md (affects variant styling)'
+      - 'Generate component token APIs for all 16 components'
+      - 'Validate: only semantic refs, variant/size/state complete'
 
-  - id: "5"
-    name: "Generate Platform Adapters"
-    description: "Transform tokens to all 6 platform formats"
-    type: "generation"
+  - id: '5'
+    name: 'Generate Platform Adapters'
+    description: 'Transform tokens to all 6 platform formats'
+    type: 'generation'
     instructions:
-      - "CSS: variables.css (:root + .dark)"
-      - "Tailwind v3: tailwind.config.js + tailwind.preset.js"
-      - "Tailwind v4: theme.css (@theme) + globals.css (@custom-variant dark)"
-      - "JavaScript: tokens.js (ESM) + tokens.cjs (CJS)"
-      - "JSON: tokens.json (flat)"
-      - "SCSS: _tokens.scss (map + helpers)"
-      - "Output to dist/{project}/{platform}/"
+      - 'CSS: variables.css (:root + .dark)'
+      - 'Tailwind v3: tailwind.config.js + tailwind.preset.js'
+      - 'Tailwind v4: theme.css (@theme) + globals.css (@custom-variant dark)'
+      - 'JavaScript: tokens.js (ESM) + tokens.cjs (CJS)'
+      - 'JSON: tokens.json (flat)'
+      - 'SCSS: _tokens.scss (map + helpers)'
+      - 'Output to dist/{project}/{platform}/'
 
-  - id: "6"
-    name: "Validate All Outputs"
-    description: "Run validation on all token levels and platform outputs"
-    type: "validation"
+  - id: '6'
+    name: 'Validate All Outputs'
+    description: 'Run validation on all token levels and platform outputs'
+    type: 'validation'
     instructions:
-      - "Primitive: no refs, 8 categories, complete scales"
-      - "Semantic: primitive refs only, 10 categories, dark/light"
-      - "Component: semantic refs only, all components, complete variant/size/state"
-      - "Cross-level: all refs resolve, no orphans"
-      - "CSS: :root + .dark, all tokens present"
-      - "Tailwind v3: theme.extend with CSS vars, darkMode: class, preset"
-      - "Tailwind v4: @theme complete, @custom-variant dark, @utility defs"
-      - "JS: ESM + CJS valid, TypeScript types"
-      - "JSON: flat, all tokens"
-      - "SCSS: map + helpers"
+      - 'Primitive: no refs, 8 categories, complete scales'
+      - 'Semantic: primitive refs only, 10 categories, dark/light'
+      - 'Component: semantic refs only, all components, complete variant/size/state'
+      - 'Cross-level: all refs resolve, no orphans'
+      - 'CSS: :root + .dark, all tokens present'
+      - 'Tailwind v3: theme.extend with CSS vars, darkMode: class, preset'
+      - 'Tailwind v4: @theme complete, @custom-variant dark, @utility defs'
+      - 'JS: ESM + CJS valid, TypeScript types'
+      - 'JSON: flat, all tokens'
+      - 'SCSS: map + helpers'
 
-  - id: "7"
-    name: "Write Version & Changelog"
-    description: "Update version.json and CHANGELOG.md"
-    type: "documentation"
+  - id: '7'
+    name: 'Write Version & Changelog'
+    description: 'Update version.json and CHANGELOG.md'
+    type: 'documentation'
     instructions:
-      - "Increment version per changes (semver)"
-      - "Update version.json with system version, token versions, adapter versions"
-      - "Generate CHANGELOG.md entry with breaking/added/fixed"
-      - "Commit all outputs"
+      - 'Increment version per changes (semver)'
+      - 'Update version.json with system version, token versions, adapter versions'
+      - 'Generate CHANGELOG.md entry with breaking/added/fixed'
+      - 'Commit all outputs'
 
 outputs:
-  - name: "buildResult"
-    type: "object"
+  - name: 'buildResult'
+    type: 'object'
     properties:
-      primitiveTokens: { type: "array" }
-      semanticTokens: { type: "array" }
-      componentTokens: { type: "array" }
-      adapters: { type: "object" }
-      validation: { type: "object" }
-      version: { type: "string" }
+      primitiveTokens: { type: 'array' }
+      semanticTokens: { type: 'array' }
+      componentTokens: { type: 'array' }
+      adapters: { type: 'object' }
+      validation: { type: 'object' }
+      version: { type: 'string' }
 
 acceptanceCriteria:
-  - "All 8 primitive token files generated"
-  - "All 10 semantic token files generated with dark/light"
-  - "All 16 component token files generated"
-  - "All 6 platform adapters generated correctly"
-  - "All validations pass"
-  - "version.json + CHANGELOG.md updated"
+  - 'All 8 primitive token files generated'
+  - 'All 10 semantic token files generated with dark/light'
+  - 'All 16 component token files generated'
+  - 'All 6 platform adapters generated correctly'
+  - 'All validations pass'
+  - 'version.json + CHANGELOG.md updated'
 
 references:
-  - "references/primitive-tokens.md"
-  - "references/semantic-tokens.md"
-  - "references/component-tokens.md"
-  - "references/platform-adapters.md"
-  - "references/versioning.md"
-  - "STANDARDS/token-levels-and-structure.md"
+  - 'references/primitive-tokens.md'
+  - 'references/semantic-tokens.md'
+  - 'references/component-tokens.md'
+  - 'references/platform-adapters.md'
+  - 'references/versioning.md'
+  - 'STANDARDS/token-levels-and-structure.md'

@@ -25,12 +25,12 @@ program
   .description('Generate all Blade components from tokens')
   .requiredOption('-p, --project <name>', 'Project name')
   .option('--output <dir>', 'Output directory', 'resources/views/components')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Generating Blade components...').start();
     try {
       const result = await generateComponents({
         project: options.project,
-        outputDir: options.output
+        outputDir: options.output,
       });
       spinner.succeed('Components generated');
       console.log(chalk.green(`Generated: ${result.count} components`));
@@ -48,13 +48,13 @@ program
   .requiredOption('-p, --project <name>', 'Project name')
   .option('--version <ver>', 'Tailwind version (v3, v4, both)', 'both')
   .option('--output <dir>', 'Output directory', '')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Generating Tailwind config...').start();
     try {
       const result = await generateTailwind({
         project: options.project,
         version: options.version,
-        outputDir: options.output
+        outputDir: options.output,
       });
       spinner.succeed('Tailwind config generated');
       console.log(chalk.green(`Version: ${result.version}`));
@@ -71,12 +71,12 @@ program
   .description('Sync assets to Laravel public directory')
   .requiredOption('-p, --project <name>', 'Project name')
   .option('--laravel <path>', 'Laravel project root', '.')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Syncing assets...').start();
     try {
       const result = await syncAssets({
         project: options.project,
-        laravelRoot: options.laravel
+        laravelRoot: options.laravel,
       });
       spinner.succeed('Assets synced');
       console.log(chalk.green(`Fonts: ${result.fonts} files`));
@@ -96,13 +96,13 @@ program
   .requiredOption('-p, --project <name>', 'Project name')
   .option('--layer <layer>', 'Layer to validate (blade, tailwind, assets, tokens, all)', 'all')
   .option('--url <url>', 'URL for token compliance check', '')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Validating implementation...').start();
     try {
       const result = await validateImplementation({
         project: options.project,
         layer: options.layer,
-        url: options.url
+        url: options.url,
       });
       spinner.succeed('Validation complete');
       console.log(chalk.green(`Errors: ${result.errors.length}`));
@@ -125,12 +125,12 @@ program
   .description('Detect Tailwind version in Laravel project')
   .requiredOption('-p, --project <name>', 'Project name')
   .option('--laravel <path>', 'Laravel project root', '.')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Detecting Tailwind version...').start();
     try {
       const result = await detectTailwindVersion({
         project: options.project,
-        laravelRoot: options.laravel
+        laravelRoot: options.laravel,
       });
       spinner.succeed('Detection complete');
       console.log(chalk.green(`Tailwind: ${result.version}`));

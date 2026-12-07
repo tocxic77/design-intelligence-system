@@ -7,6 +7,7 @@ Component tokens define the **token API for each component**. They consume seman
 ## Component Token Structure
 
 Each component token file contains:
+
 - **Root tokens** — Base styles applied to component root
 - **Variant tokens** — Per-variant overrides
 - **Size tokens** — Per-size overrides
@@ -14,6 +15,7 @@ Each component token file contains:
 - **Sub-component tokens** — Tokens for child elements
 
 ## Button Component Tokens
+
 ```json
 {
   "component": {
@@ -119,6 +121,7 @@ Each component token file contains:
 ```
 
 ## Input Component Tokens
+
 ```json
 {
   "component": {
@@ -192,6 +195,7 @@ Each component token file contains:
 ```
 
 ## Card Component Tokens
+
 ```json
 {
   "component": {
@@ -250,6 +254,7 @@ Each component token file contains:
 ```
 
 ## Badge Component Tokens
+
 ```json
 {
   "component": {
@@ -296,6 +301,7 @@ Each component token file contains:
 ```
 
 ## Avatar Component Tokens
+
 ```json
 {
   "component": {
@@ -312,11 +318,31 @@ Each component token file contains:
         "flexShrink": 0
       },
       "sizes": {
-        "xs": { "width": "24px", "height": "24px", "fontSize": "{typography.semantic.fontSizes.body.xs}" },
-        "sm": { "width": "32px", "height": "32px", "fontSize": "{typography.semantic.fontSizes.body.sm}" },
-        "md": { "width": "40px", "height": "40px", "fontSize": "{typography.semantic.fontSizes.body.md}" },
-        "lg": { "width": "48px", "height": "48px", "fontSize": "{typography.semantic.fontSizes.body.lg}" },
-        "xl": { "width": "64px", "height": "64px", "fontSize": "{typography.semantic.fontSizes.heading.sm}" }
+        "xs": {
+          "width": "24px",
+          "height": "24px",
+          "fontSize": "{typography.semantic.fontSizes.body.xs}"
+        },
+        "sm": {
+          "width": "32px",
+          "height": "32px",
+          "fontSize": "{typography.semantic.fontSizes.body.sm}"
+        },
+        "md": {
+          "width": "40px",
+          "height": "40px",
+          "fontSize": "{typography.semantic.fontSizes.body.md}"
+        },
+        "lg": {
+          "width": "48px",
+          "height": "48px",
+          "fontSize": "{typography.semantic.fontSizes.body.lg}"
+        },
+        "xl": {
+          "width": "64px",
+          "height": "64px",
+          "fontSize": "{typography.semantic.fontSizes.heading.sm}"
+        }
       },
       "slots": {
         "image": {
@@ -334,6 +360,7 @@ Each component token file contains:
 ```
 
 ## Container Component Tokens
+
 ```json
 {
   "component": {
@@ -355,6 +382,7 @@ Each component token file contains:
 ```
 
 ## Grid Component Tokens
+
 ```json
 {
   "component": {
@@ -390,6 +418,7 @@ Each component token file contains:
 ```
 
 ## Stack Component Tokens
+
 ```json
 {
   "component": {
@@ -430,6 +459,7 @@ Each component token file contains:
 6. **No layout in component** — Components don't define their own layout position
 
 ## File Structure
+
 ```
 tokens/component/
 ├── button.dtcg.json
@@ -454,6 +484,7 @@ tokens/component/
 ## Generation from Art Direction
 
 Component tokens are generated from:
+
 1. **Signature elements** (corners, shadows, motion, focus)
 2. **Character** (affects variant style)
 3. **Signature moments** (affects state transitions)

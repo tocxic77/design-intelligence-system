@@ -20,31 +20,33 @@ program
   .requiredOption('-p, --project <name>', 'Project name (e.g., example-fintech)')
   .option('--level <level>', 'Level to validate (primitive, semantic, component, all)', 'all')
   .option('--output <dir>', 'Token output directory', 'dist')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Validating tokens...').start();
     try {
       const result = await validateTokens({
         project: options.project,
         level: options.level,
-        tokenDir: options.output
+        tokenDir: options.output,
       });
-      
+
       if (result.valid) {
         spinner.succeed(chalk.green('Token validation passed'));
       } else {
         spinner.fail(chalk.red('Token validation failed'));
       }
-      
-      console.log(chalk.gray(`Errors: ${result.errors.length}, Warnings: ${result.warnings.length}`));
-      
+
+      console.log(
+        chalk.gray(`Errors: ${result.errors.length}, Warnings: ${result.warnings.length}`)
+      );
+
       for (const err of result.errors) {
         console.error(chalk.red(`  ✗ ${err}`));
       }
-      
+
       for (const warn of result.warnings) {
         console.warn(chalk.yellow(`  ⚠ ${warn}`));
       }
-      
+
       if (!result.valid) {
         process.exit(1);
       }

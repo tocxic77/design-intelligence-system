@@ -13,6 +13,7 @@ SYSTEM_VERSION = MAJOR.MINOR.PATCH
 ```
 
 ### MAJOR (Breaking)
+
 - Token structure changes
 - Token renames/removals
 - Adapter API changes
@@ -20,6 +21,7 @@ SYSTEM_VERSION = MAJOR.MINOR.PATCH
 - Minimum DSH/Node version bump
 
 ### MINOR (Additions, Backward Compatible)
+
 - New primitive tokens (hue ramps, font families)
 - New semantic tokens
 - New component tokens
@@ -28,6 +30,7 @@ SYSTEM_VERSION = MAJOR.MINOR.PATCH
 - Performance improvements
 
 ### PATCH (Fixes)
+
 - Token value corrections (contrast fixes)
 - Adapter bug fixes
 - Documentation updates
@@ -46,6 +49,7 @@ Independent of system version. A project on system v1.5 can be at project v3.2.
 ## Version Files
 
 ### System version.json
+
 ```json
 {
   "version": "2.1.0",
@@ -74,6 +78,7 @@ Independent of system version. A project on system v1.5 can be at project v3.2.
 ```
 
 ### Project version.json
+
 ```json
 {
   "version": "3.2.0",
@@ -95,6 +100,7 @@ Independent of system version. A project on system v1.5 can be at project v3.2.
 ## Release Process
 
 ### System Release
+
 ```bash
 # 1. Update version.json
 # 2. Update CHANGELOG.md
@@ -111,6 +117,7 @@ npm publish
 ```
 
 ### Project Release
+
 ```bash
 # 1. Update PROJECT_SYSTEMS/{project}/version.json
 # 2. Update CHANGELOG.md
@@ -125,14 +132,15 @@ git tag -a example-saas-v3.2.0 -m "Example SaaS v3.2.0"
 
 ## Compatibility Matrix
 
-| System | Tailwind v3 | Tailwind v4 | CSS | JS | JSON | SCSS | Laravel |
-|--------|-------------|-------------|-----|-----|------|------|---------|
+| System | Tailwind v3 | Tailwind v4 | CSS | JS  | JSON | SCSS | Laravel |
+| ------ | ----------- | ----------- | --- | --- | ---- | ---- | ------- |
 | 1.x    | ✅          | ❌          | ✅  | ✅  | ✅   | ✅   | ✅      |
 | 2.x    | ✅          | ✅          | ✅  | ✅  | ✅   | ✅   | ✅      |
 
 ## Dependency Management
 
 ### System Dependencies (package.json)
+
 ```json
 {
   "name": "@design-intelligence/system",
@@ -150,6 +158,7 @@ git tag -a example-saas-v3.2.0 -m "Example SaaS v3.2.0"
 ```
 
 ### Project Dependencies
+
 ```json
 {
   "name": "@design-intelligence/example-saas",
@@ -163,6 +172,7 @@ git tag -a example-saas-v3.2.0 -m "Example SaaS v3.2.0"
 ## Version Resolution
 
 ### At Build Time
+
 ```javascript
 // build-tokens.js
 import systemVersion from '@design-intelligence/system/version.json';
@@ -172,25 +182,28 @@ console.log(`Building with system ${systemVersion.version}, project ${projectVer
 
 // Verify compatibility
 if (!semver.satisfies(systemVersion.version, projectVersion.systemVersion)) {
-  throw new Error(`System version ${systemVersion.version} incompatible with project requirement ${projectVersion.systemVersion}`);
+  throw new Error(
+    `System version ${systemVersion.version} incompatible with project requirement ${projectVersion.systemVersion}`
+  );
 }
 ```
 
 ### At Runtime (Laravel)
+
 ```php
 // DesignSystemServiceProvider.php
 public function boot(): void
 {
     $systemVersion = json_decode(file_get_contents(base_path('vendor/design-intelligence/system/version.json')), true);
     $projectVersion = json_decode(file_get_contents(base_path('design-system/version.json')), true);
-    
+
     if (!version_compare($systemVersion['version'], $projectVersion['systemVersion'], '>=')) {
         \Log::warning("Design system version mismatch", [
             'system' => $systemVersion['version'],
             'project_requires' => $projectVersion['systemVersion']
         ]);
     }
-    
+
     // Share versions with Blade
     view()->share('designSystemVersion', $systemVersion['version']);
     view()->share('projectVersion', $projectVersion['version']);
@@ -206,12 +219,12 @@ design-system-architect drift --project=example-saas
 # Output:
 # SYSTEM: 2.1.0
 # PROJECT: 3.2.0 (requires system ^2.0.0) ✅
-# 
+#
 # TOKENS:
 #   primitive: 2.1.0 (project uses 2.1.0) ✅
 #   semantic:  2.1.0 (project uses 2.1.0) ✅
 #   component: 2.1.0 (project uses 2.0.0) ⚠️  OUTDATED
-# 
+#
 # ADAPTERS:
 #   tailwind-v3: 2.1.0 (project uses 2.1.0) ✅
 #   css: 2.1.0 (project uses 2.1.0) ✅
@@ -236,7 +249,8 @@ design-system-architect drift --project=example-saas
 ## Breaking Change Communication
 
 ### Deprecation Notices
-```markdown
+
+````markdown
 # DEPRECATED: color.brand.primary
 
 **Since:** v2.0.0
@@ -251,16 +265,20 @@ design-system-architect drift --project=example-saas
   }
 }
 ```
+````
+
 ```
 
 ### Migration Timeline
 ```
+
 v2.0.0 ────────────────── v3.0.0
-   │                        │
-   ├─ Deprecation notice   ├─ Removal
-   ├─ Migration guide      ├─ Codemod
-   └─ 6 months             └─ 1 month notice
-```
+│ │
+├─ Deprecation notice ├─ Removal
+├─ Migration guide ├─ Codemod
+└─ 6 months └─ 1 month notice
+
+````
 
 ## Version Commands
 
@@ -276,4 +294,4 @@ design-system-architect version:bump --project=example-saas --type=minor
 
 # Generate changelog
 design-system-architect changelog --project=example-saas --from=3.1.0 --to=3.2.0
-```
+````

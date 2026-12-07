@@ -1,140 +1,140 @@
-name: "Build Semantic Tokens"
-version: "1.0.0"
-description: "Generate semantic tokens from primitives + project overrides"
-category: "design-system-architect"
-phase: "build"
-estimatedTime: "2 minutes"
+name: 'Build Semantic Tokens'
+version: '1.0.0'
+description: 'Generate semantic tokens from primitives + project overrides'
+category: 'design-system-architect'
+phase: 'build'
+estimatedTime: '2 minutes'
 prerequisites:
-  - "Primitive tokens built"
-  - "Project token overrides exist (tokens.dtcg.json)"
+  - 'Primitive tokens built'
+  - 'Project token overrides exist (tokens.dtcg.json)'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
 
 steps:
-  - id: "1"
-    name: "Load Primitives & Project Overrides"
-    description: "Load primitive tokens and project.dtcg.json"
-    type: "setup"
+  - id: '1'
+    name: 'Load Primitives & Project Overrides'
+    description: 'Load primitive tokens and project.dtcg.json'
+    type: 'setup'
     instructions:
-      - "Load all 8 primitive token files"
-      - "Load tokens.dtcg.json (project overrides)"
-      - "Extract project.accent, project.neutralRamp overrides"
+      - 'Load all 8 primitive token files'
+      - 'Load tokens.dtcg.json (project overrides)'
+      - 'Extract project.accent, project.neutralRamp overrides'
 
-  - id: "2"
-    name: "Build Semantic Color"
-    description: "Background, text, accent, border, status (dark/light)"
-    type: "generation"
+  - id: '2'
+    name: 'Build Semantic Color'
+    description: 'Background, text, accent, border, status (dark/light)'
+    type: 'generation'
     instructions:
-      - "Background: primary, secondary, tertiary, inverse, accent (dark/light from neutral ramp)"
-      - "Text: primary, secondary, muted, inverse, link (dark/light from neutral ramp)"
-      - "Accent: primary, onPrimary, primaryHover, primaryActive, secondary (from project.accent)"
-      - "Border: default, focus, error, success (dark/light)"
-      - "Status: success, warning, error, info (dark/light from hue ramps)"
-      - "All colors: dark AND light required"
-      - "References: {color.primitive.*.*}"
-      - "Apply project overrides (deep merge)"
+      - 'Background: primary, secondary, tertiary, inverse, accent (dark/light from neutral ramp)'
+      - 'Text: primary, secondary, muted, inverse, link (dark/light from neutral ramp)'
+      - 'Accent: primary, onPrimary, primaryHover, primaryActive, secondary (from project.accent)'
+      - 'Border: default, focus, error, success (dark/light)'
+      - 'Status: success, warning, error, info (dark/light from hue ramps)'
+      - 'All colors: dark AND light required'
+      - 'References: {color.primitive.*.*}'
+      - 'Apply project overrides (deep merge)'
 
-  - id: "3"
-    name: "Build Semantic Spacing"
-    description: "Component and layout spacing"
-    type: "generation"
+  - id: '3'
+    name: 'Build Semantic Spacing'
+    description: 'Component and layout spacing'
+    type: 'generation'
     instructions:
-      - "component: xs(1), sm(2), md(4), lg(6), xl(8) → references spacing.primitive"
-      - "layout: gutter(6), section(16), page(24) → references spacing.primitive"
+      - 'component: xs(1), sm(2), md(4), lg(6), xl(8) → references spacing.primitive'
+      - 'layout: gutter(6), section(16), page(24) → references spacing.primitive'
 
-  - id: "4"
-    name: "Build Semantic Border"
-    description: "Component border radius"
-    type: "generation"
+  - id: '4'
+    name: 'Build Semantic Border'
+    description: 'Component border radius'
+    type: 'generation'
     instructions:
-      - "radius.component: sm(2), md(4), lg(6), full → references border.primitive.radius"
+      - 'radius.component: sm(2), md(4), lg(6), full → references border.primitive.radius'
 
-  - id: "5"
-    name: "Build Semantic Shadow"
-    description: "Elevation and focus ring"
-    type: "generation"
+  - id: '5'
+    name: 'Build Semantic Shadow'
+    description: 'Elevation and focus ring'
+    type: 'generation'
     instructions:
-      - "elevation: 1-4 → references shadow.primitive.elevation"
-      - "focusRing → references shadow.primitive.focusRing"
+      - 'elevation: 1-4 → references shadow.primitive.elevation'
+      - 'focusRing → references shadow.primitive.focusRing'
 
-  - id: "6"
-    name: "Build Semantic Typography"
-    description: "Font families, weights, sizes, line heights, letter spacings"
-    type: "generation"
+  - id: '6'
+    name: 'Build Semantic Typography'
+    description: 'Font families, weights, sizes, line heights, letter spacings'
+    type: 'generation'
     instructions:
-      - "fontFamilies: sans, heading, mono → references typography.primitive.fontFamilies"
-      - "fontWeights: normal, medium, semibold, bold → references typography.primitive.fontWeights"
-      - "fontSizes: heading(xl,lg,md,sm), body(lg,md,sm,xs) → references typography.primitive.fontSizes"
-      - "lineHeights: heading/body variants → references typography.primitive.lineHeights"
-      - "letterSpacings: heading/body variants → references typography.primitive.letterSpacings"
+      - 'fontFamilies: sans, heading, mono → references typography.primitive.fontFamilies'
+      - 'fontWeights: normal, medium, semibold, bold → references typography.primitive.fontWeights'
+      - 'fontSizes: heading(xl,lg,md,sm), body(lg,md,sm,xs) → references typography.primitive.fontSizes'
+      - 'lineHeights: heading/body variants → references typography.primitive.lineHeights'
+      - 'letterSpacings: heading/body variants → references typography.primitive.letterSpacings'
 
-  - id: "7"
-    name: "Build Semantic Motion"
-    description: "Duration and easing"
-    type: "generation"
+  - id: '7'
+    name: 'Build Semantic Motion'
+    description: 'Duration and easing'
+    type: 'generation'
     instructions:
-      - "duration: instant(0), fast(1), normal(2), slow(4) → references motion.primitive.duration"
-      - "easing: standard, decelerate, accelerate → references motion.primitive.easing"
+      - 'duration: instant(0), fast(1), normal(2), slow(4) → references motion.primitive.duration'
+      - 'easing: standard, decelerate, accelerate → references motion.primitive.easing'
 
-  - id: "8"
-    name: "Build Semantic Breakpoints"
-    description: "Named breakpoints"
-    type: "generation"
+  - id: '8'
+    name: 'Build Semantic Breakpoints'
+    description: 'Named breakpoints'
+    type: 'generation'
     instructions:
-      - "mobile, tablet, desktop, wide → references breakpoints.primitive"
+      - 'mobile, tablet, desktop, wide → references breakpoints.primitive'
 
-  - id: "9"
-    name: "Build Semantic Z-Index"
-    description: "Named layers"
-    type: "generation"
+  - id: '9'
+    name: 'Build Semantic Z-Index'
+    description: 'Named layers'
+    type: 'generation'
     instructions:
-      - "dropdown, sticky, modalBackdrop, modal, popover, tooltip, toast → references zIndex.primitive"
+      - 'dropdown, sticky, modalBackdrop, modal, popover, tooltip, toast → references zIndex.primitive'
 
-  - id: "10"
-    name: "Build Semantic Max Width"
-    description: "Content width constraints"
-    type: "generation"
+  - id: '10'
+    name: 'Build Semantic Max Width'
+    description: 'Content width constraints'
+    type: 'generation'
     instructions:
-      - "narrow(480px), read(720px), standard(1024px), wide(1440px)"
-      - "Static values (not primitive references)"
+      - 'narrow(480px), read(720px), standard(1024px), wide(1440px)'
+      - 'Static values (not primitive references)'
 
-  - id: "11"
-    name: "Write Semantic Token Files"
-    description: "Output 10 DTCG files to tokens/semantic/"
-    type: "output"
+  - id: '11'
+    name: 'Write Semantic Token Files'
+    description: 'Output 10 DTCG files to tokens/semantic/'
+    type: 'output'
     instructions:
-      - "color.dtcg.json"
-      - "spacing.dtcg.json"
-      - "border.dtcg.json"
-      - "shadow.dtcg.json"
-      - "typography.dtcg.json"
-      - "motion.dtcg.json"
-      - "breakpoints.dtcg.json"
-      - "zIndex.dtcg.json"
-      - "maxWidth.dtcg.json"
+      - 'color.dtcg.json'
+      - 'spacing.dtcg.json'
+      - 'border.dtcg.json'
+      - 'shadow.dtcg.json'
+      - 'typography.dtcg.json'
+      - 'motion.dtcg.json'
+      - 'breakpoints.dtcg.json'
+      - 'zIndex.dtcg.json'
+      - 'maxWidth.dtcg.json'
 
 outputs:
-  - name: "semanticTokens"
-    type: "array"
-    items: { type: "string" }
+  - name: 'semanticTokens'
+    type: 'array'
+    items: { type: 'string' }
 
 acceptanceCriteria:
-  - "All 10 semantic token files generated"
-  - "Color: 5 categories, all dark/light, primitive refs only"
-  - "Spacing: component + layout, primitive refs"
-  - "Border: component radius, primitive refs"
-  - "Shadow: elevation + focusRing, primitive refs"
-  - "Typography: 5 subcategories, primitive refs"
-  - "Motion: duration + easing, primitive refs"
-  - "Breakpoints: 4 named, primitive refs"
-  - "Z-Index: 7 layers, primitive refs"
-  - "MaxWidth: 4 constraints, static values"
-  - "Project overrides applied (deep merge)"
-  - "No semantic or component references"
+  - 'All 10 semantic token files generated'
+  - 'Color: 5 categories, all dark/light, primitive refs only'
+  - 'Spacing: component + layout, primitive refs'
+  - 'Border: component radius, primitive refs'
+  - 'Shadow: elevation + focusRing, primitive refs'
+  - 'Typography: 5 subcategories, primitive refs'
+  - 'Motion: duration + easing, primitive refs'
+  - 'Breakpoints: 4 named, primitive refs'
+  - 'Z-Index: 7 layers, primitive refs'
+  - 'MaxWidth: 4 constraints, static values'
+  - 'Project overrides applied (deep merge)'
+  - 'No semantic or component references'
 
 references:
-  - "references/semantic-tokens.md"
-  - "STANDARDS/token-levels-and-structure.md"
+  - 'references/semantic-tokens.md'
+  - 'STANDARDS/token-levels-and-structure.md'

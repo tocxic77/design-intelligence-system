@@ -17,7 +17,7 @@ const __dirname = path.dirname(__filename);
 export const PROJECTS = ['agro-corporate', 'saas-platform', 'editorial-consulting'];
 export const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900, deviceScaleFactor: 1 },
-  { name: 'mobile', width: 390, height: 844, deviceScaleFactor: 2 }
+  { name: 'mobile', width: 390, height: 844, deviceScaleFactor: 2 },
 ];
 
 const BASE_URL = 'http://127.0.0.1:7351/demo';
@@ -28,8 +28,10 @@ const BASE_URL = 'http://127.0.0.1:7351/demo';
 async function findProjectRoot() {
   let current = process.cwd();
   while (current !== path.parse(current).root) {
-    if (await fs.pathExists(path.join(current, 'PROJECT_SYSTEMS')) && 
-        await fs.pathExists(path.join(current, 'demo'))) {
+    if (
+      (await fs.pathExists(path.join(current, 'PROJECT_SYSTEMS'))) &&
+      (await fs.pathExists(path.join(current, 'demo')))
+    ) {
       return current;
     }
     current = path.dirname(current);
@@ -59,7 +61,10 @@ async function getVersionInfo(projectRoot) {
   try {
     const { execSync } = await import('child_process');
     const commit = execSync('git rev-parse HEAD', { cwd: projectRoot, encoding: 'utf-8' }).trim();
-    const shortCommit = execSync('git rev-parse --short HEAD', { cwd: projectRoot, encoding: 'utf-8' }).trim();
+    const shortCommit = execSync('git rev-parse --short HEAD', {
+      cwd: projectRoot,
+      encoding: 'utf-8',
+    }).trim();
     return { commit, shortCommit };
   } catch {
     return { commit: 'unknown', shortCommit: 'unknown' };
@@ -73,27 +78,27 @@ async function captureBaseline(project, viewport, options = {}) {
   const projectRoot = await findProjectRoot();
   const baselineDir = getBaselineDir(projectRoot, project);
   await fs.ensureDir(baselineDir);
-  
+
   const versionInfo = await getVersionInfo(projectRoot);
   const timestamp = new Date().toISOString();
-  
+
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     deviceScaleFactor: viewport.deviceScaleFactor,
     // Disable animations for deterministic captures
-    reducedMotion: 'reduce'
+    reducedMotion: 'reduce',
   });
-  
+
   const page = await context.newPage();
-  
+
   try {
     const url = `${BASE_URL}/${project}/`;
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
-    
+
     // Wait for fonts to load
     await page.waitForFunction(() => document.fonts.ready.then(() => true));
-    
+
     // Scroll to trigger lazy-loaded images, then wait for them
     await page.evaluate(async () => {
       const height = document.documentElement.scrollHeight;
@@ -104,46 +109,51 @@ async function captureBaseline(project, viewport, options = {}) {
       }
       window.scrollTo(0, 0);
     });
-    
+
     // Wait for images to load (including lazy-loaded ones now in view)
-    await page.waitForFunction(() => {
-      const images = Array.from(document.images);
-      return images.every(img => img.complete);
-    }, { timeout: 30000 }).catch(() => {
-      // Some images may never load (e.g., missing src), continue anyway
-      console.log('  ⚠️ Some images did not complete loading, continuing...');
-    });
-    
+    await page
+      .waitForFunction(
+        () => {
+          const images = Array.from(document.images);
+          return images.every(img => img.complete);
+        },
+        { timeout: 30000 }
+      )
+      .catch(() => {
+        // Some images may never load (e.g., missing src), continue anyway
+        console.log('  ⚠️ Some images did not complete loading, continuing...');
+      });
+
     // Additional wait for any remaining lazy-loaded content
     await page.waitForTimeout(1000);
-    
+
     // Scroll to top to ensure consistent position
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(300);
-    
+
     // Handle dynamic elements (animations, dates, etc.)
     await handleDynamicElements(page);
-    
+
     // Capture full page screenshot
     const screenshotPath = path.join(baselineDir, `${project}-${viewport.name}.png`);
-    await page.screenshot({ 
-      path: screenshotPath, 
+    await page.screenshot({
+      path: screenshotPath,
       fullPage: true,
-      animations: 'disabled'
+      animations: 'disabled',
     });
-    
+
     // Capture viewport-only screenshot for comparison
     const viewportPath = path.join(baselineDir, `${project}-${viewport.name}-viewport.png`);
-    await page.screenshot({ 
-      path: viewportPath, 
+    await page.screenshot({
+      path: viewportPath,
       fullPage: false,
-      animations: 'disabled'
+      animations: 'disabled',
     });
-    
+
     // Compute hash
     const hash = await computeHash(screenshotPath);
     const viewportHash = await computeHash(viewportPath);
-    
+
     // Create metadata
     const metadata = {
       project,
@@ -164,18 +174,17 @@ async function captureBaseline(project, viewport, options = {}) {
         waitForImages: true,
         animationsDisabled: true,
         reducedMotion: true,
-        scrollToTop: true
-      }
+        scrollToTop: true,
+      },
     };
-    
+
     const metadataPath = path.join(baselineDir, `${project}-${viewport.name}.json`);
     await fs.writeJson(metadataPath, metadata, { spaces: 2 });
-    
+
     console.log(`  ✅ ${project}/${viewport.name}: ${screenshotPath} (${hash.slice(0, 16)})`);
-    
+
     await browser.close();
     return { success: true, metadata, screenshotPath, viewportPath };
-    
   } catch (error) {
     await browser.close();
     throw error;
@@ -196,38 +205,40 @@ async function handleDynamicElements(page) {
         transition-delay: 0s !important;
         scroll-behavior: auto !important;
       }
-    `
+    `,
   });
-  
+
   // Replace dynamic content with placeholders
   await page.evaluate(() => {
     // Replace dates/times
-    const dateElements = document.querySelectorAll('[data-dynamic="date"], [data-dynamic="time"], .current-date, .current-time, .timestamp');
+    const dateElements = document.querySelectorAll(
+      '[data-dynamic="date"], [data-dynamic="time"], .current-date, .current-time, .timestamp'
+    );
     dateElements.forEach(el => {
       el.textContent = 'DYNAMIC_DATE';
       el.setAttribute('data-visual-baseline-masked', 'true');
     });
-    
+
     // Replace counters
     const counterElements = document.querySelectorAll('[data-dynamic="counter"], .counter, .count');
     counterElements.forEach(el => {
       el.textContent = '000';
       el.setAttribute('data-visual-baseline-masked', 'true');
     });
-    
+
     // Replace random content
     const randomElements = document.querySelectorAll('[data-dynamic="random"], .random-content');
     randomElements.forEach(el => {
       el.textContent = 'DYNAMIC_CONTENT';
       el.setAttribute('data-visual-baseline-masked', 'true');
     });
-    
+
     // Pause video/audio
     document.querySelectorAll('video, audio').forEach(media => {
       media.pause();
       media.currentTime = 0;
     });
-    
+
     // Stop animated GIFs (not fully possible, but we can try)
     document.querySelectorAll('img[src$=".gif"]').forEach(img => {
       img.setAttribute('data-visual-baseline-gif', 'true');
@@ -244,15 +255,15 @@ async function compareImages(baselinePath, currentPath, diffPath, options = {}) 
     includeAA = true,
     alpha = 0.3,
     aaColor = [255, 255, 0],
-    diffColor = [255, 0, 0]
+    diffColor = [255, 0, 0],
   } = options;
-  
+
   const baselineBuffer = await fs.readFile(baselinePath);
   const currentBuffer = await fs.readFile(currentPath);
-  
+
   const baselineImg = PNG.sync.read(baselineBuffer);
   const currentImg = PNG.sync.read(currentBuffer);
-  
+
   // Ensure same dimensions
   if (baselineImg.width !== currentImg.width || baselineImg.height !== currentImg.height) {
     return {
@@ -260,12 +271,12 @@ async function compareImages(baselinePath, currentPath, diffPath, options = {}) 
       error: `Dimension mismatch: baseline ${baselineImg.width}x${baselineImg.height} vs current ${currentImg.width}x${currentImg.height}`,
       diffPixels: -1,
       totalPixels: baselineImg.width * baselineImg.height,
-      percentDifferent: -1
+      percentDifferent: -1,
     };
   }
-  
+
   const diffImg = new PNG({ width: baselineImg.width, height: baselineImg.height });
-  
+
   const diffPixels = pixelmatch(
     baselineImg.data,
     currentImg.data,
@@ -274,20 +285,20 @@ async function compareImages(baselinePath, currentPath, diffPath, options = {}) 
     baselineImg.height,
     { threshold, includeAA, alpha, aaColor, diffColor }
   );
-  
+
   const totalPixels = baselineImg.width * baselineImg.height;
   const percentDifferent = (diffPixels / totalPixels) * 100;
-  
+
   // Save diff image
   await fs.writeFile(diffPath, PNG.sync.write(diffImg));
-  
+
   return {
     success: true,
     diffPixels,
     totalPixels,
     percentDifferent: parseFloat(percentDifferent.toFixed(4)),
     threshold,
-    diffPath
+    diffPath,
   };
 }
 
@@ -296,34 +307,37 @@ async function compareImages(baselinePath, currentPath, diffPath, options = {}) 
  */
 async function identifyRegions(diffPath, options = {}) {
   const { minRegionSize = 100, gridSize = 50 } = options;
-  
+
   const diffBuffer = await fs.readFile(diffPath);
   const diffImg = PNG.sync.read(diffBuffer);
-  
+
   const width = diffImg.width;
   const height = diffImg.height;
   const regions = [];
   const visited = new Set();
-  
+
   function getPixelIndex(x, y) {
     return (y * width + x) * 4;
   }
-  
+
   function isDiffPixel(x, y) {
     if (x < 0 || x >= width || y < 0 || y >= height) return false;
     const idx = getPixelIndex(x, y);
     // pixelmatch uses red (255,0,0) for differences
     return diffImg.data[idx] > 200 && diffImg.data[idx + 1] < 50 && diffImg.data[idx + 2] < 50;
   }
-  
+
   function floodFill(startX, startY) {
     const queue = [[startX, startY]];
     const pixels = [];
     const key = `${startX},${startY}`;
     visited.add(key);
-    
-    let minX = startX, maxX = startX, minY = startY, maxY = startY;
-    
+
+    let minX = startX,
+      maxX = startX,
+      minY = startY,
+      maxY = startY;
+
     while (queue.length > 0) {
       const [x, y] = queue.shift();
       pixels.push({ x, y });
@@ -331,9 +345,14 @@ async function identifyRegions(diffPath, options = {}) {
       maxX = Math.max(maxX, x);
       minY = Math.min(minY, y);
       maxY = Math.max(maxY, y);
-      
+
       // Check 4-connected neighbors
-      for (const [nx, ny] of [[x+1,y], [x-1,y], [x,y+1], [x,y-1]]) {
+      for (const [nx, ny] of [
+        [x + 1, y],
+        [x - 1, y],
+        [x, y + 1],
+        [x, y - 1],
+      ]) {
         const nkey = `${nx},${ny}`;
         if (!visited.has(nkey) && isDiffPixel(nx, ny)) {
           visited.add(nkey);
@@ -341,10 +360,10 @@ async function identifyRegions(diffPath, options = {}) {
         }
       }
     }
-    
+
     return { pixels, bounds: { minX, maxX, minY, maxY } };
   }
-  
+
   // Scan for diff pixels
   for (let y = 0; y < height; y += gridSize) {
     for (let x = 0; x < width; x += gridSize) {
@@ -352,22 +371,23 @@ async function identifyRegions(diffPath, options = {}) {
         const key = `${x},${y}`;
         if (!visited.has(key)) {
           const region = floodFill(x, y);
-          const area = (region.bounds.maxX - region.bounds.minX + 1) * 
-                      (region.bounds.maxY - region.bounds.minY + 1);
+          const area =
+            (region.bounds.maxX - region.bounds.minX + 1) *
+            (region.bounds.maxY - region.bounds.minY + 1);
           if (area >= minRegionSize) {
             regions.push({
               bounds: region.bounds,
               area,
               pixelCount: region.pixels.length,
               centerX: Math.round((region.bounds.minX + region.bounds.maxX) / 2),
-              centerY: Math.round((region.bounds.minY + region.bounds.maxY) / 2)
+              centerY: Math.round((region.bounds.minY + region.bounds.maxY) / 2),
             });
           }
         }
       }
     }
   }
-  
+
   return regions;
 }
 
@@ -376,28 +396,44 @@ async function identifyRegions(diffPath, options = {}) {
  */
 function classifyDifference(diffResult, regions, baselineMeta, currentMeta) {
   const { percentDifferent, diffPixels, totalPixels } = diffResult;
-  
+
   if (percentDifferent === 0) {
     return { type: 'no-change', severity: 'none', description: 'No visual differences detected' };
   }
-  
+
   if (percentDifferent < 0.01) {
-    return { type: 'negligible', severity: 'info', description: 'Negligible differences (likely rendering variance)' };
+    return {
+      type: 'negligible',
+      severity: 'info',
+      description: 'Negligible differences (likely rendering variance)',
+    };
   }
-  
+
   if (percentDifferent < 0.1) {
     return { type: 'minor', severity: 'low', description: 'Minor visual differences detected' };
   }
-  
+
   if (percentDifferent < 1.0) {
-    return { type: 'moderate', severity: 'medium', description: 'Moderate visual differences - review recommended' };
+    return {
+      type: 'moderate',
+      severity: 'medium',
+      description: 'Moderate visual differences - review recommended',
+    };
   }
-  
+
   if (percentDifferent < 5.0) {
-    return { type: 'significant', severity: 'high', description: 'Significant visual differences - likely regression' };
+    return {
+      type: 'significant',
+      severity: 'high',
+      description: 'Significant visual differences - likely regression',
+    };
   }
-  
-  return { type: 'major', severity: 'critical', description: 'Major visual differences - probable breaking change' };
+
+  return {
+    type: 'major',
+    severity: 'critical',
+    description: 'Major visual differences - probable breaking change',
+  };
 }
 
 /**
@@ -408,65 +444,65 @@ async function runVisualRegression(project, options = {}) {
   const baselineDir = getBaselineDir(projectRoot, project);
   const currentDir = path.join(baselineDir, 'current');
   const diffDir = path.join(baselineDir, 'diff');
-  
+
   await fs.ensureDir(currentDir);
   await fs.ensureDir(diffDir);
-  
+
   const results = {
     project,
     comparedAt: new Date().toISOString(),
-    viewports: {}
+    viewports: {},
   };
-  
+
   for (const viewport of VIEWPORTS) {
     console.log(`  🔍 Comparing ${project}/${viewport.name}...`);
-    
+
     const baselinePath = path.join(baselineDir, `${project}-${viewport.name}-viewport.png`);
     const baselineMetaPath = path.join(baselineDir, `${project}-${viewport.name}.json`);
-    
-    if (!await fs.pathExists(baselinePath)) {
+
+    if (!(await fs.pathExists(baselinePath))) {
       results.viewports[viewport.name] = {
         status: 'no-baseline',
-        message: 'Baseline not found - run capture first'
+        message: 'Baseline not found - run capture first',
       };
       continue;
     }
-    
+
     // Capture current
     const currentPath = path.join(currentDir, `${project}-${viewport.name}-viewport.png`);
     const captureResult = await captureCurrentScreenshot(project, viewport, currentPath);
-    
+
     if (!captureResult.success) {
       results.viewports[viewport.name] = {
         status: 'capture-failed',
-        error: captureResult.error
+        error: captureResult.error,
       };
       continue;
     }
-    
+
     // Compare
     const diffPath = path.join(diffDir, `${project}-${viewport.name}-diff.png`);
     const diffResult = await compareImages(baselinePath, currentPath, diffPath, {
-      threshold: options.threshold || 0.1
+      threshold: options.threshold || 0.1,
     });
-    
+
     if (!diffResult.success) {
       results.viewports[viewport.name] = {
         status: 'compare-failed',
-        error: diffResult.error
+        error: diffResult.error,
       };
       continue;
     }
-    
+
     // Identify regions
     const regions = await identifyRegions(diffPath);
-    
+
     // Load metadata
     const baselineMeta = await fs.readJson(baselineMetaPath);
-    
+
     // Classify
     const classification = classifyDifference(diffResult, regions, baselineMeta, {});
-    
+
     results.viewports[viewport.name] = {
       status: 'compared',
       baseline: path.basename(baselinePath),
@@ -483,21 +519,23 @@ async function runVisualRegression(project, options = {}) {
         bounds: r.bounds,
         area: r.area,
         pixelCount: r.pixelCount,
-        center: { x: r.centerX, y: r.centerY }
+        center: { x: r.centerX, y: r.centerY },
       })),
       baselineMeta: {
         capturedAt: baselineMeta.capturedAt,
         commit: baselineMeta.shortCommit,
-        hash: baselineMeta.viewportHash
-      }
+        hash: baselineMeta.viewportHash,
+      },
     };
-    
-    console.log(`    ${classification.severity.toUpperCase()}: ${diffResult.percentDifferent}% different (${diffResult.diffPixels}/${diffResult.totalPixels} pixels)`);
+
+    console.log(
+      `    ${classification.severity.toUpperCase()}: ${diffResult.percentDifferent}% different (${diffResult.diffPixels}/${diffResult.totalPixels} pixels)`
+    );
     if (regions.length > 0) {
       console.log(`    Regions: ${regions.length} affected areas`);
     }
   }
-  
+
   return results;
 }
 
@@ -509,16 +547,16 @@ async function captureCurrentScreenshot(project, viewport, outputPath) {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     deviceScaleFactor: viewport.deviceScaleFactor,
-    reducedMotion: 'reduce'
+    reducedMotion: 'reduce',
   });
-  
+
   const page = await context.newPage();
-  
+
   try {
     const url = `${BASE_URL}/${project}/`;
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForFunction(() => document.fonts.ready.then(() => true));
-    
+
     // Scroll to trigger lazy-loaded images, then wait for them
     await page.evaluate(async () => {
       const height = document.documentElement.scrollHeight;
@@ -529,28 +567,33 @@ async function captureCurrentScreenshot(project, viewport, outputPath) {
       }
       window.scrollTo(0, 0);
     });
-    
+
     // Wait for images to load (including lazy-loaded ones now in view)
-    await page.waitForFunction(() => {
-      const images = Array.from(document.images);
-      return images.every(img => img.complete);
-    }, { timeout: 30000 }).catch(() => {
-      // Some images may never load (e.g., missing src), continue anyway
-      console.log('  ⚠️ Some images did not complete loading, continuing...');
-    });
-    
+    await page
+      .waitForFunction(
+        () => {
+          const images = Array.from(document.images);
+          return images.every(img => img.complete);
+        },
+        { timeout: 30000 }
+      )
+      .catch(() => {
+        // Some images may never load (e.g., missing src), continue anyway
+        console.log('  ⚠️ Some images did not complete loading, continuing...');
+      });
+
     // Additional wait for any remaining lazy-loaded content
     await page.waitForTimeout(1000);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(300);
     await handleDynamicElements(page);
-    
-    await page.screenshot({ 
-      path: outputPath, 
+
+    await page.screenshot({
+      path: outputPath,
       fullPage: false,
-      animations: 'disabled'
+      animations: 'disabled',
     });
-    
+
     await browser.close();
     return { success: true };
   } catch (error) {
@@ -568,13 +611,13 @@ export async function captureAllBaselines() {
   console.log(`   Project root: ${projectRoot}`);
   console.log(`   Base URL: ${BASE_URL}`);
   console.log('');
-  
+
   const allResults = {};
-  
+
   for (const project of PROJECTS) {
     console.log(`📁 ${project}`);
     allResults[project] = {};
-    
+
     for (const viewport of VIEWPORTS) {
       console.log(`  📱 ${viewport.name} (${viewport.width}x${viewport.height})`);
       try {
@@ -587,15 +630,19 @@ export async function captureAllBaselines() {
     }
     console.log('');
   }
-  
+
   // Save summary
   const summaryPath = path.join(projectRoot, 'visual-baseline-summary.json');
-  await fs.writeJson(summaryPath, {
-    capturedAt: new Date().toISOString(),
-    projects: allResults,
-    viewports: VIEWPORTS.map(v => v.name)
-  }, { spaces: 2 });
-  
+  await fs.writeJson(
+    summaryPath,
+    {
+      capturedAt: new Date().toISOString(),
+      projects: allResults,
+      viewports: VIEWPORTS.map(v => v.name),
+    },
+    { spaces: 2 }
+  );
+
   console.log(`\n📄 Summary: ${summaryPath}`);
   return allResults;
 }
@@ -608,24 +655,28 @@ export async function compareAllBaselines(options = {}) {
   console.log(`🔍 Running Visual Regression Comparison`);
   console.log(`   Project root: ${projectRoot}`);
   console.log('');
-  
+
   const allResults = {};
-  
+
   for (const project of PROJECTS) {
     console.log(`📁 ${project}`);
     const result = await runVisualRegression(project, options);
     allResults[project] = result;
     console.log('');
   }
-  
+
   // Save comparison report
   const reportPath = path.join(projectRoot, 'visual-regression-report.json');
-  await fs.writeJson(reportPath, {
-    comparedAt: new Date().toISOString(),
-    projects: allResults,
-    threshold: options.threshold || 0.1
-  }, { spaces: 2 });
-  
+  await fs.writeJson(
+    reportPath,
+    {
+      comparedAt: new Date().toISOString(),
+      projects: allResults,
+      threshold: options.threshold || 0.1,
+    },
+    { spaces: 2 }
+  );
+
   console.log(`\n📄 Report: ${reportPath}`);
   return allResults;
 }
@@ -639,63 +690,65 @@ export async function generateMarkdownReport(report, outputPath) {
   md.push(`\n**Generated:** ${new Date(report.comparedAt).toLocaleString()}`);
   md.push(`**Threshold:** ${report.threshold}`);
   md.push(`\n---\n`);
-  
+
   for (const [project, result] of Object.entries(report.projects)) {
     md.push(`## ${project}\n`);
-    
+
     for (const [viewport, vpResult] of Object.entries(result.viewports)) {
-      const statusIcon = {
-        'compared': '🔍',
-        'no-baseline': '⚠️',
-        'capture-failed': '❌',
-        'compare-failed': '❌'
-      }[vpResult.status] || '❓';
-      
+      const statusIcon =
+        {
+          compared: '🔍',
+          'no-baseline': '⚠️',
+          'capture-failed': '❌',
+          'compare-failed': '❌',
+        }[vpResult.status] || '❓';
+
       md.push(`### ${statusIcon} ${viewport}\n`);
-      
+
       if (vpResult.status === 'compared') {
-        const severityIcon = {
-          'none': '✅',
-          'info': 'ℹ️',
-          'low': '🟢',
-          'medium': '🟡',
-          'high': '🟠',
-          'critical': '🔴'
-        }[vpResult.severity] || '❓';
-        
+        const severityIcon =
+          {
+            none: '✅',
+            info: 'ℹ️',
+            low: '🟢',
+            medium: '🟡',
+            high: '🟠',
+            critical: '🔴',
+          }[vpResult.severity] || '❓';
+
         md.push(`**Status:** ${vpResult.classification} (${severityIcon} ${vpResult.severity})`);
-        md.push(`**Difference:** ${vpResult.percentDifferent}% (${vpResult.diffPixels}/${vpResult.totalPixels} pixels)`);
+        md.push(
+          `**Difference:** ${vpResult.percentDifferent}% (${vpResult.diffPixels}/${vpResult.totalPixels} pixels)`
+        );
         md.push(`**Threshold:** ${vpResult.threshold}`);
-        md.push(`**Baseline:** ${vpResult.baseline} (${vpResult.baselineMeta.capturedAt}, ${vpResult.baselineMeta.commit})`);
+        md.push(
+          `**Baseline:** ${vpResult.baseline} (${vpResult.baselineMeta.capturedAt}, ${vpResult.baselineMeta.commit})`
+        );
         md.push(`**Current:** ${vpResult.current}`);
         md.push(`**Diff Image:** ${vpResult.diff}`);
         md.push(`**Description:** ${vpResult.description}`);
-        
+
         if (vpResult.regions && vpResult.regions.length > 0) {
           md.push(`\n**Affected Regions (${vpResult.regions.length}):**`);
           md.push(`| Region | Bounds | Area | Pixels | Center |`);
           md.push(`|--------|--------|------|--------|--------|`);
           for (const region of vpResult.regions) {
-            md.push(`| ${region.bounds.minX},${region.bounds.minY}-${region.bounds.maxX},${region.bounds.maxY} | ${region.bounds.minX}-${region.bounds.maxX} x ${region.bounds.minY}-${region.bounds.maxY} | ${region.area} | ${region.pixelCount} | ${region.center.x},${region.center.y} |`);
+            md.push(
+              `| ${region.bounds.minX},${region.bounds.minY}-${region.bounds.maxX},${region.bounds.maxY} | ${region.bounds.minX}-${region.bounds.maxX} x ${region.bounds.minY}-${region.bounds.maxY} | ${region.area} | ${region.pixelCount} | ${region.center.x},${region.center.y} |`
+            );
           }
         }
       } else {
         md.push(`**Status:** ${vpResult.status}`);
         md.push(`**Message:** ${vpResult.message || vpResult.error || 'Unknown'}`);
       }
-      
+
       md.push(`\n---\n`);
     }
   }
-  
+
   await fs.writeFile(outputPath, md.join('\n'));
   console.log(`📄 Markdown report: ${outputPath}`);
 }
 
-export {
-  captureBaseline,
-  runVisualRegression,
-  compareImages,
-  identifyRegions,
-  classifyDifference
-};
+export { captureBaseline, runVisualRegression, compareImages, identifyRegions, classifyDifference };

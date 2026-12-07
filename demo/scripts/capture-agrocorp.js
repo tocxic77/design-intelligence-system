@@ -19,11 +19,11 @@ async function ensureDir(dir) {
 async function capturePage(page, name, viewport) {
   await page.setViewportSize(viewport);
   await page.goto(BASE_URL, { waitUntil: 'networkidle', timeout: 60000 });
-  
+
   // Wait for fonts and images to load
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(1000);
-  
+
   // Scroll to trigger lazy-loaded images
   await page.evaluate(async () => {
     await new Promise(resolve => {
@@ -40,9 +40,9 @@ async function capturePage(page, name, viewport) {
       }, 50);
     });
   });
-  
+
   await page.waitForTimeout(500);
-  
+
   const screenshotPath = path.join(SCREENSHOTS_DIR, `${name}-${viewport.width}w.png`);
   await page.screenshot({ path: screenshotPath, fullPage: true });
   console.log(`✅ ${screenshotPath}`);
@@ -54,11 +54,11 @@ async function captureSection(page, sectionId, name, viewport) {
   await page.goto(BASE_URL, { waitUntil: 'networkidle', timeout: 60000 });
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(500);
-  
+
   // Scroll to section
   await page.locator(sectionId).scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
-  
+
   const screenshotPath = path.join(SCREENSHOTS_DIR, `${name}-${viewport.width}w.png`);
   await page.locator(sectionId).screenshot({ path: screenshotPath });
   console.log(`✅ ${screenshotPath}`);
@@ -67,31 +67,31 @@ async function captureSection(page, sectionId, name, viewport) {
 
 async function main() {
   console.log('🎭 Starting Playwright screenshot capture for AgroCorp...\n');
-  
+
   await ensureDir(SCREENSHOTS_DIR);
-  
+
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext();
   const page = await context.newPage();
-  
+
   const viewports = [
     { width: 1440, height: 900, name: 'desktop' },
     { width: 390, height: 844, name: 'mobile' },
   ];
-  
+
   // Capture full homepage at both viewports
   console.log('📸 Capturing homepage...');
   for (const vp of viewports) {
     await capturePage(page, 'homepage', vp);
   }
-  
+
   // Capture key sections at both viewports
   const sections = [
     { id: '#tecnologia', name: 'features' },
     { id: '#casos', name: 'case-study' },
     { id: '#contacto', name: 'cta' },
   ];
-  
+
   console.log('\n📸 Capturing sections...');
   for (const section of sections) {
     for (const vp of viewports) {
@@ -102,7 +102,7 @@ async function main() {
       }
     }
   }
-  
+
   // Capture hero section specifically
   console.log('\n📸 Capturing hero section...');
   for (const vp of viewports) {
@@ -112,7 +112,7 @@ async function main() {
       console.log(`⚠️  Hero at ${vp.width}w: ${e.message}`);
     }
   }
-  
+
   // Capture footer
   console.log('\n📸 Capturing footer...');
   for (const vp of viewports) {
@@ -122,12 +122,12 @@ async function main() {
       console.log(`⚠️  Footer at ${vp.width}w: ${e.message}`);
     }
   }
-  
+
   await browser.close();
-  
+
   console.log('\n✨ Screenshot capture complete!');
   console.log(`📁 Screenshots saved to: ${SCREENSHOTS_DIR}`);
-  
+
   // List generated files
   const files = await fs.readdir(SCREENSHOTS_DIR);
   console.log('\n📋 Generated screenshots:');

@@ -11,12 +11,12 @@ pnpm --filter laravel-integration run generate:component -- --name=MyComponent -
 
 ## Component Types
 
-| Type | Directory | Examples |
-|------|-----------|----------|
-| `ui` | `resources/views/components/ui/` | button, input, badge, avatar, icon, spinner |
-| `layout` | `resources/views/components/layout/` | container, grid, stack, section, divider |
+| Type        | Directory                               | Examples                                               |
+| ----------- | --------------------------------------- | ------------------------------------------------------ |
+| `ui`        | `resources/views/components/ui/`        | button, input, badge, avatar, icon, spinner            |
+| `layout`    | `resources/views/components/layout/`    | container, grid, stack, section, divider               |
 | `composite` | `resources/views/components/composite/` | card, form-field, data-table, navigation, modal, toast |
-| `forms` | `resources/views/components/forms/` | select, checkbox, radio, textarea |
+| `forms`     | `resources/views/components/forms/`     | select, checkbox, radio, textarea                      |
 
 ## Template Structure
 
@@ -62,16 +62,16 @@ $sizeClass = $sizeClasses[$size] ?? $sizeClasses['md'];
 
 ## Token Reference Quick Map
 
-| Need | Token | Tailwind Utility |
-|------|-------|------------------|
-| Background | `--color-background-primary` | `bg-bg-primary` |
-| Text | `--color-text-primary` | `text-text-primary` |
-| Accent | `--color-accent-primary` | `bg-accent-primary` |
-| Border | `--color-border-default` | `border-border-default` |
-| Spacing | `--spacing-component-md` | `p-comp-md` |
-| Radius | `--border-radius-component-md` | `rounded-comp` |
-| Shadow | `--shadow-elevation-1` | `shadow-elev-1` |
-| Duration | `--motion-duration-fast` | `duration-fast` |
+| Need       | Token                          | Tailwind Utility        |
+| ---------- | ------------------------------ | ----------------------- |
+| Background | `--color-background-primary`   | `bg-bg-primary`         |
+| Text       | `--color-text-primary`         | `text-text-primary`     |
+| Accent     | `--color-accent-primary`       | `bg-accent-primary`     |
+| Border     | `--color-border-default`       | `border-border-default` |
+| Spacing    | `--spacing-component-md`       | `p-comp-md`             |
+| Radius     | `--border-radius-component-md` | `rounded-comp`          |
+| Shadow     | `--shadow-elevation-1`         | `shadow-elev-1`         |
+| Duration   | `--motion-duration-fast`       | `duration-fast`         |
 
 ## Testing
 

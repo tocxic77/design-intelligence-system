@@ -21,6 +21,7 @@ Visual QA
 ## Template Structure
 
 ### Base Template (components/base.blade.php)
+
 ```blade
 {{-- Base template for all components --}}
 @props([
@@ -39,6 +40,7 @@ if ($class) $attrs = $attrs->class($class);
 ```
 
 ### Button Template
+
 ```blade
 {{-- templates/button.blade.php --}}
 @props([
@@ -90,6 +92,7 @@ $baseClasses = 'inline-flex items-center justify-center font-medium rounded-comp
 ```
 
 ### Input Template
+
 ```blade
 {{-- templates/input.blade.php --}}
 @props([
@@ -123,7 +126,7 @@ $ariaDescribedBy = $describedBy ? implode(' ', $describedBy) : null;
             @endif
         </label>
     @endif
-    
+
     <input
         type="{{ $type }}"
         id="{{ $inputId }}"
@@ -145,13 +148,13 @@ $ariaDescribedBy = $describedBy ? implode(' ', $describedBy) : null;
             {{ $class }}"
         {{ $attributes }}
     />
-    
+
     @if($error)
         <p id="{{ $inputId }}-error" class="mt-comp-xs text-body-sm text-status-error" role="alert">
             {{ $error }}
         </p>
     @endif
-    
+
     @if($hint && !$error)
         <p id="{{ $inputId }}-hint" class="mt-comp-xs text-body-sm text-text-muted">
             {{ $hint }}
@@ -161,6 +164,7 @@ $ariaDescribedBy = $describedBy ? implode(' ', $describedBy) : null;
 ```
 
 ### Card Template
+
 ```blade
 {{-- templates/card.blade.php --}}
 @props([
@@ -192,8 +196,8 @@ $paddings = [
 $variantClass = $variants[$variant] ?? $variants['default'];
 $paddingClass = $paddings[$padding] ?? $paddings['md'];
 
-$interactiveClass = $interactive || $variant === 'interactive' 
-    ? 'hover:shadow-elev-2 transition-shadow duration-fast cursor-pointer' 
+$interactiveClass = $interactive || $variant === 'interactive'
+    ? 'hover:shadow-elev-2 transition-shadow duration-fast cursor-pointer'
     : '';
 ?>
 
@@ -221,22 +225,22 @@ async function generateComponents() {
   // Load component tokens
   const tokens = JSON.parse(readFileSync(TOKENS_PATH, 'utf-8'));
   const componentTokens = tokens.component || {};
-  
+
   // Load templates
   const templateFiles = await glob(`${TEMPLATES_DIR}/*.blade.php`);
-  
+
   for (const templateFile of templateFiles) {
     const componentName = templateFile.split('/').pop().replace('.blade.php', '');
     const componentToken = componentTokens[componentName];
-    
+
     if (!componentToken) {
       console.warn(`No tokens for ${componentName}, skipping`);
       continue;
     }
-    
+
     // Read template
     const template = readFileSync(templateFile, 'utf-8');
-    
+
     // Compile with token data
     const compiled = compile(template);
     const output = compiled({
@@ -246,17 +250,17 @@ async function generateComponents() {
       // Helper functions
       variantClass: (variants, variant) => variants[variant] || variants.default,
       sizeClass: (sizes, size) => sizes[size] || sizes.md,
-      tokenRef: (path) => `{${path}}`,
+      tokenRef: path => `{${path}}`,
     });
-    
+
     // Write output
     const outputPath = `${OUTPUT_DIR}/ui/${componentName}.blade.php`;
     mkdirSync(dirname(outputPath), { recursive: true });
     writeFileSync(outputPath, output);
-    
+
     console.log(`Generated: ${outputPath}`);
   }
-  
+
   console.log('Component generation complete');
 }
 
@@ -266,6 +270,7 @@ generateComponents().catch(console.error);
 ## Token-Driven Template Helpers
 
 ### Color Helper
+
 ```php
 {{-- helpers/color.blade.php --}}
 @php
@@ -277,6 +282,7 @@ function tokenColor($path, $mode = 'light') {
 ```
 
 ### Spacing Helper
+
 ```php
 {{-- helpers/spacing.blade.php --}}
 @php
@@ -287,6 +293,7 @@ function tokenSpacing($category, $size) {
 ```
 
 ### Typography Helper
+
 ```php
 {{-- helpers/typography.blade.php --}}
 @php
@@ -308,40 +315,41 @@ function tokenType($role, $size) {
 // scripts/generate-variants.js
 function generateVariantClasses(componentToken) {
   const variants = {};
-  
+
   for (const [variantName, variantToken] of Object.entries(componentToken.variants)) {
     const classes = [];
-    
+
     // Background
     if (variantToken.backgroundColor) {
       classes.push(`bg-${tokenToUtility(variantToken.backgroundColor)}`);
     }
-    
+
     // Text color
     if (variantToken.color) {
       classes.push(`text-${tokenToUtility(variantToken.color)}`);
     }
-    
+
     // Border
     if (variantToken.borderColor) {
       classes.push(`border-${tokenToUtility(variantToken.borderColor)}`);
     }
-    
+
     // States
     const stateClasses = {};
     for (const [stateName, stateToken] of Object.entries(variantToken.states || {})) {
       const stateCls = [];
-      if (stateToken.backgroundColor) stateCls.push(`bg-${tokenToUtility(stateToken.backgroundColor)}`);
+      if (stateToken.backgroundColor)
+        stateCls.push(`bg-${tokenToUtility(stateToken.backgroundColor)}`);
       if (stateToken.boxShadow) stateCls.push(`shadow-${tokenToUtility(stateToken.boxShadow)}`);
       if (stateCls.length) stateClasses[stateName] = stateCls.join(' ');
     }
-    
+
     variants[variantName] = {
       base: classes.join(' '),
-      states: stateClasses
+      states: stateClasses,
     };
   }
-  
+
   return variants;
 }
 
@@ -405,10 +413,10 @@ pnpm design-intelligence critique --project=example-saas --url=http://localhost:
 
 ## Anti-Patterns
 
-| Anti-Pattern | Problem | Fix |
-|--------------|---------|-----|
-| Hand-editing generated files | Lost on regeneration | Extend via composition, not modification |
-| Missing token references | Hardcoded values | Templates must use token helpers |
-| No validation after generation | Broken components | Always validate + Visual QA |
-| Generating composite components | Too complex for tokens | Hand-craft composites |
-| No version control on templates | Can't track changes | Templates in repo |
+| Anti-Pattern                    | Problem                | Fix                                      |
+| ------------------------------- | ---------------------- | ---------------------------------------- |
+| Hand-editing generated files    | Lost on regeneration   | Extend via composition, not modification |
+| Missing token references        | Hardcoded values       | Templates must use token helpers         |
+| No validation after generation  | Broken components      | Always validate + Visual QA              |
+| Generating composite components | Too complex for tokens | Hand-craft composites                    |
+| No version control on templates | Can't track changes    | Templates in repo                        |

@@ -2,58 +2,58 @@
 # Defines all supported free image sources with their API requirements
 
 unsplash:
-  name: "Unsplash"
-  baseUrl: "https://api.unsplash.com"
-  searchEndpoint: "/search/photos"
+  name: 'Unsplash'
+  baseUrl: 'https://api.unsplash.com'
+  searchEndpoint: '/search/photos'
   requiresApiKey: true
-  envVar: "UNSPLASH_ACCESS_KEY"
-  rateLimit: 50  # requests per hour
-  license: "Unsplash License (free commercial use)"
+  envVar: 'UNSPLASH_ACCESS_KEY'
+  rateLimit: 50 # requests per hour
+  license: 'Unsplash License (free commercial use)'
   attribution: required
 
 pexels:
-  name: "Pexels"
-  baseUrl: "https://api.pexels.com/v1"
-  searchEndpoint: "/search"
+  name: 'Pexels'
+  baseUrl: 'https://api.pexels.com/v1'
+  searchEndpoint: '/search'
   requiresApiKey: true
-  envVar: "PEXELS_API_KEY"
-  rateLimit: 200  # requests per hour
-  license: "Pexels License (free commercial use)"
+  envVar: 'PEXELS_API_KEY'
+  rateLimit: 200 # requests per hour
+  license: 'Pexels License (free commercial use)'
   attribution: optional
 
 pixabay:
-  name: "Pixabay"
-  baseUrl: "https://pixabay.com/api"
-  searchEndpoint: "/"
+  name: 'Pixabay'
+  baseUrl: 'https://pixabay.com/api'
+  searchEndpoint: '/'
   requiresApiKey: true
-  envVar: "PIXABAY_API_KEY"
-  rateLimit: 100  # requests per hour
-  license: "Pixabay License (free commercial use)"
+  envVar: 'PIXABAY_API_KEY'
+  rateLimit: 100 # requests per hour
+  license: 'Pixabay License (free commercial use)'
   attribution: optional
 
 openverse:
-  name: "Openverse (Creative Commons)"
-  baseUrl: "https://api.openverse.org/v1"
-  searchEndpoint: "/images"
+  name: 'Openverse (Creative Commons)'
+  baseUrl: 'https://api.openverse.org/v1'
+  searchEndpoint: '/images'
   requiresApiKey: false
-  rateLimit: 1000  # requests per hour
-  license: "CC0, CC BY, CC BY-SA, etc."
+  rateLimit: 1000 # requests per hour
+  license: 'CC0, CC BY, CC BY-SA, etc.'
   attribution: required
 
 wikimedia:
-  name: "Wikimedia Commons"
-  baseUrl: "https://commons.wikimedia.org/w/api.php"
-  searchEndpoint: ""
+  name: 'Wikimedia Commons'
+  baseUrl: 'https://commons.wikimedia.org/w/api.php'
+  searchEndpoint: ''
   requiresApiKey: false
-  rateLimit: 500  # requests per hour
-  license: "CC BY, CC BY-SA, GFDL, Public Domain"
+  rateLimit: 500 # requests per hour
+  license: 'CC BY, CC BY-SA, GFDL, Public Domain'
   attribution: required
 
 github:
-  name: "GitHub (Awesome Lists / Repos)"
-  baseUrl: "https://api.github.com"
-  searchEndpoint: "/search/repositories"
+  name: 'GitHub (Awesome Lists / Repos)'
+  baseUrl: 'https://api.github.com'
+  searchEndpoint: '/search/repositories'
   requiresApiKey: false
-  rateLimit: 30  # requests per minute (unauthenticated)
-  license: "Varies by repo (MIT, Apache-2.0, etc.)"
+  rateLimit: 30 # requests per minute (unauthenticated)
+  license: 'Varies by repo (MIT, Apache-2.0, etc.)'
   attribution: required

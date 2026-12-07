@@ -19,7 +19,7 @@ async function runTests() {
   const results = {
     passed: 0,
     failed: 0,
-    tests: []
+    tests: [],
   };
 
   function addTest(name, passed, details = '') {
@@ -39,7 +39,10 @@ async function runTests() {
     const protocolPath = path.join(ROOT, 'STANDARDS', 'visual-qa-protocol.md');
     if (fs.existsSync(protocolPath)) {
       const content = fs.readFileSync(protocolPath, 'utf-8');
-      const hasSections = content.includes('## Overview') && content.includes('## Finding Classification') && content.includes('## Inspection Requirements');
+      const hasSections =
+        content.includes('## Overview') &&
+        content.includes('## Finding Classification') &&
+        content.includes('## Inspection Requirements');
       addTest('visual-qa-protocol.md exists with required sections', hasSections);
     } else {
       addTest('visual-qa-protocol.md exists', false, 'File not found');
@@ -66,7 +69,8 @@ async function runTests() {
   try {
     const demoPath = path.join(ROOT, 'demo');
     if (fs.existsSync(demoPath)) {
-      const dirs = fs.readdirSync(demoPath, { withFileTypes: true })
+      const dirs = fs
+        .readdirSync(demoPath, { withFileTypes: true })
         .filter(d => d.isDirectory())
         .map(d => d.name);
       const hasDemos = dirs.length >= 3;
@@ -133,7 +137,9 @@ async function runTests() {
   }
 
   // Summary
-  console.log(chalk.bold(`\n📊 Test Results: ${results.passed} passed, ${results.failed} failed\n`));
+  console.log(
+    chalk.bold(`\n📊 Test Results: ${results.passed} passed, ${results.failed} failed\n`)
+  );
 
   if (results.failed > 0) {
     console.log(chalk.red('\nFailed tests:'));

@@ -1,6 +1,6 @@
 /**
  * Design Critique Engine Skill - Programmatic API
- * 
+ *
  * Structured design critique with conceptual + technical evaluation
  */
 
@@ -21,7 +21,7 @@ export const CRITIQUE_DIMENSIONS = [
   { id: 'imagery', name: 'Imagery & Asset Quality', weight: 0.5, conceptual: true },
   { id: 'compliance', name: 'Component & Token Compliance', weight: 1.5, conceptual: false },
   { id: 'accessibility', name: 'Accessibility & Inclusive Design', weight: 2.0, conceptual: false },
-  { id: 'responsive', name: 'Responsive & Cross-Device', weight: 1.0, conceptual: false }
+  { id: 'responsive', name: 'Responsive & Cross-Device', weight: 1.0, conceptual: false },
 ];
 
 export const TOTAL_WEIGHT = 8.0;
@@ -32,7 +32,7 @@ export const TOTAL_WEIGHT = 8.0;
 export function calculateWeightedAverage(scores) {
   let weightedSum = 0;
   let totalWeight = 0;
-  
+
   for (const dim of CRITIQUE_DIMENSIONS) {
     const score = scores[dim.id];
     if (typeof score === 'number') {
@@ -40,7 +40,7 @@ export function calculateWeightedAverage(scores) {
       totalWeight += dim.weight;
     }
   }
-  
+
   return totalWeight > 0 ? Math.round((weightedSum / totalWeight) * 10) / 10 : 0;
 }
 
@@ -51,15 +51,15 @@ export function determineDecision(weightedAverage, criticalDefects) {
   if (criticalDefects.length > 0) {
     return { decision: 'block', reason: 'Critical defects present' };
   }
-  
+
   if (weightedAverage >= 8.0) {
     return { decision: 'pass', reason: 'Exceeds quality bar' };
   }
-  
+
   if (weightedAverage >= 7.0) {
     return { decision: 'conditional', reason: 'Meets minimum with improvements needed' };
   }
-  
+
   return { decision: 'block', reason: 'Below quality bar' };
 }
 
@@ -68,7 +68,7 @@ export function determineDecision(weightedAverage, criticalDefects) {
  */
 export function checkCriticalDefects(scores, visualQaReport) {
   const defects = [];
-  
+
   // Dimension score ≤ 3
   for (const dim of CRITIQUE_DIMENSIONS) {
     if (scores[dim.id] <= 3) {
@@ -76,11 +76,11 @@ export function checkCriticalDefects(scores, visualQaReport) {
         type: 'dimension-critical',
         dimension: dim.name,
         score: scores[dim.id],
-        message: `${dim.name} scored ${scores[dim.id]}/10 (≤3 = critical defect)`
+        message: `${dim.name} scored ${scores[dim.id]}/10 (≤3 = critical defect)`,
       });
     }
   }
-  
+
   // Visual QA critical findings
   if (visualQaReport?.findings) {
     const criticalFindings = visualQaReport.findings.filter(f => f.severity === 'critical');
@@ -88,23 +88,25 @@ export function checkCriticalDefects(scores, visualQaReport) {
       defects.push({
         type: 'visual-qa-critical',
         finding: finding.id,
-        message: `Visual QA critical: ${finding.diagnosis?.probableCause || finding.type}`
+        message: `Visual QA critical: ${finding.diagnosis?.probableCause || finding.type}`,
       });
     }
   }
-  
+
   // Hardcoded tokens check
   if (visualQaReport?.findings) {
-    const tokenMismatches = visualQaReport.findings.filter(f => f.type === 'token-mismatch' && (f.severity === 'critical' || f.severity === 'high'));
+    const tokenMismatches = visualQaReport.findings.filter(
+      f => f.type === 'token-mismatch' && (f.severity === 'critical' || f.severity === 'high')
+    );
     if (tokenMismatches.length > 0) {
       defects.push({
         type: 'hardcoded-tokens',
         count: tokenMismatches.length,
-        message: `${tokenMismatches.length} hardcoded token violations (critical/high)`
+        message: `${tokenMismatches.length} hardcoded token violations (critical/high)`,
       });
     }
   }
-  
+
   return defects;
 }
 
@@ -113,11 +115,11 @@ export function checkCriticalDefects(scores, visualQaReport) {
  */
 export function generateCritiqueReport(input) {
   const { project, url, scores, visualQaReport, participants, actionItems } = input;
-  
+
   const criticalDefects = checkCriticalDefects(scores, visualQaReport);
   const weightedAverage = calculateWeightedAverage(scores);
   const { decision, reason } = determineDecision(weightedAverage, criticalDefects);
-  
+
   return {
     artifact: { type: 'implementation', url, description: project },
     date: new Date().toISOString().split('T')[0],
@@ -130,13 +132,16 @@ export function generateCritiqueReport(input) {
       compliance: scores.compliance || 0,
       accessibility: scores.accessibility || 0,
       responsive: scores.responsive || 0,
-      weightedAverage
+      weightedAverage,
     },
     criticalDefects,
     actionItems: actionItems || [],
     decision,
     reason,
-    nextCritique: decision === 'pass' ? null : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
+    nextCritique:
+      decision === 'pass'
+        ? null
+        : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
   };
 }
 
@@ -145,12 +150,12 @@ export function generateCritiqueReport(input) {
  */
 export function parseVisualQaForCritique(qaReportPath) {
   const report = JSON.parse(readFileSync(qaReportPath, 'utf-8'));
-  
+
   return {
     tokenCompliance: report.findings?.filter(f => f.type === 'token-mismatch') || [],
     accessibility: report.findings?.filter(f => f.type === 'accessibility') || [],
     responsive: report.findings?.filter(f => ['overflow', 'responsive'].includes(f.type)) || [],
-    summary: report.summary || {}
+    summary: report.summary || {},
   };
 }
 
@@ -161,5 +166,5 @@ export default {
   determineDecision,
   checkCriticalDefects,
   generateCritiqueReport,
-  parseVisualQaForCritique
+  parseVisualQaForCritique,
 };

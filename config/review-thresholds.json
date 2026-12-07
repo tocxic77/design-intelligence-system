@@ -11,8 +11,16 @@
         "resolution": {
           "type": "object",
           "properties": {
-            "minWidth": { "type": "integer", "default": 1200, "description": "Minimum width in pixels" },
-            "minHeight": { "type": "integer", "default": 800, "description": "Minimum height in pixels" }
+            "minWidth": {
+              "type": "integer",
+              "default": 1200,
+              "description": "Minimum width in pixels"
+            },
+            "minHeight": {
+              "type": "integer",
+              "default": 800,
+              "description": "Minimum height in pixels"
+            }
           }
         },
         "fileSize": {
@@ -33,7 +41,7 @@
           "type": "object",
           "properties": {
             "tolerancePass": { "type": "number", "default": 0.08 },
-            "toleranceWarn": { "type": "number", "default": 0.20 },
+            "toleranceWarn": { "type": "number", "default": 0.2 },
             "expectedByRole": {
               "type": "object",
               "properties": {
@@ -93,8 +101,17 @@
               "type": "object",
               "properties": {
                 "fileSize": { "type": "object", "additionalProperties": { "type": "integer" } },
-                "resolution": { "type": "object", "properties": { "minWidth": { "type": "integer" }, "minHeight": { "type": "integer" } } },
-                "aspectRatio": { "type": "object", "properties": { "expected": { "type": "array", "items": { "type": "number" } } } }
+                "resolution": {
+                  "type": "object",
+                  "properties": {
+                    "minWidth": { "type": "integer" },
+                    "minHeight": { "type": "integer" }
+                  }
+                },
+                "aspectRatio": {
+                  "type": "object",
+                  "properties": { "expected": { "type": "array", "items": { "type": "number" } } }
+                }
               }
             }
           }

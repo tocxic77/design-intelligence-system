@@ -37,55 +37,53 @@ visual-qa-fixture/
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Component Fixture: Button</title>
     <!-- Design tokens CSS -->
-    <link rel="stylesheet" href="../../../dist/example-saas/css/variables.css">
+    <link rel="stylesheet" href="../../../dist/example-saas/css/variables.css" />
     <!-- Tailwind (built) -->
-    <link rel="stylesheet" href="../../../dist/example-saas/tailwind/v3/tailwind.css">
-</head>
-<body class="bg-bg-primary text-text-primary p-layout-gutter">
-    
+    <link rel="stylesheet" href="../../../dist/example-saas/tailwind/v3/tailwind.css" />
+  </head>
+  <body class="bg-bg-primary text-text-primary p-layout-gutter">
     <section class="mb-layout-section">
-        <h2 class="text-heading-md mb-comp-md">Default Variants</h2>
-        <div class="flex flex-wrap gap-comp-md">
-            <button class="btn btn-primary">Primary</button>
-            <button class="btn btn-secondary">Secondary</button>
-            <button class="btn btn-ghost">Ghost</button>
-            <button class="btn btn-danger">Danger</button>
-        </div>
+      <h2 class="text-heading-md mb-comp-md">Default Variants</h2>
+      <div class="flex flex-wrap gap-comp-md">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-danger">Danger</button>
+      </div>
     </section>
 
     <section class="mb-layout-section">
-        <h2 class="text-heading-md mb-comp-md">Sizes</h2>
-        <div class="flex items-center gap-comp-md">
-            <button class="btn btn-primary btn-sm">Small</button>
-            <button class="btn btn-primary btn-md">Medium</button>
-            <button class="btn btn-primary btn-lg">Large</button>
-        </div>
+      <h2 class="text-heading-md mb-comp-md">Sizes</h2>
+      <div class="flex items-center gap-comp-md">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary btn-md">Medium</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
     </section>
 
     <section class="mb-layout-section">
-        <h2 class="text-heading-md mb-comp-md">States</h2>
-        <div class="flex flex-wrap gap-comp-md">
-            <button class="btn btn-primary">Default</button>
-            <button class="btn btn-primary" disabled>Disabled</button>
-            <button class="btn btn-primary" aria-busy="true">Loading</button>
-        </div>
+      <h2 class="text-heading-md mb-comp-md">States</h2>
+      <div class="flex flex-wrap gap-comp-md">
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+        <button class="btn btn-primary" aria-busy="true">Loading</button>
+      </div>
     </section>
 
     <section class="mb-layout-section">
-        <h2 class="text-heading-md mb-comp-md">Focus States</h2>
-        <p class="text-text-muted mb-comp-sm">Tab to see focus rings</p>
-        <div class="flex flex-wrap gap-comp-md">
-            <button class="btn btn-primary">Focusable</button>
-            <button class="btn btn-secondary">Focusable</button>
-        </div>
+      <h2 class="text-heading-md mb-comp-md">Focus States</h2>
+      <p class="text-text-muted mb-comp-sm">Tab to see focus rings</p>
+      <div class="flex flex-wrap gap-comp-md">
+        <button class="btn btn-primary">Focusable</button>
+        <button class="btn btn-secondary">Focusable</button>
+      </div>
     </section>
-
-</body>
+  </body>
 </html>
 ```
 

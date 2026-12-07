@@ -27,12 +27,12 @@ pnpm run validate:all
 
 ## Code Standards
 
-| Area | Standard |
-|------|----------|
-| Skills | `SKILL.md` with valid metadata, `references/`, `workflows/` |
-| Standards | Markdown, required sections, no broken links |
-| Tokens | DTCG schema (`$value`, `$type`, `$description`), reference resolution |
-| Visual QA | Playwright + axe-core + pixelmatch, diagnosis reports |
+| Area         | Standard                                                               |
+| ------------ | ---------------------------------------------------------------------- |
+| Skills       | `SKILL.md` with valid metadata, `references/`, `workflows/`            |
+| Standards    | Markdown, required sections, no broken links                           |
+| Tokens       | DTCG schema (`$value`, `$type`, `$description`), reference resolution  |
+| Visual QA    | Playwright + axe-core + pixelmatch, diagnosis reports                  |
 | Tokens Build | Style Dictionary v4, all platforms (CSS, Tailwind 3/4, JS, JSON, SCSS) |
 
 ## What NOT to Commit
@@ -47,6 +47,7 @@ pnpm run validate:all
 ## Vision Bridge
 
 If modifying `bundles/vision-bridge-mcp/`:
+
 - No hardcoded API keys — read from `~/.dsh/.credentials.yaml` refs
 - Support all providers: NVIDIA NIM → Gemini → Nous → Windows OCR
 - Maintain SHA-256 deduplication and cache TTL logic

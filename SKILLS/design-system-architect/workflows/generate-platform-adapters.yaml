@@ -1,146 +1,146 @@
-name: "Generate Platform Adapters"
-version: "1.0.0"
-description: "Transform semantic + component tokens to all 6 platform formats"
-category: "design-system-architect"
-phase: "build"
-estimatedTime: "2 minutes"
+name: 'Generate Platform Adapters'
+version: '1.0.0'
+description: 'Transform semantic + component tokens to all 6 platform formats'
+category: 'design-system-architect'
+phase: 'build'
+estimatedTime: '2 minutes'
 prerequisites:
-  - "Semantic tokens built"
-  - "Component tokens built"
+  - 'Semantic tokens built'
+  - 'Component tokens built'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "platforms"
-    type: "array"
-    items: { type: "string", enum: ["css", "tailwind-v3", "tailwind-v4", "js", "json", "scss"] }
-    default: ["css", "tailwind-v3", "tailwind-v4", "js", "json", "scss"]
+  - name: 'platforms'
+    type: 'array'
+    items: { type: 'string', enum: ['css', 'tailwind-v3', 'tailwind-v4', 'js', 'json', 'scss'] }
+    default: ['css', 'tailwind-v3', 'tailwind-v4', 'js', 'json', 'scss']
 
 steps:
-  - id: "1"
-    name: "Load Tokens"
-    description: "Load semantic and component tokens"
-    type: "setup"
+  - id: '1'
+    name: 'Load Tokens'
+    description: 'Load semantic and component tokens'
+    type: 'setup'
     instructions:
-      - "Load all 10 semantic token files"
-      - "Load all 16 component token files"
-      - "Flatten for adapter consumption"
+      - 'Load all 10 semantic token files'
+      - 'Load all 16 component token files'
+      - 'Flatten for adapter consumption'
 
-  - id: "2"
-    name: "Generate CSS Adapter"
-    description: "variables.css with :root + .dark"
-    type: "generation"
+  - id: '2'
+    name: 'Generate CSS Adapter'
+    description: 'variables.css with :root + .dark'
+    type: 'generation'
     condition: "platforms includes 'css'"
     instructions:
-      - "Flatten all semantic tokens to CSS custom properties"
-      - "Naming: --color-background-primary, --spacing-component-md, etc."
-      - ":root = light mode values"
-      - ".dark = dark mode values (override colors only)"
-      - "Include all: color, spacing, border-radius, shadow, typography, motion, breakpoints, z-index, max-width"
-      - "Output: dist/{project}/css/variables.css"
+      - 'Flatten all semantic tokens to CSS custom properties'
+      - 'Naming: --color-background-primary, --spacing-component-md, etc.'
+      - ':root = light mode values'
+      - '.dark = dark mode values (override colors only)'
+      - 'Include all: color, spacing, border-radius, shadow, typography, motion, breakpoints, z-index, max-width'
+      - 'Output: dist/{project}/css/variables.css'
 
-  - id: "3"
-    name: "Generate Tailwind v3 Adapter"
-    description: "tailwind.config.js + tailwind.preset.js"
-    type: "generation"
+  - id: '3'
+    name: 'Generate Tailwind v3 Adapter'
+    description: 'tailwind.config.js + tailwind.preset.js'
+    type: 'generation'
     condition: "platforms includes 'tailwind-v3'"
     instructions:
-      - "theme.extend mapping all semantic tokens to CSS variable references"
-      - "Colors: bg.*, text.*, accent.*, border.*, status.*"
-      - "Spacing: comp-*, layout-*"
-      - "BorderRadius: comp-*"
-      - "BoxShadow: elev-*, focus"
-      - "FontFamily: sans, heading, mono (with fallbacks)"
-      - "FontSize: heading-*, body-* (tuples with lineHeight, letterSpacing, fontWeight, fontFamily)"
-      - "TransitionDuration: instant, fast, normal, slow"
-      - "TransitionTimingFunction: standard, decelerate, accelerate"
-      - "ZIndex: dropdown, sticky, modal-backdrop, modal, popover, tooltip, toast"
-      - "MaxWidth: narrow, read, standard, wide"
+      - 'theme.extend mapping all semantic tokens to CSS variable references'
+      - 'Colors: bg.*, text.*, accent.*, border.*, status.*'
+      - 'Spacing: comp-*, layout-*'
+      - 'BorderRadius: comp-*'
+      - 'BoxShadow: elev-*, focus'
+      - 'FontFamily: sans, heading, mono (with fallbacks)'
+      - 'FontSize: heading-*, body-* (tuples with lineHeight, letterSpacing, fontWeight, fontFamily)'
+      - 'TransitionDuration: instant, fast, normal, slow'
+      - 'TransitionTimingFunction: standard, decelerate, accelerate'
+      - 'ZIndex: dropdown, sticky, modal-backdrop, modal, popover, tooltip, toast'
+      - 'MaxWidth: narrow, read, standard, wide'
       - "darkMode: 'class'"
-      - "tailwind.config.js: empty content (library)"
-      - "tailwind.preset.js: extends config + project content paths"
-      - "Output: dist/{project}/tailwind-v3/"
+      - 'tailwind.config.js: empty content (library)'
+      - 'tailwind.preset.js: extends config + project content paths'
+      - 'Output: dist/{project}/tailwind-v3/'
 
-  - id: "4"
-    name: "Generate Tailwind v4 Adapter"
-    description: "theme.css (@theme) + globals.css"
-    type: "generation"
+  - id: '4'
+    name: 'Generate Tailwind v4 Adapter'
+    description: 'theme.css (@theme) + globals.css'
+    type: 'generation'
     condition: "platforms includes 'tailwind-v4'"
     instructions:
-      - "theme.css: @import tailwindcss; @theme { all tokens as --color-*, --spacing-*, --radius-*, --shadow-*, --font-*, --text-*, --leading-*, --tracking-*, --font-weight-*, --duration-*, --ease-*, --z-*, --max-width-*, --breakpoint-* }"
-      - "Light mode defaults in @theme"
-      - "@utility definitions: container-*, rounded-*, shadow-*, duration-*, ease-*"
-      - "globals.css: @import theme.css; @import ../../css/variables.css; @custom-variant dark (&:where(.dark, .dark *));"
-      - "Output: dist/{project}/tailwind-v4/"
+      - 'theme.css: @import tailwindcss; @theme { all tokens as --color-*, --spacing-*, --radius-*, --shadow-*, --font-*, --text-*, --leading-*, --tracking-*, --font-weight-*, --duration-*, --ease-*, --z-*, --max-width-*, --breakpoint-* }'
+      - 'Light mode defaults in @theme'
+      - '@utility definitions: container-*, rounded-*, shadow-*, duration-*, ease-*'
+      - 'globals.css: @import theme.css; @import ../../css/variables.css; @custom-variant dark (&:where(.dark, .dark *));'
+      - 'Output: dist/{project}/tailwind-v4/'
 
-  - id: "5"
-    name: "Generate JavaScript Adapter"
-    description: "tokens.js (ESM) + tokens.cjs (CJS)"
-    type: "generation"
+  - id: '5'
+    name: 'Generate JavaScript Adapter'
+    description: 'tokens.js (ESM) + tokens.cjs (CJS)'
+    type: 'generation'
     condition: "platforms includes 'js'"
     instructions:
-      - "Flatten all semantic tokens to nested object"
-      - "Resolve all references to final values"
-      - "ESM: export const tokens = {...}; export default tokens;"
-      - "CJS: module.exports = tokens; module.exports.default = tokens;"
-      - "Include TypeScript types (.d.ts)"
-      - "Output: dist/{project}/js/"
+      - 'Flatten all semantic tokens to nested object'
+      - 'Resolve all references to final values'
+      - 'ESM: export const tokens = {...}; export default tokens;'
+      - 'CJS: module.exports = tokens; module.exports.default = tokens;'
+      - 'Include TypeScript types (.d.ts)'
+      - 'Output: dist/{project}/js/'
 
-  - id: "6"
-    name: "Generate JSON Adapter"
-    description: "Flat tokens.json"
-    type: "generation"
+  - id: '6'
+    name: 'Generate JSON Adapter'
+    description: 'Flat tokens.json'
+    type: 'generation'
     condition: "platforms includes 'json'"
     instructions:
-      - "Flat key-value: color-background-primary-light, spacing-component-md, etc."
-      - "All tokens as strings (final resolved values)"
-      - "Valid JSON"
-      - "Output: dist/{project}/json/tokens.json"
+      - 'Flat key-value: color-background-primary-light, spacing-component-md, etc.'
+      - 'All tokens as strings (final resolved values)'
+      - 'Valid JSON'
+      - 'Output: dist/{project}/json/tokens.json'
 
-  - id: "7"
-    name: "Generate SCSS Adapter"
-    description: "_tokens.scss (map + helpers)"
-    type: "generation"
+  - id: '7'
+    name: 'Generate SCSS Adapter'
+    description: '_tokens.scss (map + helpers)'
+    type: 'generation'
     condition: "platforms includes 'scss'"
     instructions:
-      - "$tokens map with nested structure (color, spacing, border-radius, shadow, typography, motion, breakpoints, z-index, max-width)"
-      - "Helper functions: token(), color(), spacing(), radius(), shadow(), font()"
-      - "Format: SCSS syntax"
-      - "Output: dist/{project}/scss/_tokens.scss"
+      - '$tokens map with nested structure (color, spacing, border-radius, shadow, typography, motion, breakpoints, z-index, max-width)'
+      - 'Helper functions: token(), color(), spacing(), radius(), shadow(), font()'
+      - 'Format: SCSS syntax'
+      - 'Output: dist/{project}/scss/_tokens.scss'
 
-  - id: "8"
-    name: "Validate Adapters"
-    description: "Syntax and completeness validation"
-    type: "validation"
+  - id: '8'
+    name: 'Validate Adapters'
+    description: 'Syntax and completeness validation'
+    type: 'validation'
     instructions:
-      - "CSS: :root + .dark present, all tokens"
-      - "TW3: valid JS, darkMode: class, all tokens mapped, CSS var refs"
-      - "TW4: @theme complete, @custom-variant dark, @utility defs"
-      - "JS: ESM + CJS valid, TS types compile"
-      - "JSON: valid JSON, flat keys"
-      - "SCSS: valid syntax, helpers work"
+      - 'CSS: :root + .dark present, all tokens'
+      - 'TW3: valid JS, darkMode: class, all tokens mapped, CSS var refs'
+      - 'TW4: @theme complete, @custom-variant dark, @utility defs'
+      - 'JS: ESM + CJS valid, TS types compile'
+      - 'JSON: valid JSON, flat keys'
+      - 'SCSS: valid syntax, helpers work'
 
 outputs:
-  - name: "adapters"
-    type: "object"
+  - name: 'adapters'
+    type: 'object'
     properties:
-      css: { type: "string" }
-      tailwindV3: { type: "object" }
-      tailwindV4: { type: "object" }
-      js: { type: "object" }
-      json: { type: "string" }
-      scss: { type: "string" }
+      css: { type: 'string' }
+      tailwindV3: { type: 'object' }
+      tailwindV4: { type: 'object' }
+      js: { type: 'object' }
+      json: { type: 'string' }
+      scss: { type: 'string' }
 
 acceptanceCriteria:
-  - "CSS: :root + .dark, all semantic tokens as custom properties"
-  - "TW3: theme.extend with CSS var refs, darkMode: class, preset with content"
-  - "TW4: @theme with all tokens, @custom-variant dark, @utility defs"
-  - "JS: ESM + CJS, resolved values, TS types"
-  - "JSON: flat, valid, all tokens"
-  - "SCSS: map + helpers, valid syntax"
-  - "All requested platforms generated"
+  - 'CSS: :root + .dark, all semantic tokens as custom properties'
+  - 'TW3: theme.extend with CSS var refs, darkMode: class, preset with content'
+  - 'TW4: @theme with all tokens, @custom-variant dark, @utility defs'
+  - 'JS: ESM + CJS, resolved values, TS types'
+  - 'JSON: flat, valid, all tokens'
+  - 'SCSS: map + helpers, valid syntax'
+  - 'All requested platforms generated'
 
 references:
-  - "references/platform-adapters.md"
-  - "STANDARDS/tailwind-adapters.md"
+  - 'references/platform-adapters.md'
+  - 'STANDARDS/tailwind-adapters.md'

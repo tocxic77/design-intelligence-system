@@ -3,63 +3,63 @@
 
 packages:
   # Toolkit packages
-  - "TOOLKIT/visual-qa"
-  - "TOOLKIT/design-tokens"
-  - "TOOLKIT/image-research"
-  - "TOOLKIT/laravel-integration"
-  - "TOOLKIT/design-critique"
-  - "TOOLKIT/visual-regression"
+  - 'TOOLKIT/visual-qa'
+  - 'TOOLKIT/design-tokens'
+  - 'TOOLKIT/image-research'
+  - 'TOOLKIT/laravel-integration'
+  - 'TOOLKIT/design-critique'
+  - 'TOOLKIT/visual-regression'
   # Skills
-  - "SKILLS/art-direction"
+  - 'SKILLS/art-direction'
 
 # Catalog for shared dependency versions (pnpm 9+)
 catalog:
   # Core runtime
-  "node": ">=20.0.0"
-  "pnpm": ">=9.0.0"
-  
+  'node': '>=20.0.0'
+  'pnpm': '>=9.0.0'
+
   # Testing
-  "playwright": "^1.48.0"
-  "@playwright/test": "^1.48.0"
-  "axe-core": "^4.10.0"
-  "@axe-core/playwright": "^4.10.0"
-  "pixelmatch": "^5.3.0"
-  "pngjs": "^7.0.0"
-  
+  'playwright': '^1.48.0'
+  '@playwright/test': '^1.48.0'
+  'axe-core': '^4.10.0'
+  '@axe-core/playwright': '^4.10.0'
+  'pixelmatch': '^5.3.0'
+  'pngjs': '^7.0.0'
+
   # Design tokens
-  "style-dictionary": "^4.0.0"
-  
+  'style-dictionary': '^4.0.0'
+
   # Image processing
-  "sharp": "^0.33.0"
-  
+  'sharp': '^0.33.0'
+
   # Utilities
-  "glob": "^11.0.0"
-  "yaml": "^2.5.0"
-  "commander": "^12.0.0"
-  "chalk": "^5.3.0"
-  "ora": "^8.0.0"
-  "inquirer": "^10.0.0"
-  
+  'glob': '^11.0.0'
+  'yaml': '^2.5.0'
+  'commander': '^12.0.0'
+  'chalk': '^5.3.0'
+  'ora': '^8.0.0'
+  'inquirer': '^10.0.0'
+
   # Validation
-  "ajv": "^8.17.0"
-  "ajv-formats": "^3.0.0"
-  
+  'ajv': '^8.17.0'
+  'ajv-formats': '^3.0.0'
+
   # Dev
-  "typescript": "^5.5.0"
-  "tsx": "^4.19.0"
-  "eslint": "^9.0.0"
-  "prettier": "^3.3.0"
-  "markdownlint": "^0.35.0"
-  "markdownlint-cli": "^0.41.0"
+  'typescript': '^5.5.0'
+  'tsx': '^4.19.0'
+  'eslint': '^9.0.0'
+  'prettier': '^3.3.0'
+  'markdownlint': '^0.35.0'
+  'markdownlint-cli': '^0.41.0'
 
 # Override specific versions if needed
 overrides:
   # Ensure consistent sub-dependencies
-  "style-dictionary": "^4.0.0"
-  "playwright": "^1.48.0"
+  'style-dictionary': '^4.0.0'
+  'playwright': '^1.48.0'
 
 # Only allow workspace packages to depend on each other via workspace:*
 packageExtensions:
-  "*":
+  '*':
     peerDependencies:
-      "style-dictionary": "^4.0.0"
+      'style-dictionary': '^4.0.0'

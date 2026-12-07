@@ -61,7 +61,7 @@ function sha256(buf) {
 
 async function scrollThrough(page) {
   await page.evaluate(async () => {
-    await new Promise((resolve) => {
+    await new Promise(resolve => {
       let total = 0;
       const step = 160;
       const timer = setInterval(() => {
@@ -134,7 +134,7 @@ async function main() {
     await page.waitForTimeout(500);
     await scrollThrough(page);
 
-    for (const [sel, name] of (SECTIONS[project] || [])) {
+    for (const [sel, name] of SECTIONS[project] || []) {
       try {
         const loc = page.locator(sel).first();
         await loc.scrollIntoViewIfNeeded();
@@ -176,4 +176,7 @@ async function main() {
   console.log(`✨ ${manifest.screenshots.length} screenshots with evidence`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch(e => {
+  console.error(e);
+  process.exit(1);
+});

@@ -17,10 +17,10 @@ node scripts/serve-demo.js 7350
 
 Abrir en el navegador:
 
-| Proyecto | URL local |
-|---|---|
-| AgroCorp | http://127.0.0.1:7350/demo/agro-corporate/ |
-| DevFlow | http://127.0.0.1:7350/demo/saas-platform/ |
+| Proyecto          | URL local                                        |
+| ----------------- | ------------------------------------------------ |
+| AgroCorp          | http://127.0.0.1:7350/demo/agro-corporate/       |
+| DevFlow           | http://127.0.0.1:7350/demo/saas-platform/        |
 | Meridian Strategy | http://127.0.0.1:7350/demo/editorial-consulting/ |
 
 Detener con `Ctrl+C`.
@@ -74,58 +74,58 @@ Ancho verificado por cabecera PNG (IHDR) en todos los archivos.
 
 ### AgroCorp — `demo/agro-corporate/screenshots/`
 
-| Archivo | Dimensiones |
-|---|---|
-| `homepage-1440w.png` | 1440 × 3344 |
-| `homepage-390w.png` | 390 × 6033 |
-| `hero-1440w.png` / `hero-390w.png` | 1440 × 900 / 390 × 844 |
-| `features-1440w.png` / `features-390w.png` | 1440 × 1042 / 390 × 2667 |
-| `case-study-1440w.png` / `case-study-390w.png` | 1440 × 651 / 390 × 1081 |
-| `cta-1440w.png` / `cta-390w.png` | 1440 × 327 / 390 × 351 |
-| `footer-1440w.png` / `footer-390w.png` | 1440 × 362 / 390 × 1028 |
+| Archivo                                        | Dimensiones              |
+| ---------------------------------------------- | ------------------------ |
+| `homepage-1440w.png`                           | 1440 × 3344              |
+| `homepage-390w.png`                            | 390 × 6033               |
+| `hero-1440w.png` / `hero-390w.png`             | 1440 × 900 / 390 × 844   |
+| `features-1440w.png` / `features-390w.png`     | 1440 × 1042 / 390 × 2667 |
+| `case-study-1440w.png` / `case-study-390w.png` | 1440 × 651 / 390 × 1081  |
+| `cta-1440w.png` / `cta-390w.png`               | 1440 × 327 / 390 × 351   |
+| `footer-1440w.png` / `footer-390w.png`         | 1440 × 362 / 390 × 1028  |
 
 ### DevFlow — `demo/saas-platform/screenshots/`
 
-| Archivo | Dimensiones |
-|---|---|
-| `homepage-1440w.png` | 1440 × 3912 |
-| `homepage-390w.png` | 390 × 6493 |
-| `hero-1440w.png` / `hero-390w.png` | 1440 × 665 / 390 × 999 |
-| `platform-1440w.png` / `platform-390w.png` | 1440 × 746 / 390 × 1587 |
-| `architecture-1440w.png` / `architecture-390w.png` | 1440 × 614 / 390 × 673 |
-| `pricing-1440w.png` / `pricing-390w.png` | 1440 × 665 / 390 × 1334 |
-| `cta-1440w.png` / `cta-390w.png` | 1440 × 317 / 390 × 293 |
-| `footer-1440w.png` / `footer-390w.png` | 1440 × 296 / 390 × 516 |
+| Archivo                                            | Dimensiones             |
+| -------------------------------------------------- | ----------------------- |
+| `homepage-1440w.png`                               | 1440 × 3912             |
+| `homepage-390w.png`                                | 390 × 6493              |
+| `hero-1440w.png` / `hero-390w.png`                 | 1440 × 665 / 390 × 999  |
+| `platform-1440w.png` / `platform-390w.png`         | 1440 × 746 / 390 × 1587 |
+| `architecture-1440w.png` / `architecture-390w.png` | 1440 × 614 / 390 × 673  |
+| `pricing-1440w.png` / `pricing-390w.png`           | 1440 × 665 / 390 × 1334 |
+| `cta-1440w.png` / `cta-390w.png`                   | 1440 × 317 / 390 × 293  |
+| `footer-1440w.png` / `footer-390w.png`             | 1440 × 296 / 390 × 516  |
 
 ### Meridian Strategy — `demo/editorial-consulting/screenshots/`
 
-| Archivo | Dimensiones |
-|---|---|
-| `homepage-1440w.png` | 1440 × 5078 |
-| `homepage-390w.png` | 390 × 6060 |
-| `masthead-1440w.png` / `masthead-390w.png` | 1440 × 56 / 390 × 56 |
-| `thinking-1440w.png` / `thinking-390w.png` | 1440 × 1064 / 390 × 1155 |
-| `work-1440w.png` / `work-390w.png` | 1440 × 1011 / 390 × 1146 |
-| `frameworks-1440w.png` / `frameworks-390w.png` | 1440 × 459 / 390 × 802 |
-| `firm-1440w.png` / `firm-390w.png` | 1440 × 918 / 390 × 1086 |
-| `newsletter-1440w.png` / `newsletter-390w.png` | 1440 × 244 / 390 × 322 |
-| `colophon-1440w.png` / `colophon-390w.png` | 1440 × 319 / 390 × 539 |
+| Archivo                                        | Dimensiones              |
+| ---------------------------------------------- | ------------------------ |
+| `homepage-1440w.png`                           | 1440 × 5078              |
+| `homepage-390w.png`                            | 390 × 6060               |
+| `masthead-1440w.png` / `masthead-390w.png`     | 1440 × 56 / 390 × 56     |
+| `thinking-1440w.png` / `thinking-390w.png`     | 1440 × 1064 / 390 × 1155 |
+| `work-1440w.png` / `work-390w.png`             | 1440 × 1011 / 390 × 1146 |
+| `frameworks-1440w.png` / `frameworks-390w.png` | 1440 × 459 / 390 × 802   |
+| `firm-1440w.png` / `firm-390w.png`             | 1440 × 918 / 390 × 1086  |
+| `newsletter-1440w.png` / `newsletter-390w.png` | 1440 × 244 / 390 × 322   |
+| `colophon-1440w.png` / `colophon-390w.png`     | 1440 × 319 / 390 × 539   |
 
 ---
 
 ## Imágenes
 
-| Proyecto | Archivo | Fuente | Licencia |
-|---|---|---|---|
-| AgroCorp | `hero-soil.jpg` | Unsplash | Unsplash License |
-| AgroCorp | `aerial-field.jpg` | Unsplash | Unsplash License |
-| AgroCorp | `machinery.jpg` | Pexels | Pexels License |
-| AgroCorp | `seedling.jpg` | Unsplash | Unsplash License |
-| AgroCorp | `soil-texture.jpg` | Unsplash | Unsplash License |
-| DevFlow | `dashboard.jpg` | Unsplash | Unsplash License |
+| Proyecto | Archivo              | Fuente   | Licencia         |
+| -------- | -------------------- | -------- | ---------------- |
+| AgroCorp | `hero-soil.jpg`      | Unsplash | Unsplash License |
+| AgroCorp | `aerial-field.jpg`   | Unsplash | Unsplash License |
+| AgroCorp | `machinery.jpg`      | Pexels   | Pexels License   |
+| AgroCorp | `seedling.jpg`       | Unsplash | Unsplash License |
+| AgroCorp | `soil-texture.jpg`   | Unsplash | Unsplash License |
+| DevFlow  | `dashboard.jpg`      | Unsplash | Unsplash License |
 | Meridian | `hero-editorial.jpg` | Unsplash | Unsplash License |
-| Meridian | `library.jpg` | Unsplash | Unsplash License |
-| Meridian | `consulting.jpg` | Unsplash | Unsplash License |
+| Meridian | `library.jpg`        | Unsplash | Unsplash License |
+| Meridian | `consulting.jpg`     | Unsplash | Unsplash License |
 
 Todas son de las fuentes gratuitas aprobadas (Unsplash / Pexels). Sin servicios pagos.
 

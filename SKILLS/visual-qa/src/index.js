@@ -1,6 +1,6 @@
 /**
  * Visual QA Skill - Programmatic API
- * 
+ *
  * 13 inspection capabilities, regression testing, fixture validation
  */
 
@@ -27,7 +27,7 @@ export const INSPECTION_CAPABILITIES = [
   { id: 'overlaps', name: 'Overlaps', category: 'layout', weight: 1.0 },
   { id: 'responsive', name: 'Responsive', category: 'responsive', weight: 1.5 },
   { id: 'accessibility', name: 'Accessibility', category: 'a11y', weight: 2.0 },
-  { id: 'visual-regression', name: 'Visual Regression', category: 'regression', weight: 1.0 }
+  { id: 'visual-regression', name: 'Visual Regression', category: 'regression', weight: 1.0 },
 ];
 
 /**
@@ -36,7 +36,7 @@ export const INSPECTION_CAPABILITIES = [
 export const BROWSER_BREAKPOINTS = {
   chromium: { mobile: 375, tablet: 768, desktop: 1280, wide: 1536 },
   firefox: { mobile: 375, tablet: 768, desktop: 1280, wide: 1536 },
-  webkit: { mobile: 375, tablet: 768, desktop: 1280, wide: 1536 }
+  webkit: { mobile: 375, tablet: 768, desktop: 1280, wide: 1536 },
 };
 
 /**
@@ -45,16 +45,16 @@ export const BROWSER_BREAKPOINTS = {
 export const SPECIAL_MODES = [
   { name: 'reduced-motion', context: { reducedMotion: 'reduce' } },
   { name: 'high-contrast', context: { forcedColors: 'active' } },
-  { name: 'dark', context: { colorScheme: 'dark' } }
+  { name: 'dark', context: { colorScheme: 'dark' } },
 ];
 
 /**
  * Regression thresholds per context
  */
 export const REGRESSION_THRESHOLDS = {
-  component: 0.05,    // 0.05%
-  page: 0.1,          // 0.1%
-  crossBrowser: 0.2   // 0.2%
+  component: 0.05, // 0.05%
+  page: 0.1, // 0.1%
+  crossBrowser: 0.2, // 0.2%
 };
 
 /**
@@ -62,16 +62,16 @@ export const REGRESSION_THRESHOLDS = {
  */
 export function classifyFinding(finding) {
   const { type, severity, evidence, tokenGap } = finding;
-  
+
   // Critical defects
   if (severity === 'critical') return { classification: 'defect', severity: 'critical' };
-  
+
   // Token mismatches
   if (type === 'token-mismatch') {
     if (severity === 'high') return { classification: 'defect', severity: 'high' };
     return { classification: 'defect', severity: 'medium' };
   }
-  
+
   // Accessibility violations
   if (type === 'accessibility') {
     if (evidence.impact === 'critical' || evidence.impact === 'serious') {
@@ -79,12 +79,12 @@ export function classifyFinding(finding) {
     }
     return { classification: 'defect', severity: 'medium' };
   }
-  
+
   // Overflow on mobile = critical
   if (type === 'overflow' && evidence.viewport === 'mobile') {
     return { classification: 'defect', severity: 'critical' };
   }
-  
+
   // Default classification
   return { classification: 'defect', severity: severity || 'medium' };
 }
@@ -94,40 +94,42 @@ export function classifyFinding(finding) {
  */
 export function generateDiagnosis(finding, tokens) {
   const { type, element, evidence } = finding;
-  
+
   const diagnoses = {
     'token-mismatch': {
       probableCause: `Element uses hardcoded value instead of semantic token`,
       rootCause: `Component template or style not updated to use token API`,
-      tokenGap: tokenGap || 'Unknown token reference'
+      tokenGap: tokenGap || 'Unknown token reference',
     },
-    'overflow': {
+    overflow: {
       probableCause: `Element width exceeds viewport`,
       rootCause: `Missing max-width constraint or responsive breakpoint handling`,
-      tokenGap: 'maxWidth.semantic or spacing.semantic.layout.gutter'
+      tokenGap: 'maxWidth.semantic or spacing.semantic.layout.gutter',
     },
-    'accessibility': {
+    accessibility: {
       probableCause: evidence.description || 'Accessibility violation',
       rootCause: 'Component missing required ARIA, contrast, or keyboard support',
-      tokenGap: 'color.semantic (contrast), motion.semantic (reduced-motion)'
+      tokenGap: 'color.semantic (contrast), motion.semantic (reduced-motion)',
     },
-    'overlaps': {
+    overlaps: {
       probableCause: 'Elements occupy same space with conflicting z-index',
       rootCause: 'zIndex.semantic not applied or stacking context issue',
-      tokenGap: 'zIndex.semantic'
+      tokenGap: 'zIndex.semantic',
     },
     'off-viewport': {
       probableCause: 'Element positioned outside viewport bounds',
       rootCause: 'Fixed/sticky positioning without viewport constraints',
-      tokenGap: 'positioning tokens, zIndex.semantic'
+      tokenGap: 'positioning tokens, zIndex.semantic',
+    },
+  };
+
+  return (
+    diagnoses[type] || {
+      probableCause: 'Unknown',
+      rootCause: 'Unknown',
+      tokenGap: 'Unknown',
     }
-  };
-  
-  return diagnoses[type] || {
-    probableCause: 'Unknown',
-    rootCause: 'Unknown',
-    tokenGap: 'Unknown'
-  };
+  );
 }
 
 /**
@@ -135,40 +137,42 @@ export function generateDiagnosis(finding, tokens) {
  */
 export function generateRecommendation(finding, tokens) {
   const { type, element, diagnosis } = finding;
-  
+
   const recommendations = {
     'token-mismatch': {
       action: `Replace hardcoded value with semantic token utility`,
       tokens: [diagnosis.tokenGap],
-      effort: 'low'
+      effort: 'low',
     },
-    'overflow': {
+    overflow: {
       action: `Add max-width constraint using semantic token`,
       tokens: ['maxWidth.semantic.standard', 'spacing.semantic.layout.gutter'],
-      effort: 'low'
+      effort: 'low',
     },
-    'accessibility': {
+    accessibility: {
       action: `Fix accessibility violation per WCAG AA`,
       tokens: diagnosis.tokenGap ? [diagnosis.tokenGap] : ['color.semantic', 'motion.semantic'],
-      effort: 'medium'
+      effort: 'medium',
     },
-    'overlaps': {
+    overlaps: {
       action: `Apply correct z-index semantic token`,
       tokens: ['zIndex.semantic'],
-      effort: 'low'
+      effort: 'low',
     },
     'off-viewport': {
       action: `Constrain positioning to viewport`,
       tokens: ['zIndex.semantic', 'spacing.semantic.layout'],
-      effort: 'medium'
+      effort: 'medium',
+    },
+  };
+
+  return (
+    recommendations[type] || {
+      action: 'Investigate and fix',
+      tokens: [],
+      effort: 'medium',
     }
-  };
-  
-  return recommendations[type] || {
-    action: 'Investigate and fix',
-    tokens: [],
-    effort: 'medium'
-  };
+  );
 }
 
 /**
@@ -176,32 +180,32 @@ export function generateRecommendation(finding, tokens) {
  */
 export function calculateConfidence(finding) {
   const { type, evidence } = finding;
-  
+
   // High confidence for direct token mismatches
   if (type === 'token-mismatch' && evidence.computedValue && evidence.tokenValue) {
     return 0.95;
   }
-  
+
   // High confidence for accessibility violations
   if (type === 'accessibility' && evidence.rule) {
     return 0.9;
   }
-  
+
   // High confidence for overflow with measurements
   if (type === 'overflow' && evidence.elementWidth && evidence.viewportWidth) {
     return 0.95;
   }
-  
+
   // Medium confidence for layout issues
   if (['overlaps', 'off-viewport', 'positioning'].includes(type)) {
     return 0.75;
   }
-  
+
   // Lower confidence for visual regression
   if (type === 'visual-regression') {
     return evidence.diffPercent > 1 ? 0.9 : 0.6;
   }
-  
+
   return 0.5;
 }
 
@@ -210,7 +214,7 @@ export function calculateConfidence(finding) {
  */
 export function generateInspectionReport(input) {
   const { project, url, findings, summary, timestamp } = input;
-  
+
   return {
     project,
     url,
@@ -224,14 +228,14 @@ export function generateInspectionReport(input) {
       medium: findings.filter(f => f.severity === 'medium').length,
       low: findings.filter(f => f.severity === 'low').length,
       intentional: findings.filter(f => f.classification === 'intentional').length,
-      warnings: findings.filter(f => f.classification === 'warning').length
+      warnings: findings.filter(f => f.classification === 'warning').length,
     },
     findings: findings.map(f => ({
       ...f,
       confidence: f.confidence || calculateConfidence(f),
       diagnosis: f.diagnosis || generateDiagnosis(f),
-      recommendation: f.recommendation || generateRecommendation(f)
-    }))
+      recommendation: f.recommendation || generateRecommendation(f),
+    })),
   };
 }
 
@@ -241,7 +245,7 @@ export function generateInspectionReport(input) {
 export function checkGates(report, level = 'component') {
   const { summary, findings } = report;
   const gates = { passed: true, failures: [] };
-  
+
   if (level === 'component') {
     if (summary.critical > 0) {
       gates.passed = false;
@@ -256,13 +260,15 @@ export function checkGates(report, level = 'component') {
       gates.passed = false;
       gates.failures.push(`${tokenMismatches.length} token mismatches`);
     }
-    const a11yCritical = findings.filter(f => f.type === 'accessibility' && ['critical', 'serious'].includes(f.evidence?.impact));
+    const a11yCritical = findings.filter(
+      f => f.type === 'accessibility' && ['critical', 'serious'].includes(f.evidence?.impact)
+    );
     if (a11yCritical.length > 0) {
       gates.passed = false;
       gates.failures.push(`${a11yCritical.length} critical accessibility violations`);
     }
   }
-  
+
   if (level === 'page') {
     if (summary.critical > 0) {
       gates.passed = false;
@@ -279,7 +285,7 @@ export function checkGates(report, level = 'component') {
       gates.failures.push(`Not all 4 breakpoints tested`);
     }
   }
-  
+
   return gates;
 }
 
@@ -293,5 +299,5 @@ export default {
   generateRecommendation,
   calculateConfidence,
   generateInspectionReport,
-  checkGates
+  checkGates,
 };

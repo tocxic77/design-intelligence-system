@@ -1,89 +1,94 @@
 ---
-name: "art-direction"
-displayName: "Art Direction v1"
-version: "1.0.0"
-description: "Functional art direction: governing idea, creative directions, scene direction, visual production, implementation prep, three-model evaluation"
-category: "methodology"
+name: 'art-direction'
+displayName: 'Art Direction v1'
+version: '1.0.0'
+description: 'Functional art direction: governing idea, creative directions, scene direction, visual production, implementation prep, three-model evaluation'
+category: 'methodology'
 tags:
-  - "art-direction"
-  - "visual-identity"
-  - "scene-direction"
-  - "visual-production"
-  - "design-tokens"
-  - "differentiation"
-  - "evaluation"
-author: "Design Intelligence System"
-license: "MIT"
-repository: "https://github.com/design-intelligence-system/design-intelligence-system"
-systemVersion: "1.0.0"
+  - 'art-direction'
+  - 'visual-identity'
+  - 'scene-direction'
+  - 'visual-production'
+  - 'design-tokens'
+  - 'differentiation'
+  - 'evaluation'
+author: 'Design Intelligence System'
+license: 'MIT'
+repository: 'https://github.com/design-intelligence-system/design-intelligence-system'
+systemVersion: '1.0.0'
 entryPoints:
-  cli: "bin/art-direction.js"
-  api: "src/index.js"
+  cli: 'bin/art-direction.js'
+  api: 'src/index.js'
+  workflow: 'workflows/complete-art-direction.yaml'
 configSchema:
-  type: "object"
+  type: 'object'
   properties:
     project:
-      type: "string"
-      description: "Project system name (e.g., agro-corporate)"
+      type: 'string'
+      description: 'Project system name (e.g., agro-corporate)'
     outputDir:
-      type: "string"
-      description: "Output directory for generated artifacts"
-      default: "PROJECT_SYSTEMS"
-  required: ["project"]
+      type: 'string'
+      description: 'Output directory for generated artifacts'
+      default: 'PROJECT_SYSTEMS'
+  required: ['project']
 capabilities:
-  - "understand:project"           # Phase A: Comprehension
-  - "formulate:governing-idea"      # Phase B: Concepto rector
-  - "develop:directions"            # Phase C: Direcciones creativas (1-3)
-  - "develop:scenes"                # Phase D: Scene Direction
-  - "prepare:visual-production"     # Phase E: Visual Production (prompts)
-  - "prepare:implementation"        # Phase F: Implementation specs
-  - "evaluate:three-model"          # Phase G: Spirit, Craft, Technical
-  - "validate:differentiation"      # Blur, grayscale, competitor
-  - "gate:approval"                 # Human approval gates
+  - 'understand:project' # Phase A: Comprehension
+  - 'formulate:governing-idea' # Phase B: Concepto rector
+  - 'develop:directions' # Phase C: Direcciones creativas (1-3)
+  - 'develop:scenes' # Phase D: Scene Direction
+  - 'prepare:visual-production' # Phase E: Visual Production (prompts)
+  - 'prepare:implementation' # Phase F: Implementation specs
+  - 'evaluate:three-model' # Phase G: Spirit, Craft, Technical
+  - 'validate:differentiation' # Blur, grayscale, competitor
+  - 'gate:approval' # Human approval gates
 outputs:
-  - "brief.md"                      # Project brief
-  - "governing-idea.md"             # Central creative concept
-  - "direction-{A,B,C}.md"          # Complete art direction per direction
-  - "direction-{A,B,C}.json"        # Machine-readable direction data
-  - "scenes-{A,B,C}.md"             # Scene Direction documentation
-  - "visual-production-{A,B,C}.md"  # Visual briefs + ChatGPT/Gemini prompts
-  - "tokens-{A,B,C}.dtcg.json"      # Primitive/semantic token overrides
-  - "component-tokens-{A,B,C}.dtcg.json"  # Component-level tokens
-  - "tailwind-{A,B,C}.js"           # Tailwind config snippet
-  - "implementation-checklist-{A,B,C}.md"  # Step-by-step implementation
-  - "evaluation-{A,B,C}.md"         # Three-model evaluation
+  - 'brief.md' # Project brief
+  - 'governing-idea.md' # Central creative concept
+  - 'direction-{A,B,C}.md' # Complete art direction per direction
+  - 'direction-{A,B,C}.json' # Machine-readable direction data
+  - 'scenes-{A,B,C}.md' # Scene Direction documentation
+  - 'visual-production-{A,B,C}.md' # Visual briefs + ChatGPT/Gemini prompts
+  - 'tokens-{A,B,C}.dtcg.json' # Primitive/semantic token overrides
+  - 'component-tokens-{A,B,C}.dtcg.json' # Component-level tokens
+  - 'tailwind-{A,B,C}.js' # Tailwind config snippet
+  - 'implementation-checklist-{A,B,C}.md' # Step-by-step implementation
+  - 'evaluation-{A,B,C}.md' # Three-model evaluation
 inputs:
-  - "project brief"                 # Markdown file with goals, audience, constraints
-  - "stakeholder interviews"        # Optional, for character definition
-  - "competitor analysis"           # Optional, for differentiation
+  - 'project brief' # Markdown file with goals, audience, constraints
+  - 'stakeholder interviews' # Optional, for character definition
+  - 'competitor analysis' # Optional, for differentiation
 examples:
-  - description: "Run complete art direction process (3 directions)"
-    command: "art-direction run --project=agro-corporate --directions=3"
-  - description: "Develop single direction with scenes and production"
-    command: "art-direction direction --project=agro-corporate --direction=A"
-  - description: "Add Scene Direction to existing direction"
-    command: "art-direction scenes --project=agro-corporate --direction=A --moments=3"
-  - description: "Prepare visual production briefs"
-    command: "art-direction visual-production --project=agro-corporate --direction=A"
-  - description: "Prepare implementation specs"
-    command: "art-direction implementation --project=agro-corporate --direction=A"
-  - description: "Run three-model evaluation"
-    command: "art-direction evaluate --project=agro-corporate --directions=A,B,C"
-  - description: "Validate differentiation"
-    command: "art-direction validate --project=agro-corporate --direction=A"
-  - description: "Check project status"
-    command: "art-direction status --project=agro-corporate"
+  - description: 'Run complete art direction process (3 directions)'
+    command: 'art-direction run --project=agro-corporate --directions=3'
+  - description: 'Develop single direction with scenes and production'
+    command: 'art-direction direction --project=agro-corporate --direction=A'
+  - description: 'Add Scene Direction to existing direction'
+    command: 'art-direction scenes --project=agro-corporate --direction=A --moments=3'
+  - description: 'Prepare visual production briefs'
+    command: 'art-direction visual-production --project=agro-corporate --direction=A'
+  - description: 'Prepare implementation specs'
+    command: 'art-direction implementation --project=agro-corporate --direction=A'
+  - description: 'Run three-model evaluation'
+    command: 'art-direction evaluate --project=agro-corporate --directions=A,B,C'
+  - description: 'Validate differentiation'
+    command: 'art-direction validate --project=agro-corporate --direction=A'
+  - description: 'Check project status'
+    command: 'art-direction status --project=agro-corporate'
 references:
-  - "workflows/define-character.yaml"
-  - "workflows/select-neutral-ramp.yaml"
-  - "workflows/define-accent.yaml"
-  - "workflows/define-typography.yaml"
-  - "workflows/define-signature-elements.yaml"
-  - "workflows/define-moments.yaml"
-  - "workflows/define-world.yaml"
-  - "workflows/validate-differentiation.yaml"
-  - "STANDARDS/token-levels-and-structure.md"
-
+  - 'workflows/define-character.yaml'
+  - 'workflows/select-neutral-ramp.yaml'
+  - 'workflows/define-accent.yaml'
+  - 'workflows/define-typography.yaml'
+  - 'workflows/define-signature-elements.yaml'
+  - 'workflows/define-moments.yaml'
+  - 'workflows/define-world.yaml'
+  - 'workflows/validate-differentiation.yaml'
+  - 'STANDARDS/token-levels-and-structure.md'
+changelog:
+  - version: '1.0.0'
+    date: '2024-01-15'
+    changes:
+      - 'Initial release of Art Direction v1 skill'
 ---
 
 ## Art Direction v1 — Functional Specification
@@ -143,6 +148,7 @@ references:
 **Input:** Brief + stakeholder insights
 
 **Output:** `governing-idea.md` with:
+
 - **Statement:** Una frase que orienta toda la experiencia
 - **Rationale:** Por qué esta idea para este proyecto/audiencia
 - **Pillars:** 3-5 pilares que derivan de la idea
@@ -158,6 +164,7 @@ references:
 **Output:** Hasta 3 direcciones **realmente diferenciadas** (no variaciones de color/tipografía):
 
 Cada dirección incluye:
+
 - **Character:** Archetype + 5-7 traits + voice + emotional targets
 - **Neutral Ramp:** Uno de 5 (Graphite, Slate, Zinc, Neutral, Stone) con rationale
 - **Accent:** Primario + armonías + accesibilidad
@@ -177,16 +184,16 @@ Cada dirección incluye:
 
 **Output:** `scenes-{A,B,C}.md` — Cada escena especifica:
 
-| Campo | Descripción |
-|-------|-------------|
-| `narrativeIntent` | Qué cuenta esta escena en la historia |
-| `composition` | Layout, jerarquía visual, regla de tercios, grid |
-| `atmosphere` | Mood, densidad, whitespace, temperatura emocional |
-| `materiality` | Materiales (papel, vidrio, metal, tela, código), texturas |
-| `focalPoint` | Qué ve el usuario primero, cómo se guía la mirada |
-| `gesture` | Interacción significativa (scroll, click, hover, transición) |
-| `transition` | Cómo se entra/sale de la escena |
-| `responsiveAdaptation` | Cambios en mobile/tablet/desktop |
+| Campo                  | Descripción                                                  |
+| ---------------------- | ------------------------------------------------------------ |
+| `narrativeIntent`      | Qué cuenta esta escena en la historia                        |
+| `composition`          | Layout, jerarquía visual, regla de tercios, grid             |
+| `atmosphere`           | Mood, densidad, whitespace, temperatura emocional            |
+| `materiality`          | Materiales (papel, vidrio, metal, tela, código), texturas    |
+| `focalPoint`           | Qué ve el usuario primero, cómo se guía la mirada            |
+| `gesture`              | Interacción significativa (scroll, click, hover, transición) |
+| `transition`           | Cómo se entra/sale de la escena                              |
+| `responsiveAdaptation` | Cambios en mobile/tablet/desktop                             |
 
 **Regla:** Scene Direction es parte de Art Direction, no sistema independiente.
 
@@ -203,6 +210,7 @@ Cada dirección incluye:
 - **Prompt Gemini (Imagen 3):** Prompt optimizado para generación manual
 
 **Reglas:**
+
 - Imágenes tienen función narrativa concreta
 - NO textos, cifras, interfaces, gráficos (eso es HTML/CSS)
 - Aspect ratios por momento: Hero 16:9, Evidence 4:3/3:4, Gesto 1:1
@@ -216,12 +224,12 @@ Cada dirección incluye:
 
 **Output:** Especificaciones listas para stack DSH:
 
-| Archivo | Uso |
-|---------|-----|
-| `tokens-{A,B,C}.dtcg.json` | `design-tokens` toolkit → primitive/semantic tokens |
-| `component-tokens-{A,B,C}.dtcg.json` | `design-tokens` toolkit → component tokens (button, card, input) |
-| `tailwind-{A,B,C}.js` | Merge con `tailwind.config.js` base |
-| `implementation-checklist-{A,B,C}.md` | Paso a paso para ui-ux-design + laravel-design-implementation |
+| Archivo                               | Uso                                                              |
+| ------------------------------------- | ---------------------------------------------------------------- |
+| `tokens-{A,B,C}.dtcg.json`            | `design-tokens` toolkit → primitive/semantic tokens              |
+| `component-tokens-{A,B,C}.dtcg.json`  | `design-tokens` toolkit → component tokens (button, card, input) |
+| `tailwind-{A,B,C}.js`                 | Merge con `tailwind.config.js` base                              |
+| `implementation-checklist-{A,B,C}.md` | Paso a paso para ui-ux-design + laravel-design-implementation    |
 
 **No cambia el stack:** Laravel + Blade + Tailwind v3/v4 + Alpine
 
@@ -231,11 +239,11 @@ Cada dirección incluye:
 
 **Tres evaluaciones SEPARADAS — Sin score compuesto:**
 
-| Modelo | Dimensiones (1-5) | Pregunta clave |
-|--------|-------------------|----------------|
-| **Spirit** | Governing idea clarity, character coherence, narrative alignment, differentiation strength, emotional resonance | ¿La dirección tiene alma y coherencia? |
-| **Craft** | Composition quality, typography execution, color harmony, motion craft, visual hierarchy | ¿La ejecución visual es excelente? |
-| **Technical** | Token completeness, contrast compliance, responsive coverage, accessibility readiness, implementation feasibility | ¿Es implementable y accesible? |
+| Modelo        | Dimensiones (1-5)                                                                                                 | Pregunta clave                         |
+| ------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| **Spirit**    | Governing idea clarity, character coherence, narrative alignment, differentiation strength, emotional resonance   | ¿La dirección tiene alma y coherencia? |
+| **Craft**     | Composition quality, typography execution, color harmony, motion craft, visual hierarchy                          | ¿La ejecución visual es excelente?     |
+| **Technical** | Token completeness, contrast compliance, responsive coverage, accessibility readiness, implementation feasibility | ¿Es implementable y accesible?         |
 
 **Output:** `evaluation-{A,B,C}.md` con tabla por modelo + recomendación:
 
@@ -299,6 +307,7 @@ art-direction status --project=mi-proyecto
 ## Capacidades Operativas vs Manuales
 
 ### ✅ Operativas (CLI funcional)
+
 - Crear brief template
 - Generar governing idea structure
 - Desarrollar direcciones con archetypes/ramps/accents/typography/signatures
@@ -313,6 +322,7 @@ art-direction status --project=mi-proyecto
 - Approval gates (estructura + flag)
 
 ### ⚠️ Requieren Input Humano (Interactivo)
+
 - Selección de archetype por dirección
 - Selección de neutral ramp + rationale
 - Selección de accent + harmonics
@@ -324,6 +334,7 @@ art-direction status --project=mi-proyecto
 - Decisiones en approval gates
 
 ### ❌ No Implementado (Fuera de alcance v1)
+
 - Scene Direction Engine automático
 - Prompt Adapters/Registry automatizados
 - Generation Registry avanzado

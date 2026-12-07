@@ -1,392 +1,463 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Visual QA Broken Fixture — Test Suite</title>
     <style>
-        /* Design Tokens (simulated) */
-        :root {
-            --color-bg-primary: #ffffff;
-            --color-text-primary: #102a43;
-            --color-text-secondary: #486581;
-            --color-text-muted: #627d98;
-            --color-accent-primary: #2563eb;
-            --color-accent-on-primary: #ffffff;
-            --color-border-default: #bcccdc;
-            --color-border-focus: #2563eb;
-            --color-status-error: #ef4444;
-            
-            --spacing-1: 4px;
-            --spacing-2: 8px;
-            --spacing-3: 12px;
-            --spacing-4: 16px;
-            --spacing-6: 24px;
-            --spacing-8: 32px;
-            
-            --radius-sm: 4px;
-            --radius-md: 8px;
-            --radius-lg: 12px;
-            
-            --shadow-1: 0 1px 2px rgba(0,0,0,0.05);
-            --shadow-2: 0 4px 6px -1px rgba(0,0,0,0.1);
-            --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.4);
-            
-            --font-family-sans: system-ui, sans-serif;
-            --font-size-body-md: 1rem;
-            --font-size-body-sm: 0.875rem;
-            --line-height-normal: 1.5;
-        }
-        
-        /* Base */
-        * { box-sizing: border-box; }
-        body {
-            font-family: var(--font-family-sans);
-            font-size: var(--font-size-body-md);
-            line-height: var(--line-height-normal);
-            color: var(--color-text-primary);
-            background: var(--color-bg-primary);
-            margin: 0;
-            padding: var(--spacing-6);
-        }
-        
-        /* ===== DEFECT 1: Horizontal Overflow ===== */
-        .overflow-container {
-            width: 420px; /* Exceeds mobile 375px */
-            background: #f0f4f8;
-            padding: var(--spacing-4);
-            margin-bottom: var(--spacing-6);
-            border: 1px solid var(--color-border-default);
-        }
-        
-        /* ===== DEFECT 2: Text Overflow ===== */
-        .text-overflow {
-            width: 200px;
-            white-space: nowrap;
-            overflow: hidden; /* Missing text-overflow: ellipsis */
-            background: #fef3c7;
-            padding: var(--spacing-3);
-            margin-bottom: var(--spacing-6);
-            border: 1px solid #f59e0b;
-        }
-        
-        /* ===== DEFECT 3: Overlapping Elements ===== */
-        .overlap-container {
-            position: relative;
-            height: 100px;
-            margin-bottom: var(--spacing-6);
-        }
-        
-        .overlap-bottom {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 60px;
-            background: var(--color-accent-primary);
-            color: var(--color-accent-on-primary);
-            padding: var(--spacing-3);
-            z-index: 1;
-        }
-        
-        .overlap-top {
-            position: absolute;
-            top: 20px; /* Overlaps with bottom */
-            left: 20px;
-            right: 20px;
-            height: 80px;
-            background: var(--color-status-error);
-            color: white;
-            padding: var(--spacing-3);
-            z-index: 2; /* Higher z-index but positioned to overlap */
-        }
-        
-        /* ===== DEFECT 4: Responsive Break ===== */
-        .responsive-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr); /* Fixed 4 columns - breaks on tablet */
-            gap: var(--spacing-3);
-            margin-bottom: var(--spacing-6);
-        }
-        
-        .grid-item {
-            background: #e2e8f0;
-            padding: var(--spacing-4);
-            text-align: center;
-            border: 1px solid var(--color-border-default);
-            border-radius: var(--radius-md);
-        }
-        
-        /* ===== DEFECT 5: Contrast Failure ===== */
-        .low-contrast {
-            color: #627d98; /* 4.2:1 on white - fails AA (needs 4.5:1) */
-            background: #ffffff;
-            padding: var(--spacing-4);
-            margin-bottom: var(--spacing-6);
-            border: 1px solid #e2e8f0;
-        }
-        
-        .low-contrast-large {
-            color: #627d98; /* 3:1 on white - fails AA large (needs 3:1, this passes) */
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-        
-        /* ===== DEFECT 6: Missing Focus Indicator ===== */
-        .no-focus:focus {
-            outline: none; /* Removes focus ring */
-            box-shadow: none;
-        }
-        
-        .no-focus-button {
-            background: var(--color-accent-primary);
-            color: var(--color-accent-on-primary);
-            border: none;
-            padding: var(--spacing-3) var(--spacing-6);
-            border-radius: var(--radius-md);
-            font-size: var(--font-size-body-md);
-            cursor: pointer;
-            margin-right: var(--spacing-3);
-        }
-        
-        /* ===== DEFECT 7: Off-Viewport Sticky ===== */
-        .sticky-header {
-            position: sticky;
-            top: -10px; /* Negative - escapes viewport top */
-            background: var(--color-bg-primary);
-            border-bottom: 1px solid var(--color-border-default);
-            padding: var(--spacing-3) var(--spacing-4);
-            z-index: 100;
-            margin-bottom: var(--spacing-6);
-        }
-        
-        /* ===== DEFECT 8: Box Model Mismatch ===== */
-        .box-model-card {
-            /* Should be padding: var(--spacing-4) = 16px */
-            /* But has: padding: 12px (token mismatch) */
-            padding: 12px; /* HARDCODED - not using token */
-            background: #f8fafc;
-            border: 1px solid var(--color-border-default);
-            border-radius: var(--radius-md);
-            margin-bottom: var(--spacing-6);
-        }
-        
-        .box-model-card.correct {
-            padding: var(--spacing-4); /* Uses token correctly */
-        }
-        
-        /* ===== GOOD: Properly implemented button ===== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: var(--spacing-2);
-            padding: var(--spacing-3) var(--spacing-4);
-            font-size: var(--font-size-body-md);
-            font-weight: 500;
-            border-radius: var(--radius-md);
-            border: 1px solid transparent;
-            cursor: pointer;
-            transition: all 120ms cubic-bezier(0.2, 0, 0, 1);
-            text-decoration: none;
-        }
-        
-        .btn:focus-visible {
-            outline: none;
-            box-shadow: var(--focus-ring);
-        }
-        
-        .btn-primary {
-            background: var(--color-accent-primary);
-            color: var(--color-accent-on-primary);
-            border-color: var(--color-accent-primary);
-        }
-        
-        .btn-primary:hover {
-            background: #1d4ed8;
-            border-color: #1d4ed8;
-        }
-        
-        .btn-secondary {
-            background: var(--color-bg-primary);
-            color: var(--color-text-primary);
-            border-color: var(--color-border-default);
-        }
-        
-        .btn-secondary:hover {
-            background: #f0f4f8;
-        }
-        
-        /* Section headers */
-        h2 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin: var(--spacing-8) 0 var(--spacing-3);
-            padding-bottom: var(--spacing-2);
-            border-bottom: 1px solid var(--color-border-default);
-        }
-        
-        h3 {
-            font-size: 1rem;
-            font-weight: 500;
-            margin: var(--spacing-4) 0 var(--spacing-2);
-            color: var(--color-text-secondary);
-        }
-        
-        .defect-badge {
-            display: inline-block;
-            background: var(--color-status-error);
-            color: white;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: var(--radius-sm);
-            margin-left: var(--spacing-2);
-        }
-        
-        .good-badge {
-            background: #10b981;
-        }
-        
-        code {
-            background: #f0f4f8;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-family: ui-monospace, monospace;
-            font-size: 0.875em;
-        }
+      /* Design Tokens (simulated) */
+      :root {
+        --color-bg-primary: #ffffff;
+        --color-text-primary: #102a43;
+        --color-text-secondary: #486581;
+        --color-text-muted: #627d98;
+        --color-accent-primary: #2563eb;
+        --color-accent-on-primary: #ffffff;
+        --color-border-default: #bcccdc;
+        --color-border-focus: #2563eb;
+        --color-status-error: #ef4444;
+
+        --spacing-1: 4px;
+        --spacing-2: 8px;
+        --spacing-3: 12px;
+        --spacing-4: 16px;
+        --spacing-6: 24px;
+        --spacing-8: 32px;
+
+        --radius-sm: 4px;
+        --radius-md: 8px;
+        --radius-lg: 12px;
+
+        --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow-2: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.4);
+
+        --font-family-sans: system-ui, sans-serif;
+        --font-size-body-md: 1rem;
+        --font-size-body-sm: 0.875rem;
+        --line-height-normal: 1.5;
+      }
+
+      /* Base */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: var(--font-family-sans);
+        font-size: var(--font-size-body-md);
+        line-height: var(--line-height-normal);
+        color: var(--color-text-primary);
+        background: var(--color-bg-primary);
+        margin: 0;
+        padding: var(--spacing-6);
+      }
+
+      /* ===== DEFECT 1: Horizontal Overflow ===== */
+      .overflow-container {
+        width: 420px; /* Exceeds mobile 375px */
+        background: #f0f4f8;
+        padding: var(--spacing-4);
+        margin-bottom: var(--spacing-6);
+        border: 1px solid var(--color-border-default);
+      }
+
+      /* ===== DEFECT 2: Text Overflow ===== */
+      .text-overflow {
+        width: 200px;
+        white-space: nowrap;
+        overflow: hidden; /* Missing text-overflow: ellipsis */
+        background: #fef3c7;
+        padding: var(--spacing-3);
+        margin-bottom: var(--spacing-6);
+        border: 1px solid #f59e0b;
+      }
+
+      /* ===== DEFECT 3: Overlapping Elements ===== */
+      .overlap-container {
+        position: relative;
+        height: 100px;
+        margin-bottom: var(--spacing-6);
+      }
+
+      .overlap-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: var(--color-accent-primary);
+        color: var(--color-accent-on-primary);
+        padding: var(--spacing-3);
+        z-index: 1;
+      }
+
+      .overlap-top {
+        position: absolute;
+        top: 20px; /* Overlaps with bottom */
+        left: 20px;
+        right: 20px;
+        height: 80px;
+        background: var(--color-status-error);
+        color: white;
+        padding: var(--spacing-3);
+        z-index: 2; /* Higher z-index but positioned to overlap */
+      }
+
+      /* ===== DEFECT 4: Responsive Break ===== */
+      .responsive-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); /* Fixed 4 columns - breaks on tablet */
+        gap: var(--spacing-3);
+        margin-bottom: var(--spacing-6);
+      }
+
+      .grid-item {
+        background: #e2e8f0;
+        padding: var(--spacing-4);
+        text-align: center;
+        border: 1px solid var(--color-border-default);
+        border-radius: var(--radius-md);
+      }
+
+      /* ===== DEFECT 5: Contrast Failure ===== */
+      .low-contrast {
+        color: #627d98; /* 4.2:1 on white - fails AA (needs 4.5:1) */
+        background: #ffffff;
+        padding: var(--spacing-4);
+        margin-bottom: var(--spacing-6);
+        border: 1px solid #e2e8f0;
+      }
+
+      .low-contrast-large {
+        color: #627d98; /* 3:1 on white - fails AA large (needs 3:1, this passes) */
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      /* ===== DEFECT 6: Missing Focus Indicator ===== */
+      .no-focus:focus {
+        outline: none; /* Removes focus ring */
+        box-shadow: none;
+      }
+
+      .no-focus-button {
+        background: var(--color-accent-primary);
+        color: var(--color-accent-on-primary);
+        border: none;
+        padding: var(--spacing-3) var(--spacing-6);
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-body-md);
+        cursor: pointer;
+        margin-right: var(--spacing-3);
+      }
+
+      /* ===== DEFECT 7: Off-Viewport Sticky ===== */
+      .sticky-header {
+        position: sticky;
+        top: -10px; /* Negative - escapes viewport top */
+        background: var(--color-bg-primary);
+        border-bottom: 1px solid var(--color-border-default);
+        padding: var(--spacing-3) var(--spacing-4);
+        z-index: 100;
+        margin-bottom: var(--spacing-6);
+      }
+
+      /* ===== DEFECT 8: Box Model Mismatch ===== */
+      .box-model-card {
+        /* Should be padding: var(--spacing-4) = 16px */
+        /* But has: padding: 12px (token mismatch) */
+        padding: 12px; /* HARDCODED - not using token */
+        background: #f8fafc;
+        border: 1px solid var(--color-border-default);
+        border-radius: var(--radius-md);
+        margin-bottom: var(--spacing-6);
+      }
+
+      .box-model-card.correct {
+        padding: var(--spacing-4); /* Uses token correctly */
+      }
+
+      /* ===== GOOD: Properly implemented button ===== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-2);
+        padding: var(--spacing-3) var(--spacing-4);
+        font-size: var(--font-size-body-md);
+        font-weight: 500;
+        border-radius: var(--radius-md);
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 120ms cubic-bezier(0.2, 0, 0, 1);
+        text-decoration: none;
+      }
+
+      .btn:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
+      .btn-primary {
+        background: var(--color-accent-primary);
+        color: var(--color-accent-on-primary);
+        border-color: var(--color-accent-primary);
+      }
+
+      .btn-primary:hover {
+        background: #1d4ed8;
+        border-color: #1d4ed8;
+      }
+
+      .btn-secondary {
+        background: var(--color-bg-primary);
+        color: var(--color-text-primary);
+        border-color: var(--color-border-default);
+      }
+
+      .btn-secondary:hover {
+        background: #f0f4f8;
+      }
+
+      /* Section headers */
+      h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: var(--spacing-8) 0 var(--spacing-3);
+        padding-bottom: var(--spacing-2);
+        border-bottom: 1px solid var(--color-border-default);
+      }
+
+      h3 {
+        font-size: 1rem;
+        font-weight: 500;
+        margin: var(--spacing-4) 0 var(--spacing-2);
+        color: var(--color-text-secondary);
+      }
+
+      .defect-badge {
+        display: inline-block;
+        background: var(--color-status-error);
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: var(--radius-sm);
+        margin-left: var(--spacing-2);
+      }
+
+      .good-badge {
+        background: #10b981;
+      }
+
+      code {
+        background: #f0f4f8;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: ui-monospace, monospace;
+        font-size: 0.875em;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <h1>Visual QA Broken Fixture <span class="defect-badge">8 DEFECTS</span></h1>
-        <p>This fixture contains deliberate defects for Visual QA testing.</p>
-        <p>Run: <code>visual-qa inspect --url=http://localhost:3000/broken --project=test</code></p>
+      <h1>Visual QA Broken Fixture <span class="defect-badge">8 DEFECTS</span></h1>
+      <p>This fixture contains deliberate defects for Visual QA testing.</p>
+      <p>Run: <code>visual-qa inspect --url=http://localhost:3000/broken --project=test</code></p>
     </header>
-    
+
     <section>
-        <h2>1. Horizontal Overflow <span class="defect-badge">DEFECT</span></h2>
-        <p>Container width (420px) exceeds mobile viewport (375px).</p>
-        <div class="overflow-container">
-            <p><strong>Expected:</strong> Container constrained to viewport width</p>
-            <p><strong>Actual:</strong> 420px fixed width causes horizontal scroll</p>
-            <p><code>width: 420px</code> on <code>.overflow-container</code></p>
-        </div>
+      <h2>1. Horizontal Overflow <span class="defect-badge">DEFECT</span></h2>
+      <p>Container width (420px) exceeds mobile viewport (375px).</p>
+      <div class="overflow-container">
+        <p><strong>Expected:</strong> Container constrained to viewport width</p>
+        <p><strong>Actual:</strong> 420px fixed width causes horizontal scroll</p>
+        <p><code>width: 420px</code> on <code>.overflow-container</code></p>
+      </div>
     </section>
-    
+
     <section>
-        <h2>2. Text Overflow (Missing Ellipsis) <span class="defect-badge">DEFECT</span></h2>
-        <p>Long text clipped without ellipsis indication.</p>
-        <div class="text-overflow">
-            This is a very long text that gets clipped without any visual indication that content is missing
-        </div>
-        <p><strong>Fix:</strong> Add <code>text-overflow: ellipsis</code></p>
+      <h2>2. Text Overflow (Missing Ellipsis) <span class="defect-badge">DEFECT</span></h2>
+      <p>Long text clipped without ellipsis indication.</p>
+      <div class="text-overflow">
+        This is a very long text that gets clipped without any visual indication that content is
+        missing
+      </div>
+      <p><strong>Fix:</strong> Add <code>text-overflow: ellipsis</code></p>
     </section>
-    
+
     <section>
-        <h2>3. Overlapping Elements <span class="defect-badge">DEFECT</span></h2>
-        <p>Two positioned elements overlap unintentionally.</p>
-        <div class="overlap-container">
-            <div class="overlap-bottom">
-                Bottom element (z-index: 1) — positioned at bottom: 0
-            </div>
-            <div class="overlap-top">
-                Top element (z-index: 2) — positioned at top: 20px, overlaps bottom
-            </div>
+      <h2>3. Overlapping Elements <span class="defect-badge">DEFECT</span></h2>
+      <p>Two positioned elements overlap unintentionally.</p>
+      <div class="overlap-container">
+        <div class="overlap-bottom">Bottom element (z-index: 1) — positioned at bottom: 0</div>
+        <div class="overlap-top">
+          Top element (z-index: 2) — positioned at top: 20px, overlaps bottom
         </div>
-        <p><strong>Issue:</strong> <code>.overlap-top</code> at <code>top: 20px</code> overlaps <code>.overlap-bottom</code> at <code>bottom: 0</code></p>
+      </div>
+      <p>
+        <strong>Issue:</strong> <code>.overlap-top</code> at <code>top: 20px</code> overlaps
+        <code>.overlap-bottom</code> at <code>bottom: 0</code>
+      </p>
     </section>
-    
+
     <section>
-        <h2>4. Responsive Grid Break <span class="defect-badge">DEFECT</span></h2>
-        <p>Fixed 4-column grid doesn't adapt to tablet breakpoint.</p>
-        <div class="responsive-grid">
-            <div class="grid-item">Item 1</div>
-            <div class="grid-item">Item 2</div>
-            <div class="grid-item">Item 3</div>
-            <div class="grid-item">Item 4</div>
-        </div>
-        <p><strong>Issue:</strong> <code>grid-template-columns: repeat(4, 1fr)</code> — no responsive adaptation</p>
-        <p><strong>Fix:</strong> Use container queries or media queries for 1/2/3/4 column progression</p>
+      <h2>4. Responsive Grid Break <span class="defect-badge">DEFECT</span></h2>
+      <p>Fixed 4-column grid doesn't adapt to tablet breakpoint.</p>
+      <div class="responsive-grid">
+        <div class="grid-item">Item 1</div>
+        <div class="grid-item">Item 2</div>
+        <div class="grid-item">Item 3</div>
+        <div class="grid-item">Item 4</div>
+      </div>
+      <p>
+        <strong>Issue:</strong> <code>grid-template-columns: repeat(4, 1fr)</code> — no responsive
+        adaptation
+      </p>
+      <p>
+        <strong>Fix:</strong> Use container queries or media queries for 1/2/3/4 column progression
+      </p>
     </section>
-    
+
     <section>
-        <h2>5. Contrast Failure <span class="defect-badge">DEFECT</span></h2>
-        <p>Secondary text color fails WCAG AA (4.5:1 required).</p>
-        <div class="low-contrast">
-            <p class="low-contrast-large">Large text: 3:1 ratio (passes AA large)</p>
-            <p>Normal text: 4.2:1 ratio <strong>(FAILS AA — needs 4.5:1)</strong></p>
-        </div>
-        <p><strong>Color:</strong> <code>#627d98</code> on <code>#ffffff</code> = 4.2:1</p>
-        <p><strong>Fix:</strong> Darken to <code>#486581</code> (4.5:1) or <code>#334e68</code> (7:1)</p>
+      <h2>5. Contrast Failure <span class="defect-badge">DEFECT</span></h2>
+      <p>Secondary text color fails WCAG AA (4.5:1 required).</p>
+      <div class="low-contrast">
+        <p class="low-contrast-large">Large text: 3:1 ratio (passes AA large)</p>
+        <p>Normal text: 4.2:1 ratio <strong>(FAILS AA — needs 4.5:1)</strong></p>
+      </div>
+      <p><strong>Color:</strong> <code>#627d98</code> on <code>#ffffff</code> = 4.2:1</p>
+      <p>
+        <strong>Fix:</strong> Darken to <code>#486581</code> (4.5:1) or <code>#334e68</code> (7:1)
+      </p>
     </section>
-    
+
     <section>
-        <h2>6. Missing Focus Indicator <span class="defect-badge">DEFECT</span></h2>
-        <p>Button removes focus outline without replacement.</p>
-        <button class="btn btn-primary no-focus">Primary (broken focus)</button>
-        <button class="btn btn-secondary no-focus">Secondary (broken focus)</button>
-        <br><br>
-        <button class="btn btn-primary">Primary (correct focus)</button>
-        <button class="btn btn-secondary">Secondary (correct focus)</button>
-        <p><strong>Issue:</strong> <code>.no-focus:focus { outline: none; box-shadow: none; }</code></p>
-        <p><strong>Fix:</strong> Replace with <code>box-shadow: var(--focus-ring)</code></p>
+      <h2>6. Missing Focus Indicator <span class="defect-badge">DEFECT</span></h2>
+      <p>Button removes focus outline without replacement.</p>
+      <button class="btn btn-primary no-focus">Primary (broken focus)</button>
+      <button class="btn btn-secondary no-focus">Secondary (broken focus)</button>
+      <br /><br />
+      <button class="btn btn-primary">Primary (correct focus)</button>
+      <button class="btn btn-secondary">Secondary (correct focus)</button>
+      <p>
+        <strong>Issue:</strong> <code>.no-focus:focus { outline: none; box-shadow: none; }</code>
+      </p>
+      <p><strong>Fix:</strong> Replace with <code>box-shadow: var(--focus-ring)</code></p>
     </section>
-    
+
     <section>
-        <h2>7. Off-Viewport Sticky Header <span class="defect-badge">DEFECT</span></h2>
-        <p>Sticky header positioned above viewport.</p>
-        <div class="sticky-header">
-            <strong>Sticky Header</strong> — positioned at <code>top: -10px</code>
-        </div>
-        <div style="height: 300px; background: linear-gradient(to bottom, #f0f4f8, #ffffff);">
-            <p>Scroll down to see header stick at <code>top: -10px</code> (partially hidden)</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-            <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-        </div>
-        <p><strong>Issue:</strong> <code>top: -10px</code> places header above viewport top edge</p>
-        <p><strong>Fix:</strong> Use <code>top: 0</code> or positive value</p>
+      <h2>7. Off-Viewport Sticky Header <span class="defect-badge">DEFECT</span></h2>
+      <p>Sticky header positioned above viewport.</p>
+      <div class="sticky-header">
+        <strong>Sticky Header</strong> — positioned at <code>top: -10px</code>
+      </div>
+      <div style="height: 300px; background: linear-gradient(to bottom, #f0f4f8, #ffffff)">
+        <p>Scroll down to see header stick at <code>top: -10px</code> (partially hidden)</p>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
+          ut labore et dolore magna aliqua.
+        </p>
+        <p>
+          Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+          commodo consequat.
+        </p>
+        <p>
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+          nulla pariatur.
+        </p>
+        <p>
+          Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
+          anim id est laborum.
+        </p>
+      </div>
+      <p><strong>Issue:</strong> <code>top: -10px</code> places header above viewport top edge</p>
+      <p><strong>Fix:</strong> Use <code>top: 0</code> or positive value</p>
     </section>
-    
+
     <section>
-        <h2>8. Box Model Token Mismatch <span class="defect-badge">DEFECT</span></h2>
-        <p>Hardcoded padding instead of design token.</p>
-        <div class="box-model-card">
-            <h3>Incorrect Card</h3>
-            <p>Padding: <code>12px</code> (hardcoded)</p>
-            <p>Expected token: <code>var(--spacing-4)</code> = <code>16px</code></p>
-        </div>
-        <div class="box-model-card correct">
-            <h3>Correct Card <span class="good-badge">GOOD</span></h3>
-            <p>Padding: <code>var(--spacing-4)</code> = <code>16px</code></p>
-        </div>
-        <p><strong>Detection:</strong> Visual QA compares computed padding against token values</p>
+      <h2>8. Box Model Token Mismatch <span class="defect-badge">DEFECT</span></h2>
+      <p>Hardcoded padding instead of design token.</p>
+      <div class="box-model-card">
+        <h3>Incorrect Card</h3>
+        <p>Padding: <code>12px</code> (hardcoded)</p>
+        <p>Expected token: <code>var(--spacing-4)</code> = <code>16px</code></p>
+      </div>
+      <div class="box-model-card correct">
+        <h3>Correct Card <span class="good-badge">GOOD</span></h3>
+        <p>Padding: <code>var(--spacing-4)</code> = <code>16px</code></p>
+      </div>
+      <p><strong>Detection:</strong> Visual QA compares computed padding against token values</p>
     </section>
-    
-    <footer style="margin-top: var(--spacing-8); padding-top: var(--spacing-6); border-top: 1px solid var(--color-border-default);">
-        <h2>Summary</h2>
-        <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-                <tr style="text-align: left; border-bottom: 2px solid var(--color-border-default);">
-                    <th style="padding: var(--spacing-2);">#</th>
-                    <th style="padding: var(--spacing-2);">Defect</th>
-                    <th style="padding: var(--spacing-2);">Capability</th>
-                    <th style="padding: var(--spacing-2);">Selector</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr style="border-bottom: 1px solid var(--color-border-default);"><td style="padding: var(--spacing-2);">1</td><td style="padding: var(--spacing-2);">Horizontal Overflow</td><td style="padding: var(--spacing-2);">Overflow</td><td style="padding: var(--spacing-2);">.overflow-container</td></tr>
-                <tr style="border-bottom: 1px solid var(--color-border-default);"><td style="padding: var(--spacing-2);">2</td><td style="padding: var(--spacing-2);">Text Overflow</td><td style="padding: var(--spacing-2);">Overflow</td><td style="padding: var(--spacing-2);">.text-overflow</td></tr>
-                <tr style="border-bottom: 1px solid var(--color-border-default);"><td style="padding: var(--spacing-2);">3</td><td style="padding: var(--spacing-2);">Overlapping Elements</td><td style="padding: var(--spacing-2);">Overlaps</td><td style="padding: var(--spacing-2);">.overlap-top / .overlap-bottom</td></tr>
-                <tr style="border-bottom: 1px solid var(--color-border-default);"><td style="padding: var(--spacing-2);">4</td><td style="padding: var(--spacing-2);">Responsive Grid Break</td><td style="padding: var(--spacing-2);">Responsive</td><td style="padding: var(--spacing-2);">.responsive-grid</td></tr>
-                <tr style="border-bottom: 1px solid var(--color-border-default);"><td style="padding: var(--spacing-2);">5</td><td style="padding: var(--spacing-2);">Contrast Failure</td><td style="padding: var(--spacing-2);">Accessibility</td><td style="padding: var(--spacing-2);">.low-contrast</td></tr>
-                <tr style="border-bottom: 1px solid var(--color-border-default);"><td style="padding: var(--spacing-2);">6</td><td style="padding: var(--spacing-2);">Missing Focus Ring</td><td style="padding: var(--spacing-2);">Accessibility</td><td style="padding: var(--spacing-2);">.no-focus</td></tr>
-                <tr style="border-bottom: 1px solid var(--color-border-default);"><td style="padding: var(--spacing-2);">7</td><td style="padding: var(--spacing-2);">Off-Viewport Sticky</td><td style="padding: var(--spacing-2);">Off-Viewport</td><td style="padding: var(--spacing-2);">.sticky-header</td></tr>
-                <tr><td style="padding: var(--spacing-2);">8</td><td style="padding: var(--spacing-2);">Box Model Mismatch</td><td style="padding: var(--spacing-2);">Box Model</td><td style="padding: var(--spacing-2);">.box-model-card</td></tr>
-            </tbody>
-        </table>
+
+    <footer
+      style="
+        margin-top: var(--spacing-8);
+        padding-top: var(--spacing-6);
+        border-top: 1px solid var(--color-border-default);
+      "
+    >
+      <h2>Summary</h2>
+      <table style="width: 100%; border-collapse: collapse">
+        <thead>
+          <tr style="text-align: left; border-bottom: 2px solid var(--color-border-default)">
+            <th style="padding: var(--spacing-2)">#</th>
+            <th style="padding: var(--spacing-2)">Defect</th>
+            <th style="padding: var(--spacing-2)">Capability</th>
+            <th style="padding: var(--spacing-2)">Selector</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--color-border-default)">
+            <td style="padding: var(--spacing-2)">1</td>
+            <td style="padding: var(--spacing-2)">Horizontal Overflow</td>
+            <td style="padding: var(--spacing-2)">Overflow</td>
+            <td style="padding: var(--spacing-2)">.overflow-container</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-default)">
+            <td style="padding: var(--spacing-2)">2</td>
+            <td style="padding: var(--spacing-2)">Text Overflow</td>
+            <td style="padding: var(--spacing-2)">Overflow</td>
+            <td style="padding: var(--spacing-2)">.text-overflow</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-default)">
+            <td style="padding: var(--spacing-2)">3</td>
+            <td style="padding: var(--spacing-2)">Overlapping Elements</td>
+            <td style="padding: var(--spacing-2)">Overlaps</td>
+            <td style="padding: var(--spacing-2)">.overlap-top / .overlap-bottom</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-default)">
+            <td style="padding: var(--spacing-2)">4</td>
+            <td style="padding: var(--spacing-2)">Responsive Grid Break</td>
+            <td style="padding: var(--spacing-2)">Responsive</td>
+            <td style="padding: var(--spacing-2)">.responsive-grid</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-default)">
+            <td style="padding: var(--spacing-2)">5</td>
+            <td style="padding: var(--spacing-2)">Contrast Failure</td>
+            <td style="padding: var(--spacing-2)">Accessibility</td>
+            <td style="padding: var(--spacing-2)">.low-contrast</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-default)">
+            <td style="padding: var(--spacing-2)">6</td>
+            <td style="padding: var(--spacing-2)">Missing Focus Ring</td>
+            <td style="padding: var(--spacing-2)">Accessibility</td>
+            <td style="padding: var(--spacing-2)">.no-focus</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--color-border-default)">
+            <td style="padding: var(--spacing-2)">7</td>
+            <td style="padding: var(--spacing-2)">Off-Viewport Sticky</td>
+            <td style="padding: var(--spacing-2)">Off-Viewport</td>
+            <td style="padding: var(--spacing-2)">.sticky-header</td>
+          </tr>
+          <tr>
+            <td style="padding: var(--spacing-2)">8</td>
+            <td style="padding: var(--spacing-2)">Box Model Mismatch</td>
+            <td style="padding: var(--spacing-2)">Box Model</td>
+            <td style="padding: var(--spacing-2)">.box-model-card</td>
+          </tr>
+        </tbody>
+      </table>
     </footer>
-</body>
+  </body>
 </html>

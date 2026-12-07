@@ -1,132 +1,132 @@
-name: "Design Interactions"
-version: "1.0.0"
-description: "Specify micro-interactions, motion behavior, and accessibility for all components"
-category: "ui-ux-design"
-phase: "design"
-estimatedTime: "2-3 hours"
+name: 'Design Interactions'
+version: '1.0.0'
+description: 'Specify micro-interactions, motion behavior, and accessibility for all components'
+category: 'ui-ux-design'
+phase: 'design'
+estimatedTime: '2-3 hours'
 prerequisites:
-  - "Component tokens defined (design-system-architect)"
-  - "Signature elements defined (art-direction)"
-  - "IA and flows complete"
+  - 'Component tokens defined (design-system-architect)'
+  - 'Signature elements defined (art-direction)'
+  - 'IA and flows complete'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "componentTokens"
-    type: "object"
+  - name: 'componentTokens'
+    type: 'object'
     required: true
-  - name: "signatures"
-    type: "object"
+  - name: 'signatures'
+    type: 'object'
     required: true
 
 steps:
-  - id: "1"
-    name: "Interaction Inventory"
-    description: "Catalog all interactions per component"
-    type: "analysis"
+  - id: '1'
+    name: 'Interaction Inventory'
+    description: 'Catalog all interactions per component'
+    type: 'analysis'
     instructions:
-      - "For each component token: List all interactive states"
-      - "States: hover, active, focus, focus-visible, disabled, loading, error, success"
-      - "Transitions: Enter, exit, state-to-state"
-      - "Gestures: Click, drag, swipe, long-press, keyboard"
-      - "Feedback: Visual, motion, sound (none), haptic"
-      - "Output: interaction-inventory.md"
+      - 'For each component token: List all interactive states'
+      - 'States: hover, active, focus, focus-visible, disabled, loading, error, success'
+      - 'Transitions: Enter, exit, state-to-state'
+      - 'Gestures: Click, drag, swipe, long-press, keyboard'
+      - 'Feedback: Visual, motion, sound (none), haptic'
+      - 'Output: interaction-inventory.md'
 
-  - id: "2"
-    name: "Define Motion Specifications"
-    description: "Map motion tokens to interactions"
-    type: "design"
+  - id: '2'
+    name: 'Define Motion Specifications'
+    description: 'Map motion tokens to interactions'
+    type: 'design'
     instructions:
-      - "Duration mapping per interaction type:"
-      - "  Instant (0ms): Toggles, checkboxes, radio, tabs"
-      - "  Fast (100ms): Button hover, link hover, badge hover"
-      - "  Normal (200ms): Card hover, dropdown open, tooltip show"
-      - "  Slow (300ms): Modal enter, drawer slide, page transition"
-      - "  Slower (500ms): Complex enter, celebration"
-      - "Easing mapping:"
-      - "  Standard (0.22,1,0.36,1): Most transitions"
-      - "  Decelerate (0,0,0.2,1): Enter animations, dropdowns"
-      - "  Accelerate (0.4,0,1,1): Exit animations, dismiss"
-      - "  Spring (0.34,1.56,0.64,1): Playful, bouncy (celebration only)"
-      - "Properties: opacity, transform, color, box-shadow, width, height"
-      - "Output: motion-spec.md"
+      - 'Duration mapping per interaction type:'
+      - '  Instant (0ms): Toggles, checkboxes, radio, tabs'
+      - '  Fast (100ms): Button hover, link hover, badge hover'
+      - '  Normal (200ms): Card hover, dropdown open, tooltip show'
+      - '  Slow (300ms): Modal enter, drawer slide, page transition'
+      - '  Slower (500ms): Complex enter, celebration'
+      - 'Easing mapping:'
+      - '  Standard (0.22,1,0.36,1): Most transitions'
+      - '  Decelerate (0,0,0.2,1): Enter animations, dropdowns'
+      - '  Accelerate (0.4,0,1,1): Exit animations, dismiss'
+      - '  Spring (0.34,1.56,0.64,1): Playful, bouncy (celebration only)'
+      - 'Properties: opacity, transform, color, box-shadow, width, height'
+      - 'Output: motion-spec.md'
 
-  - id: "3"
-    name: "Design Feedback States"
-    description: "Visual feedback for all interaction states"
-    type: "design"
+  - id: '3'
+    name: 'Design Feedback States'
+    description: 'Visual feedback for all interaction states'
+    type: 'design'
     instructions:
-      - "Hover: Subtle elevation/shadow, color shift, scale(1.02) max"
-      - "Active: Scale(0.98), darker shade, instant"
-      - "Focus: Signature focus ring (3px, accent, 2px offset)"
-      - "Focus-visible: Only on keyboard, same as focus"
-      - "Disabled: 40% opacity, not-allowed cursor, no hover/active"
-      - "Loading: Spinner (motion: spin, duration: 1s linear), disabled state"
-      - "Error: Signature error color, shake animation (optional, reduced-motion safe)"
-      - "Success: Signature success color, checkmark, subtle scale"
-      - "Output: feedback-states.md"
+      - 'Hover: Subtle elevation/shadow, color shift, scale(1.02) max'
+      - 'Active: Scale(0.98), darker shade, instant'
+      - 'Focus: Signature focus ring (3px, accent, 2px offset)'
+      - 'Focus-visible: Only on keyboard, same as focus'
+      - 'Disabled: 40% opacity, not-allowed cursor, no hover/active'
+      - 'Loading: Spinner (motion: spin, duration: 1s linear), disabled state'
+      - 'Error: Signature error color, shake animation (optional, reduced-motion safe)'
+      - 'Success: Signature success color, checkmark, subtle scale'
+      - 'Output: feedback-states.md'
 
-  - id: "4"
-    name: "Accessibility Compliance"
-    description: "Ensure all interactions meet WCAG 2.1 AA"
-    type: "validation"
+  - id: '4'
+    name: 'Accessibility Compliance'
+    description: 'Ensure all interactions meet WCAG 2.1 AA'
+    type: 'validation'
     instructions:
-      - "Keyboard: All interactive elements reachable and operable"
-      - "Focus: Visible on all interactive elements (3px ring)"
-      - "Focus order: Logical, matches visual order"
-      - "Touch targets: ≥ 44×44px, ≥ 8px spacing"
-      - "Motion: Respects prefers-reduced-motion (instant durations)"
-      - "Timing: No time limits, or extendable"
-      - "Contrast: All states ≥ 4.5:1 (3:1 for UI elements)"
-      - "ARIA: Live regions for loading/error/success announcements"
-      - "Output: a11y-compliance.md"
+      - 'Keyboard: All interactive elements reachable and operable'
+      - 'Focus: Visible on all interactive elements (3px ring)'
+      - 'Focus order: Logical, matches visual order'
+      - 'Touch targets: ≥ 44×44px, ≥ 8px spacing'
+      - 'Motion: Respects prefers-reduced-motion (instant durations)'
+      - 'Timing: No time limits, or extendable'
+      - 'Contrast: All states ≥ 4.5:1 (3:1 for UI elements)'
+      - 'ARIA: Live regions for loading/error/success announcements'
+      - 'Output: a11y-compliance.md'
 
-  - id: "5"
-    name: "Reduced Motion Equivalents"
-    description: "Define no-motion alternatives"
-    type: "design"
+  - id: '5'
+    name: 'Reduced Motion Equivalents'
+    description: 'Define no-motion alternatives'
+    type: 'design'
     instructions:
-      - "All durations → instant (0ms)"
-      - "Transform animations → opacity only"
-      - "Spring → standard easing"
-      - "Parallax/scroll animations → disabled"
-      - "Auto-play → paused by default"
-      - "Document per component"
-      - "Output: reduced-motion.md"
+      - 'All durations → instant (0ms)'
+      - 'Transform animations → opacity only'
+      - 'Spring → standard easing'
+      - 'Parallax/scroll animations → disabled'
+      - 'Auto-play → paused by default'
+      - 'Document per component'
+      - 'Output: reduced-motion.md'
 
-  - id: "6"
-    name: "Compile Interaction Specs"
-    description: "Create complete interaction specification"
-    type: "documentation"
+  - id: '6'
+    name: 'Compile Interaction Specs'
+    description: 'Create complete interaction specification'
+    type: 'documentation'
     instructions:
-      - "Combine: inventory, motion spec, feedback states, a11y, reduced motion"
-      - "Per component: All states, motions, feedback, accessibility notes"
-      - "Reference: Motion tokens from signatures (no hardcoded values)"
-      - "Output: interaction-specs.md"
-      - "Pass to design-system-architect for component token refinement"
+      - 'Combine: inventory, motion spec, feedback states, a11y, reduced motion'
+      - 'Per component: All states, motions, feedback, accessibility notes'
+      - 'Reference: Motion tokens from signatures (no hardcoded values)'
+      - 'Output: interaction-specs.md'
+      - 'Pass to design-system-architect for component token refinement'
 
 outputs:
-  - name: "interactionResult"
-    type: "object"
+  - name: 'interactionResult'
+    type: 'object'
     properties:
-      inventory: { type: "string" }
-      motionSpec: { type: "string" }
-      feedbackStates: { type: "string" }
-      a11yCompliance: { type: "string" }
-      reducedMotion: { type: "string" }
-      interactionSpecs: { type: "string" }
+      inventory: { type: 'string' }
+      motionSpec: { type: 'string' }
+      feedbackStates: { type: 'string' }
+      a11yCompliance: { type: 'string' }
+      reducedMotion: { type: 'string' }
+      interactionSpecs: { type: 'string' }
 
 acceptanceCriteria:
-  - "Interaction inventory complete for all components"
-  - "Motion spec maps all interactions to tokens"
-  - "Feedback states defined for all 8 states"
-  - "Accessibility compliance verified (WCAG AA)"
-  - "Reduced motion equivalents for all animations"
-  - "Interaction specs reference tokens only"
+  - 'Interaction inventory complete for all components'
+  - 'Motion spec maps all interactions to tokens'
+  - 'Feedback states defined for all 8 states'
+  - 'Accessibility compliance verified (WCAG AA)'
+  - 'Reduced motion equivalents for all animations'
+  - 'Interaction specs reference tokens only'
 
 references:
-  - "references/responsive-behavior.md"
-  - "SKILLS/art-direction/references/corporate-examples.md"
-  - "SKILLS/art-direction/references/technology-examples.md"
-  - "STANDARDS/visual-qa-protocol.md"
+  - 'references/responsive-behavior.md'
+  - 'SKILLS/art-direction/references/corporate-examples.md'
+  - 'SKILLS/art-direction/references/technology-examples.md'
+  - 'STANDARDS/visual-qa-protocol.md'

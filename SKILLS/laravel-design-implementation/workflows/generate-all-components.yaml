@@ -1,145 +1,145 @@
-name: "Generate All Blade Components"
-version: "1.0.0"
-description: "Generate Blade components from component tokens for a project"
-category: "laravel-design-implementation"
-phase: "deliver"
-estimatedTime: "15 minutes"
+name: 'Generate All Blade Components'
+version: '1.0.0'
+description: 'Generate Blade components from component tokens for a project'
+category: 'laravel-design-implementation'
+phase: 'deliver'
+estimatedTime: '15 minutes'
 prerequisites:
-  - "Component tokens built (design-system-architect/build-all-tokens)"
-  - "Project tokens.dtcg.json exists"
-  - "Templates available in scripts/templates/components/"
+  - 'Component tokens built (design-system-architect/build-all-tokens)'
+  - 'Project tokens.dtcg.json exists'
+  - 'Templates available in scripts/templates/components/'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "components"
-    type: "array"
-    items: { type: "string" }
-    description: "Component names to generate (default: all from tokens)"
+  - name: 'components'
+    type: 'array'
+    items: { type: 'string' }
+    description: 'Component names to generate (default: all from tokens)'
     default: []
 
 steps:
-  - id: "1"
-    name: "Load Tokens & Templates"
-    description: "Load project component tokens and template files"
-    type: "setup"
+  - id: '1'
+    name: 'Load Tokens & Templates'
+    description: 'Load project component tokens and template files'
+    type: 'setup'
     instructions:
-      - "Load dist/{project}/json/tokens.json"
-      - "Extract componentTokens = tokens.component"
-      - "Load template files from scripts/templates/components/*.blade.php"
-      - "Validate each component has tokens and template"
+      - 'Load dist/{project}/json/tokens.json'
+      - 'Extract componentTokens = tokens.component'
+      - 'Load template files from scripts/templates/components/*.blade.php'
+      - 'Validate each component has tokens and template'
 
-  - id: "2"
-    name: "Generate UI Primitives"
-    description: "Generate atomic components (button, input, badge, avatar, icon, spinner)"
-    type: "generation"
-    condition: "components includes ui primitives or empty"
+  - id: '2'
+    name: 'Generate UI Primitives'
+    description: 'Generate atomic components (button, input, badge, avatar, icon, spinner)'
+    type: 'generation'
+    condition: 'components includes ui primitives or empty'
     instructions:
-      - "For each primitive component (button, input, badge, avatar, icon, spinner):"
-      - "  Load component token API"
-      - "  Render template with token data"
-      - "  Output to resources/views/components/ui/{name}.blade.php"
-      - "  Verify @props with defaults"
-      - "  Verify token-only utility classes (no hardcoded values)"
+      - 'For each primitive component (button, input, badge, avatar, icon, spinner):'
+      - '  Load component token API'
+      - '  Render template with token data'
+      - '  Output to resources/views/components/ui/{name}.blade.php'
+      - '  Verify @props with defaults'
+      - '  Verify token-only utility classes (no hardcoded values)'
     output:
       uiComponents:
-        type: "array"
-        items: { type: "string" }
+        type: 'array'
+        items: { type: 'string' }
 
-  - id: "3"
-    name: "Generate Layout Components"
-    description: "Generate structural components (container, grid, stack, section, divider)"
-    type: "generation"
-    condition: "components includes layout or empty"
+  - id: '3'
+    name: 'Generate Layout Components'
+    description: 'Generate structural components (container, grid, stack, section, divider)'
+    type: 'generation'
+    condition: 'components includes layout or empty'
     instructions:
-      - "For each layout component:"
-      - "  Load component token API"
-      - "  Render template with token data"
-      - "  Output to resources/views/components/layout/{name}.blade.php"
-      - "  Verify responsive utilities (container queries, breakpoint variants)"
+      - 'For each layout component:'
+      - '  Load component token API'
+      - '  Render template with token data'
+      - '  Output to resources/views/components/layout/{name}.blade.php'
+      - '  Verify responsive utilities (container queries, breakpoint variants)'
     output:
       layoutComponents:
-        type: "array"
-        items: { type: "string" }
+        type: 'array'
+        items: { type: 'string' }
 
-  - id: "4"
-    name: "Generate Composite Components"
-    description: "Generate composed patterns (card, form-field, data-table, navigation, modal, toast)"
-    type: "generation"
-    condition: "components includes composite or empty"
+  - id: '4'
+    name: 'Generate Composite Components'
+    description: 'Generate composed patterns (card, form-field, data-table, navigation, modal, toast)'
+    type: 'generation'
+    condition: 'components includes composite or empty'
     instructions:
-      - "For each composite component:"
-      - "  These may be hand-crafted (not fully token-generated)"
-      - "  Load base template"
-      - "  Inject component token values for variant/size/state classes"
-      - "  Output to resources/views/components/composite/{name}.blade.php"
-      - "  Verify slot composition patterns"
+      - 'For each composite component:'
+      - '  These may be hand-crafted (not fully token-generated)'
+      - '  Load base template'
+      - '  Inject component token values for variant/size/state classes'
+      - '  Output to resources/views/components/composite/{name}.blade.php'
+      - '  Verify slot composition patterns'
     output:
       compositeComponents:
-        type: "array"
-        items: { type: "string" }
+        type: 'array'
+        items: { type: 'string' }
 
-  - id: "5"
-    name: "Generate Form Components"
-    description: "Generate form-specific components (select, checkbox, radio, textarea)"
-    type: "generation"
-    condition: "components includes forms or empty"
+  - id: '5'
+    name: 'Generate Form Components'
+    description: 'Generate form-specific components (select, checkbox, radio, textarea)'
+    type: 'generation'
+    condition: 'components includes forms or empty'
     instructions:
-      - "For each form component:"
-      - "  Load component token API"
-      - "  Render template with token data"
-      - "  Output to resources/views/components/forms/{name}.blade.php"
-      - "  Verify label association, error states, accessibility"
+      - 'For each form component:'
+      - '  Load component token API'
+      - '  Render template with token data'
+      - '  Output to resources/views/components/forms/{name}.blade.php'
+      - '  Verify label association, error states, accessibility'
     output:
       formComponents:
-        type: "array"
-        items: { type: "string" }
+        type: 'array'
+        items: { type: 'string' }
 
-  - id: "6"
-    name: "Validate Generated Components"
-    description: "Run validation on all generated components"
-    type: "validation"
+  - id: '6'
+    name: 'Validate Generated Components'
+    description: 'Run validation on all generated components'
+    type: 'validation'
     instructions:
-      - "Run laravel-design validate --layer=blade"
-      - "Check: no hardcoded colors/spacing/radius/shadows/font-sizes/durations"
-      - "Check: all @props have defaults"
-      - "Check: interactive elements have focus styles"
-      - "Check: form inputs have labels"
-      - "Check: images have alt"
-      - "Fail on errors, warn on warnings"
+      - 'Run laravel-design validate --layer=blade'
+      - 'Check: no hardcoded colors/spacing/radius/shadows/font-sizes/durations'
+      - 'Check: all @props have defaults'
+      - 'Check: interactive elements have focus styles'
+      - 'Check: form inputs have labels'
+      - 'Check: images have alt'
+      - 'Fail on errors, warn on warnings'
 
-  - id: "7"
-    name: "Component Index Generation"
-    description: "Generate component index/registry"
-    type: "generation"
+  - id: '7'
+    name: 'Component Index Generation'
+    description: 'Generate component index/registry'
+    type: 'generation'
     instructions:
-      - "Create resources/views/components/index.blade.php with component registry"
-      - "List all components with props, variants, slots"
-      - "Generate TypeScript types for component props (optional)"
-      - "Save to resources/views/components/_registry.json"
+      - 'Create resources/views/components/index.blade.php with component registry'
+      - 'List all components with props, variants, slots'
+      - 'Generate TypeScript types for component props (optional)'
+      - 'Save to resources/views/components/_registry.json'
 
 outputs:
-  - name: "generatedComponents"
-    type: "object"
+  - name: 'generatedComponents'
+    type: 'object'
     properties:
-      ui: { type: "array" }
-      layout: { type: "array" }
-      composite: { type: "array" }
-      forms: { type: "array" }
-      validation: { type: "object" }
-      registry: { type: "string" }
+      ui: { type: 'array' }
+      layout: { type: 'array' }
+      composite: { type: 'array' }
+      forms: { type: 'array' }
+      validation: { type: 'object' }
+      registry: { type: 'string' }
 
 acceptanceCriteria:
-  - "All component tokens have corresponding Blade components"
-  - "Zero validation errors (hardcoded values, missing props, etc.)"
-  - "All interactive elements have focus-visible styles"
-  - "All form inputs have proper label association"
-  - "Components use only semantic token utilities"
-  - "Registry generated with complete component metadata"
+  - 'All component tokens have corresponding Blade components'
+  - 'Zero validation errors (hardcoded values, missing props, etc.)'
+  - 'All interactive elements have focus-visible styles'
+  - 'All form inputs have proper label association'
+  - 'Components use only semantic token utilities'
+  - 'Registry generated with complete component metadata'
 
 references:
-  - "SKILLS/laravel-design-implementation/references/blade-component-patterns.md"
-  - "SKILLS/laravel-design-implementation/references/component-generation.md"
-  - "SKILLS/laravel-design-implementation/references/validation.md"
-  - "SKILLS/design-system-architect/references/component-tokens.md"
+  - 'SKILLS/laravel-design-implementation/references/blade-component-patterns.md'
+  - 'SKILLS/laravel-design-implementation/references/component-generation.md'
+  - 'SKILLS/laravel-design-implementation/references/validation.md'
+  - 'SKILLS/design-system-architect/references/component-tokens.md'

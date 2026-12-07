@@ -53,7 +53,7 @@ const VIEWPORTS = [
 
 async function scrollThrough(page) {
   await page.evaluate(async () => {
-    await new Promise((resolve) => {
+    await new Promise(resolve => {
       let total = 0;
       const step = 150;
       const timer = setInterval(() => {
@@ -96,7 +96,7 @@ async function main() {
     await page.waitForTimeout(600);
     await scrollThrough(page);
 
-    for (const sec of (SECTIONS[project] || [])) {
+    for (const sec of SECTIONS[project] || []) {
       try {
         const loc = page.locator(sec.sel).first();
         await loc.scrollIntoViewIfNeeded();
@@ -116,4 +116,7 @@ async function main() {
   console.log(`\n✨ Done — ${files.length} screenshots in ${SCREENSHOTS_DIR}`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch(e => {
+  console.error(e);
+  process.exit(1);
+});

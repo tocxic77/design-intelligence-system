@@ -7,18 +7,21 @@ Primitive tokens are the **raw, indivisible design values** — the atomic units
 ## Primitive Token Categories
 
 ### 1. Color Primitives
+
 Raw color values in multiple formats.
 
 #### Neutral Ramps (4 system ramps + custom)
+
 Each ramp: 10 steps (50-950) + 950
 
 **Graphite (Cool, Technical, SaaS Default)**
+
 ```json
 {
   "color": {
     "primitive": {
       "graphite": {
-        "50":  { "$value": "#f0f4f8", "$type": "color" },
+        "50": { "$value": "#f0f4f8", "$type": "color" },
         "100": { "$value": "#d9e2ec", "$type": "color" },
         "200": { "$value": "#bcccdc", "$type": "color" },
         "300": { "$value": "#9fb3c8", "$type": "color" },
@@ -36,6 +39,7 @@ Each ramp: 10 steps (50-950) + 950
 ```
 
 **Warm (Human, Approachable, Fintech/Editorial)**
+
 ```json
 "warm": {
   "50":  "#f7f4ee", "100": "#efe9e0", "200": "#dfd8c9",
@@ -46,6 +50,7 @@ Each ramp: 10 steps (50-950) + 950
 ```
 
 **Neutral (True Gray, Serious, Institutional)**
+
 ```json
 "neutral": {
   "50":  "#fafafa", "100": "#f5f5f5", "200": "#e5e5e5",
@@ -56,6 +61,7 @@ Each ramp: 10 steps (50-950) + 950
 ```
 
 **Slate (Dark-Native, Developer Tools)**
+
 ```json
 "slate": {
   "50":  "#f8fafc", "100": "#f1f5f9", "200": "#e2e8f0",
@@ -66,6 +72,7 @@ Each ramp: 10 steps (50-950) + 950
 ```
 
 #### Hue Ramps (Semantic Colors)
+
 Each hue: 10 steps for light/dark mode flexibility
 
 ```json
@@ -85,6 +92,7 @@ Each hue: 10 steps for light/dark mode flexibility
 ### 2. Typography Primitives
 
 #### Font Families
+
 ```json
 "typography": {
   "primitive": {
@@ -111,6 +119,7 @@ Each hue: 10 steps for light/dark mode flexibility
 ```
 
 #### Font Weights
+
 ```json
 "fontWeights": {
   "thin":      { "$value": 100, "$type": "fontWeight" },
@@ -126,6 +135,7 @@ Each hue: 10 steps for light/dark mode flexibility
 ```
 
 #### Font Sizes (Base 16px, modular scale steps)
+
 ```json
 "fontSizes": {
   "0":   { "$value": "0.625rem", "$type": "dimension" },  // 10px
@@ -145,6 +155,7 @@ Each hue: 10 steps for light/dark mode flexibility
 ```
 
 #### Line Heights
+
 ```json
 "lineHeights": {
   "none":     { "$value": 1, "$type": "number" },
@@ -157,6 +168,7 @@ Each hue: 10 steps for light/dark mode flexibility
 ```
 
 #### Letter Spacings
+
 ```json
 "letterSpacings": {
   "tighter": { "$value": "-0.05em", "$type": "dimension" },
@@ -169,6 +181,7 @@ Each hue: 10 steps for light/dark mode flexibility
 ```
 
 ### 3. Spacing Primitives
+
 Base unit: 4px (0.25rem). Scale: 0-24
 
 ```json
@@ -200,6 +213,7 @@ Base unit: 4px (0.25rem). Scale: 0-24
 ### 4. Border Primitives
 
 #### Radius
+
 ```json
 "border": {
   "primitive": {
@@ -220,6 +234,7 @@ Base unit: 4px (0.25rem). Scale: 0-24
 ```
 
 #### Width
+
 ```json
 "width": {
   "0":     { "$value": "0", "$type": "dimension" },
@@ -233,6 +248,7 @@ Base unit: 4px (0.25rem). Scale: 0-24
 ### 5. Shadow Primitives
 
 #### Elevation (4 levels)
+
 ```json
 "shadow": {
   "primitive": {
@@ -247,6 +263,7 @@ Base unit: 4px (0.25rem). Scale: 0-24
 ```
 
 #### Focus Ring
+
 ```json
 "focusRing": {
   "$value": "0 0 0 3px rgb(37 99 235 / 0.4)",
@@ -257,6 +274,7 @@ Base unit: 4px (0.25rem). Scale: 0-24
 ### 6. Motion Primitives
 
 #### Duration
+
 ```json
 "motion": {
   "primitive": {
@@ -275,6 +293,7 @@ Base unit: 4px (0.25rem). Scale: 0-24
 ```
 
 #### Easing
+
 ```json
 "easing": {
   "linear":       { "$value": "linear", "$type": "cubicBezier" },
@@ -287,6 +306,7 @@ Base unit: 4px (0.25rem). Scale: 0-24
 ```
 
 ### 7. Breakpoint Primitives
+
 ```json
 "breakpoints": {
   "primitive": {
@@ -299,6 +319,7 @@ Base unit: 4px (0.25rem). Scale: 0-24
 ```
 
 ### 8. Z-Index Primitives
+
 ```json
 "zIndex": {
   "primitive": {

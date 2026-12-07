@@ -1,152 +1,152 @@
-name: "Design Critique Session"
-version: "1.0.0"
-description: "Structured critique session at key milestones"
-category: "design-intelligence"
-phase: "validate"
-estimatedTime: "90 minutes"
+name: 'Design Critique Session'
+version: '1.0.0'
+description: 'Structured critique session at key milestones'
+category: 'design-intelligence'
+phase: 'validate'
+estimatedTime: '90 minutes'
 prerequisites:
-  - "Artifact deployed to test URL"
-  - "Visual QA report available (for technical phases)"
-  - "Participants: facilitator, designer, developer, PM"
+  - 'Artifact deployed to test URL'
+  - 'Visual QA report available (for technical phases)'
+  - 'Participants: facilitator, designer, developer, PM'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "milestone"
-    type: "string"
-    enum: ["post-direction", "post-components", "post-implementation", "pre-release"]
+  - name: 'milestone'
+    type: 'string'
+    enum: ['post-direction', 'post-components', 'post-implementation', 'pre-release']
     required: true
-  - name: "url"
-    type: "string"
+  - name: 'url'
+    type: 'string'
     required: true
-  - name: "visualQaReport"
-    type: "string"
-    description: "Required for post-components, post-implementation, pre-release"
+  - name: 'visualQaReport'
+    type: 'string'
+    description: 'Required for post-components, post-implementation, pre-release'
 
 steps:
-  - id: "1"
-    name: "Determine Scope"
-    description: "Select dimensions based on milestone"
-    type: "setup"
+  - id: '1'
+    name: 'Determine Scope'
+    description: 'Select dimensions based on milestone'
+    type: 'setup'
     instructions:
-      - "post-direction: Conceptual only (dimensions 1-4)"
-      - "post-components: Conceptual + Technical token compliance (1-5)"
-      - "post-implementation: Full rubric (1-7) with Visual QA"
-      - "pre-release: Full rubric (1-7) with Visual QA + regression"
+      - 'post-direction: Conceptual only (dimensions 1-4)'
+      - 'post-components: Conceptual + Technical token compliance (1-5)'
+      - 'post-implementation: Full rubric (1-7) with Visual QA'
+      - 'pre-release: Full rubric (1-7) with Visual QA + regression'
     outputs:
       scope:
-        type: "object"
+        type: 'object'
         properties:
-          dimensions: { type: "array", items: { type: "number" } }
-          requiresVisualQa: { type: "boolean" }
+          dimensions: { type: 'array', items: { type: 'number' } }
+          requiresVisualQa: { type: 'boolean' }
 
-  - id: "2"
-    name: "Silent Review"
-    description: "Independent scoring with evidence"
-    type: "analysis"
+  - id: '2'
+    name: 'Silent Review'
+    description: 'Independent scoring with evidence'
+    type: 'analysis'
     duration: 15
     instructions:
-      - "Open test URL"
-      - "Review Visual QA report (if applicable)"
-      - "Score each in-scope dimension 1-10 with evidence"
-      - "Note: What works? Concerns? Questions?"
-      - "Do not discuss"
+      - 'Open test URL'
+      - 'Review Visual QA report (if applicable)'
+      - 'Score each in-scope dimension 1-10 with evidence'
+      - 'Note: What works? Concerns? Questions?'
+      - 'Do not discuss'
 
-  - id: "3"
-    name: "Conceptual Discussion"
-    description: "Discuss dimensions 1-4 (if in scope)"
-    type: "discussion"
+  - id: '3'
+    name: 'Conceptual Discussion'
+    description: 'Discuss dimensions 1-4 (if in scope)'
+    type: 'discussion'
     duration: 25
-    condition: "scope.dimensions includes any of [1,2,3,4]"
+    condition: 'scope.dimensions includes any of [1,2,3,4]'
     instructions:
-      - "Dimension 1: Identity & Differentiation"
-      - "  Blur test: still recognizable?"
-      - "  Grayscale test: character visible?"
-      - "  Competitor matrix: ≥3 distinct attributes?"
-      - "Dimension 2: Visual Hierarchy & Composition"
-      - "  5-second test: main action clear?"
-      - "  Focal points guide task completion?"
-      - "  Active whitespace (not empty)?"
-      - "Dimension 3: Typography & Readability"
-      - "  Pairing reinforces character?"
-      - "  Measure 45-75ch? Line-height ≥1.5?"
-      - "Dimension 4: Imagery & Asset Quality"
-      - "  Consistent with visual world?"
-      - "  Licenses verified?"
+      - 'Dimension 1: Identity & Differentiation'
+      - '  Blur test: still recognizable?'
+      - '  Grayscale test: character visible?'
+      - '  Competitor matrix: ≥3 distinct attributes?'
+      - 'Dimension 2: Visual Hierarchy & Composition'
+      - '  5-second test: main action clear?'
+      - '  Focal points guide task completion?'
+      - '  Active whitespace (not empty)?'
+      - 'Dimension 3: Typography & Readability'
+      - '  Pairing reinforces character?'
+      - '  Measure 45-75ch? Line-height ≥1.5?'
+      - 'Dimension 4: Imagery & Asset Quality'
+      - '  Consistent with visual world?'
+      - '  Licenses verified?'
 
-  - id: "4"
-    name: "Technical Discussion"
-    description: "Discuss dimensions 5-7 (if in scope) - MUST reference Visual QA"
-    type: "discussion"
+  - id: '4'
+    name: 'Technical Discussion'
+    description: 'Discuss dimensions 5-7 (if in scope) - MUST reference Visual QA'
+    type: 'discussion'
     duration: 25
-    condition: "scope.dimensions includes any of [5,6,7] && scope.requiresVisualQa"
+    condition: 'scope.dimensions includes any of [5,6,7] && scope.requiresVisualQa'
     instructions:
-      - "Dimension 5: Component & Token Compliance"
-      - "  Reference Visual QA token-mismatch findings"
-      - "  Zero hardcoded values?"
-      - "  Semantic tokens used correctly?"
-      - "Dimension 6: Accessibility & Inclusive Design"
-      - "  Reference Visual QA accessibility findings"
-      - "  axe-core: 0 critical/serious?"
-      - "  Contrast ≥4.5:1? Focus visible? Reduced motion?"
-      - "Dimension 7: Responsive & Cross-Device"
-      - "  Reference Visual QA responsive/overflow findings"
-      - "  All 4 breakpoints functional?"
-      - "  Touch targets ≥44px? No horizontal overflow?"
+      - 'Dimension 5: Component & Token Compliance'
+      - '  Reference Visual QA token-mismatch findings'
+      - '  Zero hardcoded values?'
+      - '  Semantic tokens used correctly?'
+      - 'Dimension 6: Accessibility & Inclusive Design'
+      - '  Reference Visual QA accessibility findings'
+      - '  axe-core: 0 critical/serious?'
+      - '  Contrast ≥4.5:1? Focus visible? Reduced motion?'
+      - 'Dimension 7: Responsive & Cross-Device'
+      - '  Reference Visual QA responsive/overflow findings'
+      - '  All 4 breakpoints functional?'
+      - '  Touch targets ≥44px? No horizontal overflow?'
 
-  - id: "5"
-    name: "Critical Defect Review"
-    description: "Identify blockers"
-    type: "decision"
+  - id: '5'
+    name: 'Critical Defect Review'
+    description: 'Identify blockers'
+    type: 'decision'
     duration: 10
     instructions:
-      - "Any dimension score ≤3? → CRITICAL DEFECT = BLOCK"
-      - "Any Visual QA critical finding? → BLOCK"
-      - "Any WCAG AA contrast failure? → BLOCK"
-      - "Any keyboard trap? → BLOCK"
-      - "Any missing focus indicator? → BLOCK"
-      - "Any horizontal overflow on mobile? → BLOCK"
-      - "Hardcoded token values in production? → BLOCK"
+      - 'Any dimension score ≤3? → CRITICAL DEFECT = BLOCK'
+      - 'Any Visual QA critical finding? → BLOCK'
+      - 'Any WCAG AA contrast failure? → BLOCK'
+      - 'Any keyboard trap? → BLOCK'
+      - 'Any missing focus indicator? → BLOCK'
+      - 'Any horizontal overflow on mobile? → BLOCK'
+      - 'Hardcoded token values in production? → BLOCK'
 
-  - id: "6"
-    name: "Synthesis & Action Items"
-    description: "Calculate weighted average, create action items"
-    type: "synthesis"
+  - id: '6'
+    name: 'Synthesis & Action Items'
+    description: 'Calculate weighted average, create action items'
+    type: 'synthesis'
     duration: 15
     instructions:
-      - "Calculate weighted average (only in-scope dimensions)"
-      - "Full rubric: Σ(score×weight)/8.0"
-      - "Partial: Σ(score×weight)/Σ(weights of in-scope)"
-      - "Decision thresholds:"
-      - "  ≥8.0 = PASS"
-      - "  7.0-7.9 = CONDITIONAL PASS"
-      - "  <7.0 = BLOCK"
-      - "  Any ≤3 = BLOCK"
-      - "Create action items: dimension, description, owner, due, verification, priority"
-      - "Schedule follow-up if conditional/block"
+      - 'Calculate weighted average (only in-scope dimensions)'
+      - 'Full rubric: Σ(score×weight)/8.0'
+      - 'Partial: Σ(score×weight)/Σ(weights of in-scope)'
+      - 'Decision thresholds:'
+      - '  ≥8.0 = PASS'
+      - '  7.0-7.9 = CONDITIONAL PASS'
+      - '  <7.0 = BLOCK'
+      - '  Any ≤3 = BLOCK'
+      - 'Create action items: dimension, description, owner, due, verification, priority'
+      - 'Schedule follow-up if conditional/block'
 
 outputs:
-  - name: "critiqueResult"
-    type: "object"
+  - name: 'critiqueResult'
+    type: 'object'
     properties:
-      milestone: { type: "string" }
-      scores: { type: "object" }
-      weightedAverage: { type: "number" }
-      criticalDefects: { type: "array" }
-      actionItems: { type: "array" }
-      decision: { type: "string", enum: ["pass", "conditional", "block"] }
-      nextCritique: { type: "string" }
+      milestone: { type: 'string' }
+      scores: { type: 'object' }
+      weightedAverage: { type: 'number' }
+      criticalDefects: { type: 'array' }
+      actionItems: { type: 'array' }
+      decision: { type: 'string', enum: ['pass', 'conditional', 'block'] }
+      nextCritique: { type: 'string' }
 
 acceptanceCriteria:
-  - "All in-scope dimensions scored with evidence"
-  - "Technical dimensions reference Visual QA report"
-  - "Weighted average calculated correctly"
-  - "Critical defects identified"
-  - "Action items have owner, due date, verification"
-  - "Decision recorded with rationale"
+  - 'All in-scope dimensions scored with evidence'
+  - 'Technical dimensions reference Visual QA report'
+  - 'Weighted average calculated correctly'
+  - 'Critical defects identified'
+  - 'Action items have owner, due date, verification'
+  - 'Decision recorded with rationale'
 
 references:
-  - "STANDARDS/design-critique-rubric.md"
-  - "SKILLS/design-critique-engine/workflows/run-critique.yaml"
-  - "SKILLS/visual-qa/references/inspection-capabilities.md"
+  - 'STANDARDS/design-critique-rubric.md'
+  - 'SKILLS/design-critique-engine/workflows/run-critique.yaml'
+  - 'SKILLS/visual-qa/references/inspection-capabilities.md'

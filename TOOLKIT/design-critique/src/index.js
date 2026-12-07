@@ -5,20 +5,26 @@
 
 export { runCritique } from './critique.js';
 export { runAudit } from './audit.js';
-export { calculateScore, determineDecision, checkCriticalDefects, generateCritiqueReport, parseVisualQaForCritique } from './score.js';
+export {
+  calculateScore,
+  determineDecision,
+  checkCriticalDefects,
+  generateCritiqueReport,
+  parseVisualQaForCritique,
+} from './score.js';
 
 export const DIMENSIONS = {
   conceptual: [
     { id: 'identity', name: 'Identity & Differentiation', weight: 1.0 },
     { id: 'hierarchy', name: 'Visual Hierarchy & Composition', weight: 1.0 },
     { id: 'typography', name: 'Typography & Readability', weight: 1.0 },
-    { id: 'imagery', name: 'Imagery & Asset Quality', weight: 0.5 }
+    { id: 'imagery', name: 'Imagery & Asset Quality', weight: 0.5 },
   ],
   technical: [
     { id: 'compliance', name: 'Component & Token Compliance', weight: 1.5 },
     { id: 'accessibility', name: 'Accessibility & Inclusive Design', weight: 2.0 },
-    { id: 'responsive', name: 'Responsive & Cross-Device', weight: 1.0 }
-  ]
+    { id: 'responsive', name: 'Responsive & Cross-Device', weight: 1.0 },
+  ],
 };
 
 export const TOTAL_WEIGHT = 8.0;
@@ -33,7 +39,7 @@ export const SCORE_LABELS = {
   4: 'Poor',
   3: 'Critical Defect',
   2: 'Fundamental Flaw',
-  1: 'Unacceptable'
+  1: 'Unacceptable',
 };
 
 export const CRITICAL_DEFECT_THRESHOLDS = {
@@ -43,11 +49,11 @@ export const CRITICAL_DEFECT_THRESHOLDS = {
   keyboardTrap: true,
   missingFocusIndicator: true,
   mobileHorizontalOverflow: true,
-  hardcodedTokensInProduction: true
+  hardcodedTokensInProduction: true,
 };
 
 export const DECISION_THRESHOLDS = {
   pass: 8.0,
   conditional: 7.0,
-  block: 0
+  block: 0,
 };

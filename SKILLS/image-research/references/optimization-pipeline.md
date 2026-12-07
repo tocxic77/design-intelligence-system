@@ -28,19 +28,20 @@ Manifest Update
 
 ## Tool Requirements
 
-| Tool | Purpose | Install |
-|------|---------|---------|
-| `cwebp` | WebP encoding | `apt install webp` / `brew install webp` |
-| `avifenc` | AVIF encoding | `apt install libavif-bin` / `brew install libavif` |
-| `cjpeg` (mozjpeg) | Optimized JPEG | `apt install mozjpeg` / `brew install mozjpeg` |
-| `exiftool` | Metadata read/write | `apt install libimage-exiftool-perl` / `brew install exiftool` |
-| `imagemagick` | Resize, convert | `apt install imagemagick` / `brew install imagemagick` |
-| `pngquant` | PNG optimization | `apt install pngquant` / `brew install pngquant` |
-| `svgo` | SVG optimization | `npm install -g svgo` |
+| Tool              | Purpose             | Install                                                        |
+| ----------------- | ------------------- | -------------------------------------------------------------- |
+| `cwebp`           | WebP encoding       | `apt install webp` / `brew install webp`                       |
+| `avifenc`         | AVIF encoding       | `apt install libavif-bin` / `brew install libavif`             |
+| `cjpeg` (mozjpeg) | Optimized JPEG      | `apt install mozjpeg` / `brew install mozjpeg`                 |
+| `exiftool`        | Metadata read/write | `apt install libimage-exiftool-perl` / `brew install exiftool` |
+| `imagemagick`     | Resize, convert     | `apt install imagemagick` / `brew install imagemagick`         |
+| `pngquant`        | PNG optimization    | `apt install pngquant` / `brew install pngquant`               |
+| `svgo`            | SVG optimization    | `npm install -g svgo`                                          |
 
 ## Encoding Settings
 
 ### WebP (Primary)
+
 ```bash
 # Lossy photographic
 cwebp -q 80 -mt -sharp_yuv -metadata all input.jpg -o output.webp
@@ -53,6 +54,7 @@ cwebp -q 95 -mt -sharp_yuv -near_lossless 50 input.jpg -o output.webp
 ```
 
 ### AVIF (Modern)
+
 ```bash
 # Photographic
 avifenc --quality 50 --speed 6 --yuv 420 input.jpg output.avif
@@ -65,6 +67,7 @@ avifenc --quality 60 --speed 4 --yuv 444 input.jpg output.avif
 ```
 
 ### JPEG (Fallback)
+
 ```bash
 # Optimized progressive
 cjpeg -quality 80 -optimize -progressive -outfile output.jpg input.jpg
@@ -74,6 +77,7 @@ cjpeg -quality 85 -optimize -progressive -scans scans.txt -outfile output.jpg in
 ```
 
 ### PNG (Illustrations)
+
 ```bash
 # Lossy PNG (smaller)
 pngquant --quality=80-90 --speed=1 --strip --output output.png input.png
@@ -83,6 +87,7 @@ optipng -o7 -strip all -out output.png input.png
 ```
 
 ### SVG (Icons, Illustrations)
+
 ```bash
 # Optimize
 svgo input.svg -o output.svg --config='{
@@ -124,16 +129,17 @@ svgo input.svg -o output.svg --config='{
 
 ## Responsive Breakpoints
 
-| Width | Use Case | Naming |
-|-------|----------|--------|
-| 320 | Mobile small | `-320` |
-| 640 | Mobile large / Tablet small | `-640` |
-| 1024 | Tablet / Desktop small | `-1024` |
-| 1920 | Desktop standard | `-1920` |
-| 2560 | Desktop large / 2K | `-2560` |
-| 3840 | 4K (hero only) | `-3840` |
+| Width | Use Case                    | Naming  |
+| ----- | --------------------------- | ------- |
+| 320   | Mobile small                | `-320`  |
+| 640   | Mobile large / Tablet small | `-640`  |
+| 1024  | Tablet / Desktop small      | `-1024` |
+| 1920  | Desktop standard            | `-1920` |
+| 2560  | Desktop large / 2K          | `-2560` |
+| 3840  | 4K (hero only)              | `-3840` |
 
 ### Resize Command
+
 ```bash
 # Maintain aspect ratio, max width
 convert input.jpg -resize "1920x>" -quality 80 output-1920.jpg
@@ -159,6 +165,7 @@ exiftool -ColorSpace output.jpg
 ## Metadata Injection
 
 ### EXIF/XMP for Attribution
+
 ```bash
 # Add attribution to EXIF
 exiftool \
@@ -172,6 +179,7 @@ exiftool \
 ```
 
 ### Custom XMP Namespace
+
 ```bash
 # Project-specific metadata
 exiftool \
@@ -207,38 +215,38 @@ process_image() {
   local input="$1"
   local id=$(basename "$input" | sed 's/\.[^.]*$//')
   local meta_file="$METADATA_DIR/$id.json"
-  
+
   if [ ! -f "$meta_file" ]; then
     echo "⚠ No metadata for $id, skipping"
     return
   fi
-  
+
   echo "Processing $id..."
-  
+
   # Read metadata
   local source=$(jq -r '.source' "$meta_file")
   local license=$(jq -r '.license' "$meta_file")
   local attribution=$(jq -r '.attribution.text' "$meta_file")
   local attribution_url=$(jq -r '.attribution.url' "$meta_file")
-  
+
   # Normalize color profile
   local normalized="$OUTPUT_DIR/${id}-normalized.jpg"
   convert "$input" -colorspace sRGB -strip "$normalized"
-  
+
   # Generate responsive sizes
   for width in 640 1024 1920 2560; do
     local base="$OUTPUT_DIR/${id}-${width}"
-    
+
     # WebP
     cwebp -q 80 -mt -sharp_yuv -resize $width 0 "$normalized" -o "${base}.webp"
-    
+
     # AVIF
     avifenc --quality 50 --speed 6 "$normalized" "${base}.avif" 2>/dev/null || true
-    
+
     # JPEG fallback
     cjpeg -quality 80 -optimize -progressive -outfile "${base}.jpg" "$normalized"
   done
-  
+
   # Generate srcset entries
   local webp_srcset=""
   local avif_srcset=""
@@ -251,7 +259,7 @@ process_image() {
   webp_srcset=${webp_srcset%, }
   avif_srcset=${avif_srcset%, }
   jpg_srcset=${jpg_srcset%, }
-  
+
   # Update manifest
   jq --arg id "$id" \
      --arg webp "$webp_srcset" \
@@ -265,10 +273,10 @@ process_image() {
        alt: $alt,
        license: "Unsplash License"
      }' "$MANIFEST" > "$MANIFEST.tmp" && mv "$MANIFEST.tmp" "$MANIFEST"
-  
+
   # Clean up
   rm "$normalized"
-  
+
   echo "✓ $id complete"
 }
 
@@ -276,7 +284,7 @@ process_image() {
 for meta in "$METADATA_DIR"/*.json; do
   id=$(basename "$meta" .json)
   input="$SOURCE_DIR/${id}.jpg"
-  
+
   if [ -f "$input" ]; then
     process_image "$input"
   else
@@ -360,6 +368,7 @@ $alt = $alt ?? $asset['alt'];
 ## Quality Assurance
 
 ### Automated Checks
+
 ```bash
 # 1. File size limits
 # Hero: < 500KB (WebP 1920)
@@ -383,6 +392,7 @@ exiftool -ColorSpace assets/optimized/hero-dashboard-1920.webp
 ```
 
 ### Visual QA Integration
+
 ```javascript
 // Visual QA checks optimized images
 const imageChecks = [
@@ -391,19 +401,19 @@ const imageChecks = [
   'Color fidelity maintained',
   'No upscaling artifacts',
   'Progressive JPEG loads correctly',
-  'WebP/AVIF decode in all target browsers'
+  'WebP/AVIF decode in all target browsers',
 ];
 ```
 
 ## Anti-Patterns
 
-| Anti-Pattern | Problem | Fix |
-|--------------|---------|-----|
-| Single format | Browser gaps | WebP + AVIF + JPEG |
-| Single size | CLS, bandwidth | Responsive srcset |
-| No optimization | Slow LCP | Quality 80 WebP/AVIF |
-| Keeping EXIF GPS | Privacy leak | Strip all metadata |
-| No color profile | Color shift | Normalize to sRGB |
-| Manual optimization | Inconsistent | Automated pipeline |
-| No manifest | Hard to use | JSON manifest + component |
-| Skipping AVIF | Miss 30% savings | Add AVIF encoding |
+| Anti-Pattern        | Problem          | Fix                       |
+| ------------------- | ---------------- | ------------------------- |
+| Single format       | Browser gaps     | WebP + AVIF + JPEG        |
+| Single size         | CLS, bandwidth   | Responsive srcset         |
+| No optimization     | Slow LCP         | Quality 80 WebP/AVIF      |
+| Keeping EXIF GPS    | Privacy leak     | Strip all metadata        |
+| No color profile    | Color shift      | Normalize to sRGB         |
+| Manual optimization | Inconsistent     | Automated pipeline        |
+| No manifest         | Hard to use      | JSON manifest + component |
+| Skipping AVIF       | Miss 30% savings | Add AVIF encoding         |

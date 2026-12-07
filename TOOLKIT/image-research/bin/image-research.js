@@ -25,16 +25,20 @@ program
   .description('Search and evaluate images for project moments')
   .requiredOption('-p, --project <name>', 'Project name')
   .option('--moment <name>', 'Specific moment to search for')
-  .option('--sources <list>', 'Comma-separated sources (unsplash,pexels,pixabay,openverse,wikimedia,github)', 'unsplash,pexels,pixabay,openverse,wikimedia,github')
+  .option(
+    '--sources <list>',
+    'Comma-separated sources (unsplash,pexels,pixabay,openverse,wikimedia,github)',
+    'unsplash,pexels,pixabay,openverse,wikimedia,github'
+  )
   .option('--limit <num>', 'Results per source', '20')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Searching image sources...').start();
     try {
       const result = await searchAssets({
         project: options.project,
         moment: options.moment,
         sources: options.sources.split(','),
-        limit: parseInt(options.limit)
+        limit: parseInt(options.limit),
       });
       spinner.succeed('Search complete');
       console.log(chalk.green(`Evaluated: ${result.evaluated} assets`));
@@ -51,15 +55,19 @@ program
   .command('optimize')
   .description('Optimize selected assets to WebP/AVIF/JPEG')
   .requiredOption('-p, --project <name>', 'Project name')
-  .option('--breakpoints <list>', 'Comma-separated breakpoints (640,1024,1920,2560)', '640,1024,1920,2560')
+  .option(
+    '--breakpoints <list>',
+    'Comma-separated breakpoints (640,1024,1920,2560)',
+    '640,1024,1920,2560'
+  )
   .option('--quality <num>', 'WebP quality (1-100)', '80')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Optimizing assets...').start();
     try {
       const result = await optimizeAssets({
         project: options.project,
         breakpoints: options.breakpoints.split(',').map(Number),
-        quality: parseInt(options.quality)
+        quality: parseInt(options.quality),
       });
       spinner.succeed('Optimization complete');
       console.log(chalk.green(`Optimized: ${result.optimized} assets`));
@@ -76,7 +84,7 @@ program
   .command('attributions')
   .description('Generate attribution and license files')
   .requiredOption('-p, --project <name>', 'Project name')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Generating attributions...').start();
     try {
       const result = await generateAttributions({ project: options.project });
@@ -94,7 +102,7 @@ program
   .command('verify')
   .description('Verify license compliance for all project assets')
   .requiredOption('-p, --project <name>', 'Project name')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Verifying licenses...').start();
     try {
       const result = await verifyLicenses({ project: options.project });
@@ -119,7 +127,7 @@ program
   .description('Semantic review of project images (relevance, quality, accessibility, provenance)')
   .requiredOption('-p, --project <name>', 'Project name')
   .option('--targets <list>', 'Comma-separated specific image paths to review')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Reviewing images...').start();
     try {
       const targets = options.targets ? options.targets.split(',') : undefined;

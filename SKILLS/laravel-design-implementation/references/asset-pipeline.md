@@ -7,6 +7,7 @@ Asset pipeline handles **fonts, icons, images, and static assets** for Laravel i
 ## Font Pipeline
 
 ### Source Fonts
+
 ```
 resources/fonts/
 ├── inter/
@@ -23,6 +24,7 @@ resources/fonts/
 ```
 
 ### Build Process
+
 ```bash
 # 1. Subset for used characters (unicode-range)
 # 2. Convert to WOFF2 (best compression)
@@ -31,6 +33,7 @@ resources/fonts/
 ```
 
 ### Vite Plugin
+
 ```javascript
 // vite.config.js
 import { defineConfig } from 'vite';
@@ -46,7 +49,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        assetFileNames: (assetInfo) => {
+        assetFileNames: assetInfo => {
           if (/\.(woff2?|ttf|eot)$/.test(assetInfo.name)) {
             return 'fonts/[name]-[hash][extname]';
           }
@@ -59,6 +62,7 @@ export default defineConfig({
 ```
 
 ### CSS Output
+
 ```css
 /* public/css/fonts.css (auto-generated) */
 @font-face {
@@ -68,7 +72,9 @@ export default defineConfig({
   font-stretch: 75% 125%;
   font-display: swap;
   src: url('../fonts/Inter-VariableFont_opsz,wght.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -78,11 +84,14 @@ export default defineConfig({
   font-stretch: 75% 125%;
   font-display: swap;
   src: url('../fonts/Inter-Italic-VariableFont_opsz,wght.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 ```
 
 ### Blade Integration
+
 ```blade
 {{-- resources/views/layouts/app.blade.php --}}
 <head>
@@ -94,6 +103,7 @@ export default defineConfig({
 ## Icon Pipeline
 
 ### Source Icons
+
 ```
 resources/icons/
 ├── system/           # UI icons (Lucide, Phosphor, etc.)
@@ -110,6 +120,7 @@ resources/icons/
 ```
 
 ### Sprite Generation
+
 ```javascript
 // scripts/build-icons.js
 import { readFileSync, writeFileSync, readdirSync } from 'fs';
@@ -126,13 +137,49 @@ sprite += '  <defs>\n';
 for (const file of svgFiles) {
   const name = file.replace('.svg', '');
   let content = readFileSync(`${iconsDir}/${file}`, 'utf-8');
-  content = optimize(content, { plugins: ['cleanupAttrs', 'removeDoctype', 'removeXMLProcInst', 'removeComments', 'removeMetadata', 'removeTitle', 'removeDesc', 'removeUselessDefs', 'removeEditorsNSData', 'removeEmptyAttrs', 'removeHiddenElems', 'removeEmptyText', 'removeEmptyContainers', 'cleanupEnableBackground', 'convertStyleToAttrs', 'convertColors', 'convertPathData', 'convertTransform', 'removeUnknownsAndDefaults', 'removeNonInheritableGroupAttrs', 'removeUselessStrokeAndFill', 'cleanupNumericValues', 'moveElemsAttrsToGroup', 'moveGroupAttrsToElems', 'collapseGroups', 'removeRasterImages', 'mergePaths', 'convertShapeToPath', 'moveElemsAttrsToGroup', 'sortAttrs', 'removeDimensions', 'removeAttrs', { removeAttrs: '(fill|stroke)' }] }).data;
-  
+  content = optimize(content, {
+    plugins: [
+      'cleanupAttrs',
+      'removeDoctype',
+      'removeXMLProcInst',
+      'removeComments',
+      'removeMetadata',
+      'removeTitle',
+      'removeDesc',
+      'removeUselessDefs',
+      'removeEditorsNSData',
+      'removeEmptyAttrs',
+      'removeHiddenElems',
+      'removeEmptyText',
+      'removeEmptyContainers',
+      'cleanupEnableBackground',
+      'convertStyleToAttrs',
+      'convertColors',
+      'convertPathData',
+      'convertTransform',
+      'removeUnknownsAndDefaults',
+      'removeNonInheritableGroupAttrs',
+      'removeUselessStrokeAndFill',
+      'cleanupNumericValues',
+      'moveElemsAttrsToGroup',
+      'moveGroupAttrsToElems',
+      'collapseGroups',
+      'removeRasterImages',
+      'mergePaths',
+      'convertShapeToPath',
+      'moveElemsAttrsToGroup',
+      'sortAttrs',
+      'removeDimensions',
+      'removeAttrs',
+      { removeAttrs: '(fill|stroke)' },
+    ],
+  }).data;
+
   const viewBoxMatch = content.match(/viewBox="([^"]+)"/);
   const viewBox = viewBoxMatch ? viewBoxMatch[1] : '0 0 24 24';
   const pathMatch = content.match(/<path[^>]*d="([^"]+)"/);
   const path = pathMatch ? pathMatch[1] : '';
-  
+
   sprite += `    <symbol id="${name}" viewBox="${viewBox}">\n`;
   sprite += `      <path d="${path}" />\n`;
   sprite += `    </symbol>\n`;
@@ -145,6 +192,7 @@ writeFileSync(output, sprite);
 ```
 
 ### Blade Component
+
 ```blade
 {{-- resources/views/components/ui/icon.blade.php --}}
 @props([
@@ -159,6 +207,7 @@ writeFileSync(output, sprite);
 ```
 
 ### Usage
+
 ```blade
 <x-ui.icon name="home" class="h-6 w-6 text-text-secondary" />
 <x-ui.icon name="user" class="h-5 w-5" aria-hidden="false" />
@@ -167,6 +216,7 @@ writeFileSync(output, sprite);
 ## Image Pipeline
 
 ### Source Images
+
 ```
 resources/images/
 ├── illustrations/
@@ -185,6 +235,7 @@ resources/images/
 ```
 
 ### Optimization
+
 ```javascript
 // vite.config.js - Image optimization
 import imagetools from 'vite-imagetools';
@@ -208,6 +259,7 @@ export default defineConfig({
 ```
 
 ### Responsive Images Component
+
 ```blade
 {{-- resources/views/components/ui/responsive-image.blade.php --}}
 @props([
@@ -240,6 +292,7 @@ $srcset = $src . '?w=320 320w, ' . $src . '?w=640 640w, ' . $src . '?w=1024 1024
 ## Design Tokens CSS
 
 ### Output
+
 ```css
 /* public/css/design-tokens.css */
 :root {
@@ -256,6 +309,7 @@ $srcset = $src . '?w=320 320w, ' . $src . '?w=640 640w, ' . $src . '?w=1024 1024
 ```
 
 ### Generation
+
 ```javascript
 // scripts/build-design-tokens-css.js
 import { readFileSync, writeFileSync } from 'fs';
@@ -286,6 +340,7 @@ writeFileSync('public/css/design-tokens.css', generateCSS({ ...lightTokens, ...d
 ## Versioning & Cache Busting
 
 ### Manifest
+
 ```json
 // public/build/manifest.json
 {
@@ -297,6 +352,7 @@ writeFileSync('public/css/design-tokens.css', generateCSS({ ...lightTokens, ...d
 ```
 
 ### Blade Helper
+
 ```php
 // AppServiceProvider.php
 Blade::directive('assetVersion', function ($path) {
@@ -312,11 +368,11 @@ Blade::directive('assetVersion', function ($path) {
 
 ## Anti-Patterns
 
-| Anti-Pattern | Problem | Fix |
-|--------------|---------|-----|
-| Unoptimized fonts | Large downloads, CLS | Subset, WOFF2, font-display: swap |
-| Inline SVGs everywhere | No caching, bloated HTML | Sprite for UI icons |
-| Unoptimized images | Slow LCP | WebP/AVIF, responsive, proper sizing |
-| No cache busting | Stale assets | Vite manifest + hashed filenames |
-| Missing unicode-range | Download unused glyphs | Subset fonts |
-| No font-display | Flash of invisible text | font-display: swap |
+| Anti-Pattern           | Problem                  | Fix                                  |
+| ---------------------- | ------------------------ | ------------------------------------ |
+| Unoptimized fonts      | Large downloads, CLS     | Subset, WOFF2, font-display: swap    |
+| Inline SVGs everywhere | No caching, bloated HTML | Sprite for UI icons                  |
+| Unoptimized images     | Slow LCP                 | WebP/AVIF, responsive, proper sizing |
+| No cache busting       | Stale assets             | Vite manifest + hashed filenames     |
+| Missing unicode-range  | Download unused glyphs   | Subset fonts                         |
+| No font-display        | Flash of invisible text  | font-display: swap                   |

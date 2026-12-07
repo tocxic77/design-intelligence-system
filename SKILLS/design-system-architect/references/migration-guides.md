@@ -17,6 +17,7 @@ PATCH: Bug fixes, value adjustments, documentation
 ## Migration Types
 
 ### 1. Token Renames (Major)
+
 ```javascript
 // migrations/v2.0.0/token-renames.js
 export const tokenRenames = {
@@ -49,36 +50,38 @@ export function migrateTokenReferences(tokens) {
 ```
 
 ### 2. Token Structure Changes (Major)
+
 ```javascript
 // migrations/v2.0.0/structure-changes.js
 export function migrateColorStructure(v1Tokens) {
   // v1: flat color object
   // v2: semantic color with dark/light
-  
+
   const v2 = {};
-  
+
   // Background
   v2.color = {
     semantic: {
       background: {
         primary: {
           light: v1Tokens.color.backgroundPrimary,
-          dark: v1Tokens.color.backgroundPrimaryDark || invert(v1Tokens.color.backgroundPrimary)
+          dark: v1Tokens.color.backgroundPrimaryDark || invert(v1Tokens.color.backgroundPrimary),
         },
         // ...
       },
-      text: { /* ... */ },
-      accent: { /* ... */ },
-      border: { /* ... */ },
-      status: { /* ... */ },
-    }
+      text: {/* ... */},
+      accent: {/* ... */},
+      border: {/* ... */},
+      status: {/* ... */},
+    },
   };
-  
+
   return v2;
 }
 ```
 
 ### 3. New Required Tokens (Minor)
+
 ```javascript
 // migrations/v1.2.0/add-missing-tokens.js
 export const requiredTokens = {
@@ -99,19 +102,20 @@ export function addMissingTokens(tokens) {
 ```
 
 ### 4. Platform Adapter Updates (Minor)
+
 ```javascript
 // migrations/v1.3.0/tailwind-v4-support.js
 export function addTailwindV4Adapter(tokens) {
   // Generate theme.css + globals.css
   const themeCSS = buildTailwindV4Theme(tokens);
   const globalsCSS = buildTailwindV4Globals(tokens);
-  
+
   return {
     ...tokens,
     platforms: {
       ...tokens.platforms,
-      tailwindV4: { themeCSS, globalsCSS }
-    }
+      tailwindV4: { themeCSS, globalsCSS },
+    },
   };
 }
 ```
@@ -119,6 +123,7 @@ export function addTailwindV4Adapter(tokens) {
 ## Running Migrations
 
 ### CLI
+
 ```bash
 # Dry run
 design-system-architect migrate --project=my-project --from=1.0.0 --to=2.0.0 --dry-run
@@ -131,6 +136,7 @@ design-system-architect migrate --project=my-project --from=1.0.0 --to=2.0.0 --b
 ```
 
 ### Programmatic
+
 ```javascript
 import { migrate } from 'design-system-architect/migrations';
 
@@ -142,10 +148,10 @@ const result = await migrate({
   backup: true,
 });
 
-console.log(result.applied);     // ['token-renames', 'structure-changes']
-console.log(result.skipped);     // []
-console.log(result.errors);      // []
-console.log(result.backupPath);  // '/backups/my-project-1.0.0-20240115'
+console.log(result.applied); // ['token-renames', 'structure-changes']
+console.log(result.skipped); // []
+console.log(result.errors); // []
+console.log(result.backupPath); // '/backups/my-project-1.0.0-20240115'
 ```
 
 ## Migration Pipeline
@@ -171,6 +177,7 @@ Source Tokens
 ## Validation Rules
 
 Each migration must:
+
 - [ ] Be idempotent (safe to run twice)
 - [ ] Have inverse for rollback
 - [ ] Include test fixtures
@@ -178,29 +185,20 @@ Each migration must:
 - [ ] Update version.json
 
 ## Version.json Format
+
 ```json
 {
   "version": "2.0.0",
   "systemVersion": "2.0.0",
   "description": "Example SaaS - Major redesign with new token structure",
-  "migrations": [
-    "token-renames",
-    "color-structure",
-    "spacing-restructure"
-  ],
+  "migrations": ["token-renames", "color-structure", "spacing-restructure"],
   "breakingChanges": [
     "color.brand.* → color.accent.*",
     "spacing.ui → spacing.component",
     "radius.* → border.radius.component.*"
   ],
-  "deprecated": [
-    "color.gray.* (use color.primitive.graphite.*)"
-  ],
-  "added": [
-    "motion.duration.instant",
-    "zIndex.toast",
-    "maxWidth.narrow"
-  ]
+  "deprecated": ["color.gray.* (use color.primitive.graphite.*)"],
+  "added": ["motion.duration.instant", "zIndex.toast", "maxWidth.narrow"]
 }
 ```
 
@@ -243,20 +241,24 @@ test('migrate v1 to v2', () => {
 ## [2.0.0] - 2024-01-15
 
 ### Breaking Changes
+
 - Renamed `color.brand.*` to `color.accent.*`
 - Restructured color tokens to semantic dark/light format
 - Renamed `spacing.ui` to `spacing.component`
 
 ### Added
+
 - `motion.duration.instant` token
 - `zIndex.toast` token (700)
 - `maxWidth.narrow` token (480px)
 - Tailwind v4 platform adapter
 
 ### Fixed
+
 - Contrast ratios for status colors in dark mode
 - Focus ring token now uses accent color
 
 ### Migration
+
 Run `design-system-architect migrate --from=1.0.0 --to=2.0.0`
 ```

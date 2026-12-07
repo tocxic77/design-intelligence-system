@@ -1,82 +1,82 @@
-name: "Select Neutral Ramp"
-version: "1.0.0"
-description: "Choose the foundational grayscale that underpins the entire system"
-category: "art-direction"
-phase: "define"
-estimatedTime: "30 minutes"
+name: 'Select Neutral Ramp'
+version: '1.0.0'
+description: 'Choose the foundational grayscale that underpins the entire system'
+category: 'art-direction'
+phase: 'define'
+estimatedTime: '30 minutes'
 prerequisites:
-  - "Character defined (define-character workflow complete)"
-  - "Accessibility requirements known"
+  - 'Character defined (define-character workflow complete)'
+  - 'Accessibility requirements known'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "character"
-    type: "object"
+  - name: 'character'
+    type: 'object'
     required: true
 
 steps:
-  - id: "1"
-    name: "Review Neutral Options"
-    description: "Evaluate 5 standard neutral ramps"
-    type: "analysis"
+  - id: '1'
+    name: 'Review Neutral Options'
+    description: 'Evaluate 5 standard neutral ramps'
+    type: 'analysis'
     instructions:
-      - "Graphite: Warm, brown undertones — trust, tradition, finance, legal"
-      - "Slate: Cool, blue undertones — precision, tech, data, clinical"
-      - "Zinc: True neutral, slight blue — balance, minimalism, developer tools"
-      - "Neutral: Pure gray — documentation, utility, pure function"
-      - "Stone: Warm, yellow undertones — organic, wellness, human-centered"
-      - "Custom: Define if brand requires specific neutral"
+      - 'Graphite: Warm, brown undertones — trust, tradition, finance, legal'
+      - 'Slate: Cool, blue undertones — precision, tech, data, clinical'
+      - 'Zinc: True neutral, slight blue — balance, minimalism, developer tools'
+      - 'Neutral: Pure gray — documentation, utility, pure function'
+      - 'Stone: Warm, yellow undertones — organic, wellness, human-centered'
+      - 'Custom: Define if brand requires specific neutral'
 
-  - id: "2"
-    name: "Match to Character"
-    description: "Align neutral with personality traits"
-    type: "decision"
+  - id: '2'
+    name: 'Match to Character'
+    description: 'Align neutral with personality traits'
+    type: 'decision'
     instructions:
-      - "Steward/Expert (trust, precision) → Graphite or Slate"
-      - "Partner (warmth, collaboration) → Stone or Graphite"
-      - "Craftsperson/Builder (precision, code) → Slate or Zinc"
-      - "Explorer (creativity, visual) → Zinc or custom"
-      - "Check: Does neutral support or fight the accent?"
+      - 'Steward/Expert (trust, precision) → Graphite or Slate'
+      - 'Partner (warmth, collaboration) → Stone or Graphite'
+      - 'Craftsperson/Builder (precision, code) → Slate or Zinc'
+      - 'Explorer (creativity, visual) → Zinc or custom'
+      - 'Check: Does neutral support or fight the accent?'
 
-  - id: "3"
-    name: "Validate Accessibility"
-    description: "Ensure contrast range works for all text"
-    type: "validation"
+  - id: '3'
+    name: 'Validate Accessibility'
+    description: 'Ensure contrast range works for all text'
+    type: 'validation'
     instructions:
-      - "950 on 50: ≥ 21:1 (large text AAA)"
-      - "900 on 100: ≥ 15:1 (normal text AAA)"
-      - "700 on 300: ≥ 4.5:1 (normal text AA)"
-      - "500 on 500: ≥ 3:1 (large text AA, UI elements)"
-      - "Test with actual accent color combinations"
+      - '950 on 50: ≥ 21:1 (large text AAA)'
+      - '900 on 100: ≥ 15:1 (normal text AAA)'
+      - '700 on 300: ≥ 4.5:1 (normal text AA)'
+      - '500 on 500: ≥ 3:1 (large text AA, UI elements)'
+      - 'Test with actual accent color combinations'
 
-  - id: "4"
-    name: "Select and Document"
-    description: "Finalize neutral ramp selection"
-    type: "documentation"
+  - id: '4'
+    name: 'Select and Document'
+    description: 'Finalize neutral ramp selection'
+    type: 'documentation'
     instructions:
-      - "Record: Selected ramp, rationale, character alignment"
-      - "Note: Any custom adjustments to standard ramp"
-      - "Add to tokens/project.dtcg.json: project.neutralRamp"
-      - "Verify with dark mode: all steps usable"
+      - 'Record: Selected ramp, rationale, character alignment'
+      - 'Note: Any custom adjustments to standard ramp'
+      - 'Add to tokens/project.dtcg.json: project.neutralRamp'
+      - 'Verify with dark mode: all steps usable'
 
 outputs:
-  - name: "neutralResult"
-    type: "object"
+  - name: 'neutralResult'
+    type: 'object'
     properties:
-      ramp: { type: "string" }
-      rationale: { type: "string" }
-      accessibilityValidated: { type: "boolean" }
-      tokenOverride: { type: "object" }
+      ramp: { type: 'string' }
+      rationale: { type: 'string' }
+      accessibilityValidated: { type: 'boolean' }
+      tokenOverride: { type: 'object' }
 
 acceptanceCriteria:
-  - "One of 5 standard ramps (or custom) selected"
-  - "Rationale tied to character traits"
-  - "Accessibility contrast validated"
-  - "Token override recorded"
+  - 'One of 5 standard ramps (or custom) selected'
+  - 'Rationale tied to character traits'
+  - 'Accessibility contrast validated'
+  - 'Token override recorded'
 
 references:
-  - "references/corporate-examples.md"
-  - "references/technology-examples.md"
-  - "STANDARDS/token-levels-and-structure.md"
+  - 'references/corporate-examples.md'
+  - 'references/technology-examples.md'
+  - 'STANDARDS/token-levels-and-structure.md'

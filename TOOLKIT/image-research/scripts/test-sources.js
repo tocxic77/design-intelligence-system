@@ -21,7 +21,7 @@ async function runTests() {
   const results = {
     passed: 0,
     failed: 0,
-    tests: []
+    tests: [],
   };
 
   function addTest(name, passed, details = '') {
@@ -64,19 +64,29 @@ async function runTests() {
     { name: 'Pixabay', file: 'pixabay.js' },
     { name: 'Openverse', file: 'openverse.js' },
     { name: 'Wikimedia', file: 'wikimedia.js' },
-    { name: 'GitHub', file: 'github.js' }
+    { name: 'GitHub', file: 'github.js' },
   ];
 
   for (const source of sourceModules) {
     try {
-      const modulePath = path.join(ROOT, 'TOOLKIT', 'image-research', 'src', 'sources', source.file);
+      const modulePath = path.join(
+        ROOT,
+        'TOOLKIT',
+        'image-research',
+        'src',
+        'sources',
+        source.file
+      );
       if (fs.existsSync(modulePath)) {
         // Read file and check for required exports
         const content = fs.readFileSync(modulePath, 'utf-8');
         const hasSearch = content.includes('export async function search');
         const hasValidate = content.includes('export async function validate');
         const hasMetadata = content.includes('export const metadata');
-        addTest(`${source.name} adapter loads with search/validate`, hasSearch && hasValidate && hasMetadata);
+        addTest(
+          `${source.name} adapter loads with search/validate`,
+          hasSearch && hasValidate && hasMetadata
+        );
       } else {
         addTest(`${source.name} adapter exists`, false, 'Module file not found');
       }
@@ -91,7 +101,8 @@ async function runTests() {
     if (fs.existsSync(searchPath)) {
       const content = fs.readFileSync(searchPath, 'utf-8');
       const hasExport = content.includes('export async function searchAssets');
-      const hasOptions = content.includes('project') && content.includes('sources') && content.includes('moment');
+      const hasOptions =
+        content.includes('project') && content.includes('sources') && content.includes('moment');
       addTest('searchAssets function exported with correct signature', hasExport && hasOptions);
     } else {
       addTest('search.js module exists', false, 'File not found');
@@ -107,7 +118,10 @@ async function runTests() {
       const content = fs.readFileSync(verifyPath, 'utf-8');
       const hasExport = content.includes('export async function verifyLicenses');
       const hasLicenseCheck = content.includes('license') && content.includes('compliant');
-      addTest('verifyLicenses function exported with license checking', hasExport && hasLicenseCheck);
+      addTest(
+        'verifyLicenses function exported with license checking',
+        hasExport && hasLicenseCheck
+      );
     } else {
       addTest('verify.js module exists', false, 'File not found');
     }
@@ -136,7 +150,8 @@ async function runTests() {
     if (fs.existsSync(optPath)) {
       const content = fs.readFileSync(optPath, 'utf-8');
       const hasExport = content.includes('export async function optimizeAssets');
-      const hasFormats = content.includes('webp') && content.includes('avif') && content.includes('jpeg');
+      const hasFormats =
+        content.includes('webp') && content.includes('avif') && content.includes('jpeg');
       addTest('optimizeAssets function with WebP/AVIF/JPEG', hasExport && hasFormats);
     } else {
       addTest('optimize.js module exists', false, 'File not found');
@@ -174,7 +189,9 @@ async function runTests() {
   }
 
   // Summary
-  console.log(chalk.bold(`\n📊 Test Results: ${results.passed} passed, ${results.failed} failed\n`));
+  console.log(
+    chalk.bold(`\n📊 Test Results: ${results.passed} passed, ${results.failed} failed\n`)
+  );
 
   if (results.failed > 0) {
     console.log(chalk.red('\nFailed tests:'));

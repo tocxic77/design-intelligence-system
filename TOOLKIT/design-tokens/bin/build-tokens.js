@@ -26,14 +26,14 @@ program
   .option('--output <dir>', 'Output directory', 'dist')
   .option('--level <level>', 'Token level to build (primitive, semantic, component, all)', 'all')
   .option('-a, --all', 'Build all levels (shortcut for --level all)')
-  .action(async (options) => {
+  .action(async options => {
     if (options.all) options.level = 'all';
     const spinner = ora('Building tokens...').start();
     try {
       const result = await buildAllTokens({
         project: options.project,
         outputDir: options.output,
-        level: options.level
+        level: options.level,
       });
       spinner.succeed('Tokens built');
       console.log(chalk.green(`Output: ${result.outputDir}`));
@@ -49,15 +49,19 @@ program
   .command('adapters')
   .description('Generate platform adapters from built tokens')
   .requiredOption('-p, --project <name>', 'Project name')
-  .option('--platforms <list>', 'Comma-separated platforms (css,tailwind-v3,tailwind-v4,js,json,scss)', 'css,tailwind-v3,tailwind-v4,js,json,scss')
+  .option(
+    '--platforms <list>',
+    'Comma-separated platforms (css,tailwind-v3,tailwind-v4,js,json,scss)',
+    'css,tailwind-v3,tailwind-v4,js,json,scss'
+  )
   .option('--output <dir>', 'Output directory', 'dist')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Generating adapters...').start();
     try {
       const result = await generateAdapters({
         project: options.project,
         platforms: options.platforms.split(','),
-        outputDir: options.output
+        outputDir: options.output,
       });
       spinner.succeed('Adapters generated');
       console.log(chalk.green(`Output: ${result.outputDir}`));
@@ -75,17 +79,19 @@ program
   .requiredOption('-p, --project <name>', 'Project name')
   .option('--level <level>', 'Level to validate (primitive, semantic, component, all)', 'all')
   .option('--output <dir>', 'Token directory', 'dist')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Validating tokens...').start();
     try {
       const result = await validateTokens({
         project: options.project,
         level: options.level,
-        tokenDir: options.output
+        tokenDir: options.output,
       });
       spinner.succeed('Validation complete');
       console.log(chalk.green(`Valid: ${result.valid}`));
-      console.log(chalk.gray(`Errors: ${result.errors.length}, Warnings: ${result.warnings.length}`));
+      console.log(
+        chalk.gray(`Errors: ${result.errors.length}, Warnings: ${result.warnings.length}`)
+      );
       if (result.errors.length > 0) {
         for (const err of result.errors) {
           console.error(chalk.red(`  ✗ ${err}`));
@@ -106,14 +112,14 @@ program
   .requiredOption('--from <version>', 'Source version')
   .requiredOption('--to <version>', 'Target version')
   .option('--output <dir>', 'Token directory', 'dist')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Migrating tokens...').start();
     try {
       const result = await migrateTokens({
         project: options.project,
         from: options.from,
         to: options.to,
-        tokenDir: options.output
+        tokenDir: options.output,
       });
       spinner.succeed('Migration complete');
       console.log(chalk.green(`Migrated from ${options.from} to ${options.to}`));
@@ -131,7 +137,7 @@ program
   .requiredOption('-p, --project <name>', 'Project name')
   .option('--against <project>', 'Project to compare against', 'project-template')
   .option('--output <dir>', 'Token directory', 'dist')
-  .action(async (options) => {
+  .action(async options => {
     const spinner = ora('Checking drift...').start();
     try {
       // Implementation would compare token values

@@ -1,140 +1,140 @@
-name: "Build Primitive Tokens"
-version: "1.0.0"
-description: "Generate primitive tokens from art direction or defaults"
-category: "design-system-architect"
-phase: "build"
-estimatedTime: "2 minutes"
+name: 'Build Primitive Tokens'
+version: '1.0.0'
+description: 'Generate primitive tokens from art direction or defaults'
+category: 'design-system-architect'
+phase: 'build'
+estimatedTime: '2 minutes'
 prerequisites:
-  - "Art direction complete (direction.md)"
-  - "Neutral ramp selected"
-  - "Accent hue selected"
-  - "Font selections made"
+  - 'Art direction complete (direction.md)'
+  - 'Neutral ramp selected'
+  - 'Accent hue selected'
+  - 'Font selections made'
 
 inputs:
-  - name: "project"
-    type: "string"
+  - name: 'project'
+    type: 'string'
     required: true
-  - name: "direction"
-    type: "object"
+  - name: 'direction'
+    type: 'object'
     required: true
 
 steps:
-  - id: "1"
-    name: "Load Art Direction"
-    description: "Extract token-relevant decisions from direction.md"
-    type: "setup"
+  - id: '1'
+    name: 'Load Art Direction'
+    description: 'Extract token-relevant decisions from direction.md'
+    type: 'setup'
     instructions:
-      - "Read direction.md"
-      - "Extract: neutralRamp, accentHue, fontSelections"
-      - "Extract signature elements: corners, shadows, motion, focus"
+      - 'Read direction.md'
+      - 'Extract: neutralRamp, accentHue, fontSelections'
+      - 'Extract signature elements: corners, shadows, motion, focus'
 
-  - id: "2"
-    name: "Generate Color Primitives"
-    description: "Create 4 neutral ramps + 10 hue ramps (10 steps each)"
-    type: "generation"
+  - id: '2'
+    name: 'Generate Color Primitives'
+    description: 'Create 4 neutral ramps + 10 hue ramps (10 steps each)'
+    type: 'generation'
     instructions:
-      - "Neutral ramps: graphite, slate, zinc, neutral, stone (configurable which included)"
-      - "Selected neutral ramp: full 10-step scale (50-950)"
-      - "Other neutrals: 5-step scale (100, 300, 500, 700, 900) for reference"
-      - "Accent hue: full 10-step scale from art direction"
-      - "Standard hues: red, orange, amber, yellow, lime, green, emerald, teal, cyan, sky, blue, indigo, violet, purple, fuchsia, pink, rose (10 steps each)"
-      - "Format: DTCG with $type: color, $description"
+      - 'Neutral ramps: graphite, slate, zinc, neutral, stone (configurable which included)'
+      - 'Selected neutral ramp: full 10-step scale (50-950)'
+      - 'Other neutrals: 5-step scale (100, 300, 500, 700, 900) for reference'
+      - 'Accent hue: full 10-step scale from art direction'
+      - 'Standard hues: red, orange, amber, yellow, lime, green, emerald, teal, cyan, sky, blue, indigo, violet, purple, fuchsia, pink, rose (10 steps each)'
+      - 'Format: DTCG with $type: color, $description'
 
-  - id: "3"
-    name: "Generate Typography Primitives"
-    description: "Font families, weights, sizes, line heights, letter spacings"
-    type: "generation"
+  - id: '3'
+    name: 'Generate Typography Primitives'
+    description: 'Font families, weights, sizes, line heights, letter spacings'
+    type: 'generation'
     instructions:
-      - "fontFamilies: heading, body, mono (from art direction + fallbacks)"
-      - "fontWeights: 100-900 (thin, extralight, light, normal, medium, semibold, bold, extrabold, black)"
-      - "fontSizes: 0-10 scale (clamp-based fluid sizes)"
-      - "lineHeights: tight(1.1), snug(1.375), normal(1.5), relaxed(1.625), loose(2)"
-      - "letterSpacings: tighter(-0.05em), tight(-0.025em), normal(0), wide(0.025em), wider(0.05em), widest(0.1em)"
+      - 'fontFamilies: heading, body, mono (from art direction + fallbacks)'
+      - 'fontWeights: 100-900 (thin, extralight, light, normal, medium, semibold, bold, extrabold, black)'
+      - 'fontSizes: 0-10 scale (clamp-based fluid sizes)'
+      - 'lineHeights: tight(1.1), snug(1.375), normal(1.5), relaxed(1.625), loose(2)'
+      - 'letterSpacings: tighter(-0.05em), tight(-0.025em), normal(0), wide(0.025em), wider(0.05em), widest(0.1em)'
 
-  - id: "4"
-    name: "Generate Spacing Primitives"
-    description: "0-32 scale (4px base)"
-    type: "generation"
+  - id: '4'
+    name: 'Generate Spacing Primitives'
+    description: '0-32 scale (4px base)'
+    type: 'generation'
     instructions:
-      - "0: 0px, 1: 4px, 2: 8px, 3: 12px, 4: 16px, 5: 20px, 6: 24px, 7: 28px, 8: 32px"
-      - "9: 36px, 10: 40px, 12: 48px, 14: 56px, 16: 64px, 20: 80px, 24: 96px, 32: 128px"
-      - "Format: $type: dimension, values in px"
+      - '0: 0px, 1: 4px, 2: 8px, 3: 12px, 4: 16px, 5: 20px, 6: 24px, 7: 28px, 8: 32px'
+      - '9: 36px, 10: 40px, 12: 48px, 14: 56px, 16: 64px, 20: 80px, 24: 96px, 32: 128px'
+      - 'Format: $type: dimension, values in px'
 
-  - id: "5"
-    name: "Generate Border Primitives"
-    description: "Radius and width scales"
-    type: "generation"
+  - id: '5'
+    name: 'Generate Border Primitives'
+    description: 'Radius and width scales'
+    type: 'generation'
     instructions:
-      - "radius: none(0), 1(2px), 2(4px), 3(6px), 4(8px), 5(10px), 6(12px), 7(16px), full(9999px)"
-      - "width: 0(0), 1(1px), 2(2px), 4(4px), 8(8px)"
+      - 'radius: none(0), 1(2px), 2(4px), 3(6px), 4(8px), 5(10px), 6(12px), 7(16px), full(9999px)'
+      - 'width: 0(0), 1(1px), 2(2px), 4(4px), 8(8px)'
 
-  - id: "6"
-    name: "Generate Shadow Primitives"
-    description: "Elevation and focus ring"
-    type: "generation"
+  - id: '6'
+    name: 'Generate Shadow Primitives'
+    description: 'Elevation and focus ring'
+    type: 'generation'
     instructions:
-      - "elevation: 1-4 (increasing depth, from art direction signature)"
-      - "focusRing: 3px ring, accent color, 2px offset (from art direction)"
-      - "Format: $type: shadow"
+      - 'elevation: 1-4 (increasing depth, from art direction signature)'
+      - 'focusRing: 3px ring, accent color, 2px offset (from art direction)'
+      - 'Format: $type: shadow'
 
-  - id: "7"
-    name: "Generate Motion Primitives"
-    description: "Duration and easing"
-    type: "generation"
+  - id: '7'
+    name: 'Generate Motion Primitives'
+    description: 'Duration and easing'
+    type: 'generation'
     instructions:
-      - "duration: 0(0ms), 1(50ms), 2(100ms), 3(150ms), 4(200ms), 5(300ms), 6(500ms), 7(700ms), 8(1000ms)"
-      - "easing: standard(0.22,1,0.36,1), decelerate(0,0,0.2,1), accelerate(0.4,0,1,1), spring(0.34,1.56,0.64,1)"
-      - "From art direction signature elements"
-      - "Format: $type: duration or cubicBezier"
+      - 'duration: 0(0ms), 1(50ms), 2(100ms), 3(150ms), 4(200ms), 5(300ms), 6(500ms), 7(700ms), 8(1000ms)'
+      - 'easing: standard(0.22,1,0.36,1), decelerate(0,0,0.2,1), accelerate(0.4,0,1,1), spring(0.34,1.56,0.64,1)'
+      - 'From art direction signature elements'
+      - 'Format: $type: duration or cubicBezier'
 
-  - id: "8"
-    name: "Generate Breakpoint Primitives"
-    description: "Standard breakpoints"
-    type: "generation"
+  - id: '8'
+    name: 'Generate Breakpoint Primitives'
+    description: 'Standard breakpoints'
+    type: 'generation'
     instructions:
-      - "mobile: 640px, tablet: 1024px, desktop: 1280px, wide: 1536px"
-      - "Format: $type: dimension"
+      - 'mobile: 640px, tablet: 1024px, desktop: 1280px, wide: 1536px'
+      - 'Format: $type: dimension'
 
-  - id: "9"
-    name: "Generate Z-Index Primitives"
-    description: "Base stacking layers"
-    type: "generation"
+  - id: '9'
+    name: 'Generate Z-Index Primitives'
+    description: 'Base stacking layers'
+    type: 'generation'
     instructions:
-      - "base: 0, dropdown: 100, sticky: 200, modalBackdrop: 300, modal: 400, popover: 500, tooltip: 600, toast: 700"
-      - "Format: $type: number"
+      - 'base: 0, dropdown: 100, sticky: 200, modalBackdrop: 300, modal: 400, popover: 500, tooltip: 600, toast: 700'
+      - 'Format: $type: number'
 
-  - id: "10"
-    name: "Write Primitive Token Files"
-    description: "Output 8 DTCG files to tokens/primitive/"
-    type: "output"
+  - id: '10'
+    name: 'Write Primitive Token Files'
+    description: 'Output 8 DTCG files to tokens/primitive/'
+    type: 'output'
     instructions:
-      - "color.dtcg.json"
-      - "typography.dtcg.json"
-      - "spacing.dtcg.json"
-      - "border.dtcg.json"
-      - "shadow.dtcg.json"
-      - "motion.dtcg.json"
-      - "breakpoints.dtcg.json"
-      - "zIndex.dtcg.json"
+      - 'color.dtcg.json'
+      - 'typography.dtcg.json'
+      - 'spacing.dtcg.json'
+      - 'border.dtcg.json'
+      - 'shadow.dtcg.json'
+      - 'motion.dtcg.json'
+      - 'breakpoints.dtcg.json'
+      - 'zIndex.dtcg.json'
 
 outputs:
-  - name: "primitiveTokens"
-    type: "array"
-    items: { type: "string" }
+  - name: 'primitiveTokens'
+    type: 'array'
+    items: { type: 'string' }
 
 acceptanceCriteria:
-  - "All 8 primitive token files generated"
-  - "Color: 4 neutrals + accent + 16 hues, 10 steps each"
-  - "Typography: families, weights, sizes, line heights, letter spacings"
-  - "Spacing: 0-32 scale (4px base)"
-  - "Border: radius + width scales"
-  - "Shadow: elevation 1-4 + focus ring"
-  - "Motion: duration 0-8 + easing 4"
-  - "Breakpoints: 4 standard"
-  - "Z-Index: 8 layers"
-  - "All $type values valid DTCG"
-  - "No references in primitive tokens"
+  - 'All 8 primitive token files generated'
+  - 'Color: 4 neutrals + accent + 16 hues, 10 steps each'
+  - 'Typography: families, weights, sizes, line heights, letter spacings'
+  - 'Spacing: 0-32 scale (4px base)'
+  - 'Border: radius + width scales'
+  - 'Shadow: elevation 1-4 + focus ring'
+  - 'Motion: duration 0-8 + easing 4'
+  - 'Breakpoints: 4 standard'
+  - 'Z-Index: 8 layers'
+  - 'All $type values valid DTCG'
+  - 'No references in primitive tokens'
 
 references:
-  - "references/primitive-tokens.md"
-  - "STANDARDS/token-levels-and-structure.md"
+  - 'references/primitive-tokens.md'
+  - 'STANDARDS/token-levels-and-structure.md'

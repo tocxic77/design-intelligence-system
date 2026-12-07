@@ -22,7 +22,7 @@ const EXPECTED_FILES = [
   'tailwind.preset.js',
   'theme.css',
   'contrast-metadata.json',
-  'version.json'
+  'version.json',
 ];
 
 // Expected token level directories
@@ -36,7 +36,7 @@ function validateProjectOutput(projectName, outputDir) {
     tokenLevels: {},
     errors: [],
     warnings: [],
-    valid: true
+    valid: true,
   };
 
   if (!fs.existsSync(projectOutputDir)) {
@@ -51,7 +51,7 @@ function validateProjectOutput(projectName, outputDir) {
     files: [],
     missing: [],
     valid: true,
-    errors: []
+    errors: [],
   };
 
   for (const expectedFile of EXPECTED_FILES) {
@@ -79,11 +79,12 @@ function validateProjectOutput(projectName, outputDir) {
         files: [],
         missing: [],
         valid: true,
-        errors: []
+        errors: [],
       };
 
       if (levelResults.found) {
-        const files = fs.readdirSync(levelDir, { withFileTypes: true })
+        const files = fs
+          .readdirSync(levelDir, { withFileTypes: true })
           .filter(f => f.isFile())
           .map(f => f.name);
         levelResults.files = files;
@@ -115,7 +116,7 @@ async function main() {
   const args = process.argv.slice(2);
   const projectIndex = args.indexOf('--project');
   const outputIndex = args.indexOf('--output');
-  
+
   const project = projectIndex !== -1 ? args[projectIndex + 1] : 'example-fintech';
   const outputDir = outputIndex !== -1 ? args[outputIndex + 1] : path.join(TOKENS_ROOT, 'dist');
 
@@ -162,7 +163,11 @@ async function main() {
     }
   }
 
-  console.log(chalk.bold(`\n📊 Summary: ${results.valid ? 'PASS' : 'FAIL'} - ${results.errors.length} errors, ${results.warnings.length} warnings\n`));
+  console.log(
+    chalk.bold(
+      `\n📊 Summary: ${results.valid ? 'PASS' : 'FAIL'} - ${results.errors.length} errors, ${results.warnings.length} warnings\n`
+    )
+  );
 
   if (!results.valid) {
     process.exit(1);
